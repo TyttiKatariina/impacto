@@ -186,7 +186,7 @@
   <!-- CONCEPTS -->
   <section id="concepts">
     <h2>Concepts</h2>
-<p>IMPACTO defines 132 new concepts and five properties, grouped below by the part of the DPIA or FRIA process they support. The concepts come from two different sources. The 69 concepts in the main sections are drawn from the legal texts: the GDPR (Art. 35) for the DPIA and the EU AI Act (Art. 27) for the FRIA. The 63 concepts in the two template-sourced sections at the end come from templates rather than the legal texts: the draft FRIA template from the AI Office, and the DPIA template from the EDPB. The five properties are listed separately under Properties.</p>
+<p>IMPACTO defines 132 new concepts and three properties, grouped below by the part of the DPIA or FRIA process they support. The concepts come from two different sources. The 69 concepts in the main sections are drawn from the legal texts: the GDPR (Art. 35) for the DPIA and the EU AI Act (Art. 27) for the FRIA. The 63 concepts in the two template-sourced sections at the end come from templates rather than the legal texts: the draft FRIA template from the AI Office, and the DPIA template from the EDPB. The five properties are listed separately under Properties.</p>
 
     <!-- ==================== DPIA CONCEPTS ==================== -->
     <section id="DPIAConcepts">
@@ -1214,37 +1214,6 @@
           </tbody>
         </table>
       </section>
-      <section id="eu-rights-hasRiskLevel">
-        <h4>has risk level (affected right)</h4>
-        <table>
-          <tbody>
-            <tr><td style="width:20%">IRI</td><td><code>https://tyttikatariina.github.io/IMPACTO/#eu-rights-hasRiskLevel</code></td></tr>
-            <tr><td>Term</td><td>eu-rights-hasRiskLevel</td></tr>
-            <tr><td>Label</td><td>has risk level (affected right)</td></tr>
-            <tr><td>Definition</td><td class="draft" title="Draft definition: to be checked against the DPV Turtle file">Indicates the level of risk to a specific affected right (eu-rights:AffectedRight) identified by an assessment. </td></tr>
-            <tr><td>Type</td><td><code>rdf:Property</code></td></tr>
-            <tr><td>SubClassOf</td><td class="draft" title="To be confirmed"><a href="https://w3id.org/dpv#hasRiskLevel"><code>dpv:hasRiskLevel</code></a></td></tr>
-            <tr><td>Domain</td><td><a href="#eu-rights-AffectedRight"><code>impacto:eu-rights-AffectedRight</code></a></td></tr>
-            <tr><td>Proposed for</td><td><code>eu-rights</code></td></tr>
-          </tbody>
-        </table>
-      </section>
-      <section id="dpv-hasOrganisationalReach">
-        <h4>has organisational reach</h4>
-        <table>
-          <tbody>
-            <tr><td style="width:20%">IRI</td><td><code>https://tyttikatariina.github.io/IMPACTO/#dpv-hasOrganisationalReach</code></td></tr>
-            <tr><td>Term</td><td>dpv-hasOrganisationalReach</td></tr>
-            <tr><td>Label</td><td>has organisational reach</td></tr>
-            <tr><td>Definition</td><td class="draft" title="Draft definition: to be checked against the DPV Turtle file">Indicates the organisational units or functions reached by the impact of processing or of a technology. </td></tr>
-            <tr><td>Type</td><td><code>rdf:Property</code></td></tr>
-            <tr><td>SubClassOf</td><td class="draft" title="To be confirmed">To be confirmed</td></tr>
-            <tr><td>Proposed for</td><td>DPV core (<code>dpv</code>)</td></tr>
-          </tbody>
-        </table>
-      </section>
-    </section>
-  </section>
 <section id="tech-usesDocumentation">
         <h4>uses documentation</h4>
         <table>
@@ -1267,8 +1236,7 @@
   <!-- ==================== FRIA TEMPLATE-SOURCED CONCEPTS ==================== -->
 <section id="FRIATemplateSourcedConcepts">
   <h3>FRIA Template-Sourced Concepts</h3>
-  <p><b>Source: FRIA template (AI Office, draft).</b> These concepts come from the draft FRIA template, not from the text of AI Act Art. 27 or GDPR. They are proposed for the DPV modules shown. Where a concept reuses an IMPACTO parent, the parent is linked with its <code>impacto:</code> IRI.</p>
-  <table>
+<p><b>Source: <a href="https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act">FRIA template (AI Office, draft)</a>.</b> These concepts come from the draft FRIA template, not from the text of AI Act Art. 27 or GDPR. They are proposed for the DPV modules shown. Where a concept reuses an IMPACTO parent, the parent is linked with its <code>impacto:</code> IRI.</p>  <table>
     <thead>
       <tr><th>Term</th><th>Label</th><th>Definition</th><th>SubClassOf</th><th>Proposed for</th><th>Source</th></tr>
     </thead>
@@ -1296,10 +1264,10 @@
       <tr><td><code>eu-aiact-ReportingMechanism</code></td><td>Reporting Mechanism</td><td>A mechanism for reporting detected risks to fundamental rights.</td><td><code>dpv:GovernanceProcedures</code></td><td>DPV EU AI Act extension (eu-aiact)</td><td>FRIA template: Reporting mechanisms for detecting risks</td></tr>
       <tr><td><code>eu-aiact-EvaluationMechanism</code></td><td>Evaluation Mechanism</td><td>A mechanism for evaluating the system to detect risks to fundamental rights.</td><td><code>dpv:GovernanceProcedures</code></td><td>DPV EU AI Act extension (eu-aiact)</td><td>FRIA template: Evaluation mechanisms for detecting risks</td></tr>
       <tr><td><code>eu-aiact-ResponseMechanism</code></td><td>Response Mechanism</td><td>A mechanism for responding to risks to fundamental rights that have materialised.</td><td><code>dpv:GovernanceProcedures</code></td><td>DPV EU AI Act extension (eu-aiact)</td><td>FRIA template: Response mechanisms for materialised risks</td></tr>
-      <tr><td><code>eu-aiact-RedressMechanism</code></td><td>Redress Mechanism</td><td>A mechanism through which affected persons can obtain redress.</td><td><code>dpv:GovernanceProcedures</code></td><td>DPV EU AI Act extension (eu-aiact)</td><td>FRIA template: Redress mechanisms</td></tr>
-      <tr><td><code>eu-aiact-ComplaintReceiving</code></td><td>Complaint Receiving</td><td>The step of receiving complaints about risks to fundamental rights.</td><td><code>impacto:eu-aiact-RedressMechanism</code></td><td>DPV EU AI Act extension (eu-aiact)</td><td>FRIA template: Receiving of complaints</td></tr>
+      <tr><td><code>eu-aiact-RedressMechanism</code></td><td>Redress Mechanism</td><td>A mechanism through which affected persons can obtain redress.</td><td><code>dpv:GovernanceProcedures</code></td><td>DPV EU AI Act extension (eu-aiact)</td><td>FRIA template: Redress mechanisms</td></tr>      
+      <tr><td><code>eu-aiact-ComplaintReceiving</code></td><td>Complaint Receiving</td><td>The step of receiving complaints about risks to fundamental rights.</td><td><code>impacto:eu-aiact-RedressMechanism</code></td><td>DPV EU AI Act extension (eu-aiact)</td><td>FRIA template: Receiving of complaints</td></tr>     
       <tr><td><code>eu-aiact-ComplaintProcessing</code></td><td>Complaint Processing</td><td>The step of processing complaints received.</td><td><code>impacto:eu-aiact-RedressMechanism</code></td><td>DPV EU AI Act extension (eu-aiact)</td><td>FRIA template: Processing of complaints</td></tr>
-      <tr><td><code>eu-aiact-ComplaintRedressInformation</code></td><td>Complaint Redress Information</td><td>The step of informing complainants of the redress available to them.</td><td><code>impacto:eu-aiact-RedressMechanism</code></td><td>DPV EU AI Act extension (eu-aiact)</td><td>FRIA template: Informing complainants of redress</td></tr>
+      <tr><td><code>eu-aiact-ComplaintRedressInformation</code></td><td>Complaint Redress Information</td><td>The step of informing complainants of the redress available to them.</td><td><code>impacto:eu-aiact-RedressMechanism</code></td><td>DPV EU AI Act extension (eu-aiact)</td><td>FRIA template: Informing complainants of redress</td></tr>     
       <tr><td><code>eu-aiact-HumanOversightCompetence</code></td><td>Human Oversight Competence</td><td>The competence that human overseers need to oversee the system.</td><td><code>eu-aiact:DeployerHumanOversightMeasure</code></td><td>DPV EU AI Act extension (eu-aiact)</td><td>FRIA template: Human oversight competence (text box)</td></tr>
       <tr><td><code>eu-aiact-HumanOversightTraining</code></td><td>Human Oversight Training</td><td>Training given to human overseers.</td><td><code>eu-aiact:DeployerHumanOversightMeasure</code></td><td>DPV EU AI Act extension (eu-aiact)</td><td>FRIA template: Human oversight training (text box)</td></tr>
       <tr><td><code>eu-aiact-HumanOversightAuthority</code></td><td>Human Oversight Authority</td><td>The authority given to human overseers to intervene in or stop the system.</td><td><code>eu-aiact:DeployerHumanOversightMeasure</code></td><td>DPV EU AI Act extension (eu-aiact)</td><td>FRIA template: Human oversight authority (text box)</td></tr>
@@ -1312,8 +1280,7 @@
 <!-- ==================== DPIA TEMPLATE-SOURCED CONCEPTS ==================== -->
 <section id="DPIATemplateSourcedConcepts">
   <h3>DPIA Template-Sourced Concepts</h3>
-  <p><b>Source: DPIA template (EDPB).</b> These concepts come from the EDPB DPIA template, not from the text of GDPR Art. 35. They are proposed for the DPV modules shown.</p>
-  <table>
+<p><b>Source: <a href="https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt">DPIA template (EDPB)</a>.</b> These concepts come from the EDPB DPIA template, not from the text of GDPR Art. 35. They are proposed for the DPV modules shown.</p>  <table>
     <thead>
       <tr><th>Term</th><th>Label</th><th>Definition</th><th>SubClassOf</th><th>Proposed for</th><th>Source</th></tr>
     </thead>
