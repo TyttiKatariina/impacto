@@ -4,6 +4,7 @@
 @prefix eu-aiact:  <https://w3id.org/dpv/legal/eu/aiact#> .
 @prefix eu-rights: <https://w3id.org/dpv/rights/eu#> .
 @prefix ai:        <https://w3id.org/dpv/ai#> .
+@prefix risk:      <https://w3id.org/dpv/risk#> .
 @prefix tech:      <https://w3id.org/dpv/tech#> .
 @prefix rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
@@ -17,7 +18,7 @@
 # =====================================================================================
 # IMPACTO concepts proposed to DPV
 #
-# 72 terms: 69 concepts and 3 properties.
+# 135 terms: 132 concepts and 3 properties.
 # Each term records the fields DPV asks for when a new concept is proposed:
 #
 #   Term         skos:notation       unique ID, as in the index; the prefix names the DPV module
@@ -814,8 +815,8 @@ impacto:tech-usesDocumentation a rdf:Property, skos:Concept ;
 
 # -------------------------------------------------------------------------------------
 # FRIA template-sourced concepts (32)
-# Source: FRIA template (AI Office). No template URL is recorded yet, so dct:source
-# gives the template section only.
+# Source: FRIA template (AI Office, draft):
+# https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act
 # -------------------------------------------------------------------------------------
 
 # Human Group: proposed for DPV core (dpv)
@@ -825,7 +826,7 @@ impacto:dpv-HumanGroup a rdfs:Class, skos:Concept ;
     skos:definition "A collection of natural persons who share a characteristic."@en ;
     skos:broader dpv:Entity ;
     skos:scopeNote "Copied from dpv:HumanSubject, for groups rather than individuals."@en ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: enabling concept for affected groups"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: enabling concept for affected groups"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -835,7 +836,7 @@ impacto:dpv-Woman a rdfs:Class, skos:Concept ;
     skos:prefLabel "Woman"@en ;
     skos:definition "A natural person who identifies as a woman."@en ;
     skos:broader dpv:NaturalPerson ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Women"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Women"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -846,7 +847,7 @@ impacto:dpv-Women a rdfs:Class, skos:Concept ;
     skos:prefLabel "Women"@en ;
     skos:definition "A group of women."@en ;
     skos:broader impacto:dpv-HumanGroup ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Women"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Women"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -857,7 +858,7 @@ impacto:dpv-LGBTIQPlusPersons a rdfs:Class, skos:Concept ;
     skos:prefLabel "LGBTIQ+ Persons"@en ;
     skos:definition "A group of natural persons who identify as lesbian, gay, bisexual, transgender, intersex, queer or another sexual or gender minority."@en ;
     skos:broader impacto:dpv-HumanGroup ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: LGBTIQ+ persons"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: LGBTIQ+ persons"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -868,7 +869,7 @@ impacto:dpv-GeneralPublic a rdfs:Class, skos:Concept ;
     skos:prefLabel "General Public"@en ;
     skos:definition "Persons at large who may be affected by the system without being individually identified."@en ;
     skos:broader impacto:dpv-HumanGroup ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: The general public"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: The general public"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -878,7 +879,7 @@ impacto:dpv-PersonWithDisabilities a rdfs:Class, skos:Concept ;
     skos:prefLabel "Person With Disabilities"@en ;
     skos:definition "A natural person with a disability."@en ;
     skos:broader dpv:VulnerableHuman ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Persons with disabilities"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Persons with disabilities"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -888,7 +889,7 @@ impacto:dpv-PersonsWithDisabilities a rdfs:Class, skos:Concept ;
     skos:prefLabel "Persons With Disabilities"@en ;
     skos:definition "A group of natural persons with disabilities."@en ;
     skos:broader dpv:VulnerableHuman ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Persons with disabilities"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Persons with disabilities"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -898,7 +899,7 @@ impacto:dpv-PersonsInVulnerableSocialSituation a rdfs:Class, skos:Concept ;
     skos:prefLabel "Persons in Vulnerable Social Situation"@en ;
     skos:definition "A group of natural persons in a vulnerable social situation, such as social exclusion or isolation."@en ;
     skos:broader dpv:VulnerableHuman ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Persons in a vulnerable social situation"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Persons in a vulnerable social situation"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -908,7 +909,7 @@ impacto:dpv-PersonsInVulnerableEconomicSituation a rdfs:Class, skos:Concept ;
     skos:prefLabel "Persons in Vulnerable Economic Situation"@en ;
     skos:definition "A group of natural persons in a vulnerable economic situation, such as poverty or financial precarity."@en ;
     skos:broader dpv:VulnerableHuman ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Persons in a vulnerable economic situation"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Persons in a vulnerable economic situation"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -918,7 +919,7 @@ impacto:dpv-ThirdCountryNationals a rdfs:Class, skos:Concept ;
     skos:prefLabel "Third Country Nationals"@en ;
     skos:definition "Persons who are not nationals of an EU Member State."@en ;
     skos:broader dpv:VulnerableHuman ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Third country nationals"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Third country nationals"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -928,7 +929,7 @@ impacto:dpv-PersonsOfRacialMinorities a rdfs:Class, skos:Concept ;
     skos:prefLabel "Persons of Racial Minorities"@en ;
     skos:definition "A group of natural persons who belong to a racial minority."@en ;
     skos:broader dpv:VulnerableHuman ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Persons of racial minorities"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Persons of racial minorities"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -938,7 +939,7 @@ impacto:dpv-PersonsOfMinorityEthnicBackground a rdfs:Class, skos:Concept ;
     skos:prefLabel "Persons of Minority Ethnic Background"@en ;
     skos:definition "A group of natural persons of a minority ethnic background."@en ;
     skos:broader dpv:VulnerableHuman ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Persons of minority ethnic background"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Persons of minority ethnic background"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -948,7 +949,7 @@ impacto:dpv-PersonsOfReligiousGroups a rdfs:Class, skos:Concept ;
     skos:prefLabel "Persons Belonging to Religious Groups"@en ;
     skos:definition "A group of natural persons who belong to a religious group."@en ;
     skos:broader dpv:VulnerableHuman ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Persons belonging to religious groups"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Persons belonging to religious groups"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -958,7 +959,7 @@ impacto:dpv-PersonsOfBeliefGroups a rdfs:Class, skos:Concept ;
     skos:prefLabel "Persons Belonging to Belief Groups"@en ;
     skos:definition "A group of natural persons who belong to a belief group."@en ;
     skos:broader dpv:VulnerableHuman ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Persons belonging to belief groups"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Persons belonging to belief groups"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -968,7 +969,7 @@ impacto:eu-aiact-FirstUse a rdfs:Class, skos:Concept ;
     skos:prefLabel "First Use"@en ;
     skos:definition "The notification concerns the first use of the high-risk AI system for its intended purpose."@en ;
     skos:broader dpv:Context ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: First notification for the intended purpose"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: First notification for the intended purpose"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -978,7 +979,7 @@ impacto:risk-DataProtectionHarm a rdfs:Class, skos:Concept ;
     skos:prefLabel "Data Protection Harm"@en ;
     skos:definition "Harm to the protection of personal data."@en ;
     skos:broader risk:Harm ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Risk of harm to the protection of personal data"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Risk of harm to the protection of personal data"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -988,7 +989,7 @@ impacto:risk-FundamentalRightsHarm a rdfs:Class, skos:Concept ;
     skos:prefLabel "Fundamental Rights Harm"@en ;
     skos:definition "Harm to fundamental rights."@en ;
     skos:broader risk:Harm ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Risk of harm to fundamental rights"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Risk of harm to fundamental rights"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -998,7 +999,7 @@ impacto:eu-rights-WorkersRights a rdfs:Class, skos:Concept ;
     skos:prefLabel "Workers' Rights"@en ;
     skos:definition "The workers' rights in Articles 27 to 32 of the Charter of Fundamental Rights."@en ;
     skos:broader eu-rights:T4-Solidarity ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Workers' rights"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Workers' rights"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1008,7 +1009,7 @@ impacto:eu-rights-AcademicFreedom a rdfs:Class, skos:Concept ;
     skos:prefLabel "Academic Freedom"@en ;
     skos:definition "Freedom of academic activity, as part of the freedom of the arts and sciences."@en ;
     skos:broader eu-rights:A13-FreedomOfArtsSciences ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Academic freedom"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Academic freedom"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1018,7 +1019,7 @@ impacto:eu-aiact-MonitoringMechanism a rdfs:Class, skos:Concept ;
     skos:prefLabel "Monitoring Mechanism"@en ;
     skos:definition "A mechanism for monitoring the system to detect risks to fundamental rights."@en ;
     skos:broader dpv:GovernanceProcedures ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Monitoring mechanisms for detecting risks"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Monitoring mechanisms for detecting risks"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1028,7 +1029,7 @@ impacto:eu-aiact-ReportingMechanism a rdfs:Class, skos:Concept ;
     skos:prefLabel "Reporting Mechanism"@en ;
     skos:definition "A mechanism for reporting detected risks to fundamental rights."@en ;
     skos:broader dpv:GovernanceProcedures ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Reporting mechanisms for detecting risks"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Reporting mechanisms for detecting risks"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1038,7 +1039,7 @@ impacto:eu-aiact-EvaluationMechanism a rdfs:Class, skos:Concept ;
     skos:prefLabel "Evaluation Mechanism"@en ;
     skos:definition "A mechanism for evaluating the system to detect risks to fundamental rights."@en ;
     skos:broader dpv:GovernanceProcedures ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Evaluation mechanisms for detecting risks"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Evaluation mechanisms for detecting risks"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1048,7 +1049,7 @@ impacto:eu-aiact-ResponseMechanism a rdfs:Class, skos:Concept ;
     skos:prefLabel "Response Mechanism"@en ;
     skos:definition "A mechanism for responding to risks to fundamental rights that have materialised."@en ;
     skos:broader dpv:GovernanceProcedures ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Response mechanisms for materialised risks"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Response mechanisms for materialised risks"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1058,7 +1059,7 @@ impacto:eu-aiact-RedressMechanism a rdfs:Class, skos:Concept ;
     skos:prefLabel "Redress Mechanism"@en ;
     skos:definition "A mechanism through which affected persons can obtain redress."@en ;
     skos:broader dpv:GovernanceProcedures ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Redress mechanisms"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Redress mechanisms"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1069,7 +1070,7 @@ impacto:eu-aiact-ComplaintReceiving a rdfs:Class, skos:Concept ;
     skos:prefLabel "Complaint Receiving"@en ;
     skos:definition "The step of receiving complaints about risks to fundamental rights."@en ;
     skos:broader impacto:eu-aiact-RedressMechanism ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Receiving of complaints"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Receiving of complaints"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1080,7 +1081,7 @@ impacto:eu-aiact-ComplaintProcessing a rdfs:Class, skos:Concept ;
     skos:prefLabel "Complaint Processing"@en ;
     skos:definition "The step of processing complaints received."@en ;
     skos:broader impacto:eu-aiact-RedressMechanism ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Processing of complaints"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Processing of complaints"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1091,7 +1092,7 @@ impacto:eu-aiact-ComplaintRedressInformation a rdfs:Class, skos:Concept ;
     skos:prefLabel "Complaint Redress Information"@en ;
     skos:definition "The step of informing complainants of the redress available to them."@en ;
     skos:broader impacto:eu-aiact-RedressMechanism ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Informing complainants of redress"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Informing complainants of redress"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1101,7 +1102,7 @@ impacto:eu-aiact-HumanOversightCompetence a rdfs:Class, skos:Concept ;
     skos:prefLabel "Human Oversight Competence"@en ;
     skos:definition "The competence that human overseers need to oversee the system."@en ;
     skos:broader eu-aiact:DeployerHumanOversightMeasure ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Human oversight competence (text box)"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Human oversight competence (text box)"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1111,7 +1112,7 @@ impacto:eu-aiact-HumanOversightTraining a rdfs:Class, skos:Concept ;
     skos:prefLabel "Human Oversight Training"@en ;
     skos:definition "Training given to human overseers."@en ;
     skos:broader eu-aiact:DeployerHumanOversightMeasure ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Human oversight training (text box)"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Human oversight training (text box)"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1121,7 +1122,7 @@ impacto:eu-aiact-HumanOversightAuthority a rdfs:Class, skos:Concept ;
     skos:prefLabel "Human Oversight Authority"@en ;
     skos:definition "The authority given to human overseers to intervene in or stop the system."@en ;
     skos:broader eu-aiact:DeployerHumanOversightMeasure ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Human oversight authority (text box)"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Human oversight authority (text box)"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1131,7 +1132,7 @@ impacto:eu-aiact-HumanOversightSupport a rdfs:Class, skos:Concept ;
     skos:prefLabel "Human Oversight Support"@en ;
     skos:definition "Support provided to human overseers."@en ;
     skos:broader eu-aiact:DeployerHumanOversightMeasure ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Human oversight support (text box)"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Human oversight support (text box)"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1141,14 +1142,14 @@ impacto:eu-aiact-Task a rdfs:Class, skos:Concept ;
     skos:prefLabel "Task"@en ;
     skos:definition "A task performed by the deployer when using the system, as a sub-step of a process."@en ;
     skos:broader dpv:Process ;
-    dct:source [ a schema:WebPage ; schema:name "FRIA template: Tasks"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "FRIA template: Tasks"@en ; schema:url <https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-draft-template-fundamental-rights-impact-assessment-under-ai-act> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
 # -------------------------------------------------------------------------------------
 # DPIA template-sourced concepts (31)
-# Source: DPIA template (EDPB). No template URL is recorded yet, so dct:source
-# gives the template section only.
+# Source: DPIA template (EDPB):
+# https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt
 # -------------------------------------------------------------------------------------
 
 # DPIA Expiration Condition: proposed for DPV GDPR extension (eu-gdpr)
@@ -1157,7 +1158,7 @@ impacto:eu-gdpr-DPIAExpirationCondition a rdfs:Class, skos:Concept ;
     skos:prefLabel "DPIA Expiration Condition"@en ;
     skos:definition "A condition under which a DPIA expires or must be reassessed."@en ;
     skos:broader dpv:Duration ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: End date or expiration conditions"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: End date or expiration conditions"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1167,7 +1168,7 @@ impacto:dpv-VersionLog a rdfs:Class, skos:Concept ;
     skos:prefLabel "Version Log"@en ;
     skos:definition "A record of the versions of a DPIA and the changes made to each."@en ;
     skos:broader tech:Documentation ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Version log"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Version log"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1177,7 +1178,7 @@ impacto:dpv-DPIATeam a rdfs:Class, skos:Concept ;
     skos:prefLabel "DPIA Team"@en ;
     skos:definition "The people or units who carried out the DPIA."@en ;
     skos:broader dpv:OrganisationalUnit ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Team behind the DPIA"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Team behind the DPIA"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1187,7 +1188,7 @@ impacto:eu-gdpr-DPIAScope a rdfs:Class, skos:Concept ;
     skos:prefLabel "DPIA Scope"@en ;
     skos:definition "The scope of the DPIA: what it covers and what it does not."@en ;
     skos:broader dpv:Scope ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Scope of the DPIA"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Scope of the DPIA"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1197,7 +1198,7 @@ impacto:dpv-ProcessingNature a rdfs:Class, skos:Concept ;
     skos:prefLabel "Processing Nature"@en ;
     skos:definition "The nature of the processing, such as the operations it involves."@en ;
     skos:broader dpv:ProcessingContext ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Nature of processing"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Nature of processing"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1207,7 +1208,7 @@ impacto:dpv-BusinessProcess a rdfs:Class, skos:Concept ;
     skos:prefLabel "Business Process"@en ;
     skos:definition "A business process in which the processing takes place."@en ;
     skos:broader dpv:Process ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Business processes"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Business processes"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1217,7 +1218,7 @@ impacto:dpv-ControllerDataSubjectRelationship a rdfs:Class, skos:Concept ;
     skos:prefLabel "Controller Data Subject Relationship"@en ;
     skos:definition "The relationship between the controller and the data subjects, such as customer or employee."@en ;
     skos:broader dpv:ProcessingContext ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Status of the controller's relationship with data subjects"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Status of the controller's relationship with data subjects"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1227,7 +1228,7 @@ impacto:dpv-InternationalTransfer a rdfs:Class, skos:Concept ;
     skos:prefLabel "International Transfer"@en ;
     skos:definition "A processing context in which personal data is transferred to a third country or international organisation."@en ;
     skos:broader dpv:ProcessingContext ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: International transfer"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: International transfer"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1237,7 +1238,7 @@ impacto:eu-gdpr-ApprovedCodeOfConductCompliance a rdfs:Class, skos:Concept ;
     skos:prefLabel "Approved Code of Conduct Compliance"@en ;
     skos:definition "Compliance with an approved code of conduct, taken into account under GDPR Art. 35(8)."@en ;
     skos:broader dpv:CodeOfConduct ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Compliance with an approved code of conduct"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Compliance with an approved code of conduct"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1247,7 +1248,7 @@ impacto:dpv-DataQuality a rdfs:Class, skos:Concept ;
     skos:prefLabel "Data Quality"@en ;
     skos:definition "The quality of personal data, such as its accuracy and currency."@en ;
     skos:broader dpv:Principle ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Data quality"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Data quality"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1257,7 +1258,7 @@ impacto:dpv-ImplementationStatus a rdfs:Class, skos:Concept ;
     skos:prefLabel "Implementation Status"@en ;
     skos:definition "The implementation state of a measure: planned, partially implemented or implemented."@en ;
     skos:broader dpv:Status ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Measure statuses"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Measure statuses"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1267,7 +1268,7 @@ impacto:dpv-InformationProvisionMeasure a rdfs:Class, skos:Concept ;
     skos:prefLabel "Information Provision Measure"@en ;
     skos:definition "A measure for providing information to data subjects."@en ;
     skos:broader dpv:TechnicalOrganisationalMeasure ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Information to be provided to data subjects"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Information to be provided to data subjects"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1277,7 +1278,7 @@ impacto:dpv-CybersecurityMeasure a rdfs:Class, skos:Concept ;
     skos:prefLabel "Cybersecurity Measure"@en ;
     skos:definition "A measure that protects the security of the processing against cyber threats."@en ;
     skos:broader dpv:SecurityMethod ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Cybersecurity"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Cybersecurity"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1287,7 +1288,7 @@ impacto:dpv-ContractualMeasure a rdfs:Class, skos:Concept ;
     skos:prefLabel "Contractual Measure"@en ;
     skos:definition "A contractual measure in the DPIA action plan."@en ;
     skos:broader dpv:LegalMeasure ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Action plan: contractual measures"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Action plan: contractual measures"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1297,7 +1298,7 @@ impacto:risk-Malfunction a rdfs:Class, skos:Concept ;
     skos:prefLabel "Malfunction"@en ;
     skos:definition "A failure of a system or component to operate as designed."@en ;
     skos:broader risk:TechnicalRiskConcept ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Malfunctions"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Malfunctions"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1307,7 +1308,7 @@ impacto:risk-DeviationFromDesign a rdfs:Class, skos:Concept ;
     skos:prefLabel "Deviation From Design"@en ;
     skos:definition "Processing that departs from its design specification."@en ;
     skos:broader risk:TechnicalRiskConcept ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Deviations from design"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Deviations from design"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1317,7 +1318,7 @@ impacto:risk-DeviationFromDefault a rdfs:Class, skos:Concept ;
     skos:prefLabel "Deviation From Default"@en ;
     skos:definition "Processing that departs from its default configuration."@en ;
     skos:broader risk:TechnicalRiskConcept ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Deviations from default"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Deviations from default"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1327,7 +1328,7 @@ impacto:risk-DataThreat a rdfs:Class, skos:Concept ;
     skos:prefLabel "Data Threat"@en ;
     skos:definition "A threat to personal data."@en ;
     skos:broader risk:Threat ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Data threat"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Data threat"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1338,7 +1339,7 @@ impacto:risk-DataConfidentialityThreat a rdfs:Class, skos:Concept ;
     skos:prefLabel "Data Confidentiality Threat"@en ;
     skos:definition "A threat to the confidentiality of data."@en ;
     skos:broader impacto:risk-DataThreat ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Threat to data confidentiality"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Threat to data confidentiality"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1349,7 +1350,7 @@ impacto:risk-DataIntegrityThreat a rdfs:Class, skos:Concept ;
     skos:prefLabel "Data Integrity Threat"@en ;
     skos:definition "A threat to the integrity of data."@en ;
     skos:broader impacto:risk-DataThreat ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Threat to data integrity"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Threat to data integrity"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1360,7 +1361,7 @@ impacto:risk-DataAvailabilityThreat a rdfs:Class, skos:Concept ;
     skos:prefLabel "Data Availability Threat"@en ;
     skos:definition "A threat to the availability of data."@en ;
     skos:broader impacto:risk-DataThreat ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Threat to data availability"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Threat to data availability"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1370,7 +1371,7 @@ impacto:risk-NonDefaultEvent a rdfs:Class, skos:Concept ;
     skos:prefLabel "Non-Default Event"@en ;
     skos:definition "An event caused by processing that departs from its default configuration."@en ;
     skos:broader risk:Incident ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Non-default events"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Non-default events"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1380,7 +1381,7 @@ impacto:risk-AbnormalEvent a rdfs:Class, skos:Concept ;
     skos:prefLabel "Abnormal Event"@en ;
     skos:definition "An event that departs from the normal operation of the processing."@en ;
     skos:broader risk:Incident ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Abnormal events"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Abnormal events"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1390,7 +1391,7 @@ impacto:risk-UnlawfulEvent a rdfs:Class, skos:Concept ;
     skos:prefLabel "Unlawful Event"@en ;
     skos:definition "An event involving processing that is not lawful."@en ;
     skos:broader risk:Incident ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Unlawful events"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Unlawful events"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1400,7 +1401,7 @@ impacto:risk-RiskMetric a rdfs:Class, skos:Concept ;
     skos:prefLabel "Risk Metric"@en ;
     skos:definition "A metric used to measure a risk."@en ;
     skos:broader risk:RiskAnalysis ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Method: risk metrics"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Method: risk metrics"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1410,7 +1411,7 @@ impacto:risk-RiskPrioritisation a rdfs:Class, skos:Concept ;
     skos:prefLabel "Risk Prioritisation"@en ;
     skos:definition "The ranking of risks by priority for action."@en ;
     skos:broader risk:RiskEvaluation ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Method: risk prioritisation"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Method: risk prioritisation"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1420,7 +1421,7 @@ impacto:risk-ModulatingFactor a rdfs:Class, skos:Concept ;
     skos:prefLabel "Modulating Factor"@en ;
     skos:definition "A factor that increases or decreases the likelihood or severity of a risk."@en ;
     skos:broader risk:RiskManagement ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Modulating factors"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Modulating factors"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1430,7 +1431,7 @@ impacto:dpv-ResidualRiskAssessment a rdfs:Class, skos:Concept ;
     skos:prefLabel "Residual Risk Assessment"@en ;
     skos:definition "The assessment of the risks that remain after measures are applied."@en ;
     skos:broader dpv:RiskAssessment ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Residual risk assessment (also FRIA: level after measures)"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Residual risk assessment (also FRIA: level after measures)"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1440,7 +1441,7 @@ impacto:dpv-ProcessingStage a rdfs:Class, skos:Concept ;
     skos:prefLabel "Processing Stage"@en ;
     skos:definition "A stage of the processing lifecycle, such as collection or storage."@en ;
     skos:broader dpv:ProcessingContext ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Functional sheet, processing stage"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Functional sheet, processing stage"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1450,7 +1451,7 @@ impacto:dpv-DataFlowDiagram a rdfs:Class, skos:Concept ;
     skos:prefLabel "Data Flow Diagram"@en ;
     skos:definition "A diagram showing how data flows through the processing."@en ;
     skos:broader tech:Documentation ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Functional sheet, data flow diagram"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Functional sheet, data flow diagram"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
@@ -1460,6 +1461,6 @@ impacto:dpv-EDPBGuidance a rdfs:Class, skos:Concept ;
     skos:prefLabel "EDPB Guidance"@en ;
     skos:definition "Guidance issued by the European Data Protection Board on when a DPIA is required."@en ;
     skos:broader dpv:Guideline ;
-    dct:source [ a schema:WebPage ; schema:name "DPIA template: Reasons for a DPIA (EDPB guidance)"@en ] ;
+    dct:source [ a schema:WebPage ; schema:name "DPIA template: Reasons for a DPIA (EDPB guidance)"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
