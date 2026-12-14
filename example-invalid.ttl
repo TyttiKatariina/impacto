@@ -6,12 +6,16 @@
 @prefix eu-gdpr:  <https://w3id.org/dpv/legal/eu/gdpr#> .
 @prefix eu-aiact: <https://w3id.org/dpv/legal/eu/aiact#> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:      <http://purl.org/dc/terms/> .
+@prefix risk:     <https://w3id.org/dpv/risk#> .
+@prefix eu-rights: <https://w3id.org/dpv/rights/eu#> .
 
 # =====================================================================================
 # IMPACTO negative test data for shapes.ttl (Part B).
 # Each record breaks one or more requirements on purpose. Validated together with
-# impacto.ttl, the shapes must report 13 violations and 1 warning (plus any Part A results
-# for the ontology itself):
+# the ontology, the shapes must report 28 violations and 8 warnings on these records
+# (13 violations and 1 warning for CQ1-CQ10, 15 violations and 7 warnings for CQ15-CQ16),
+# plus any Part A results for the ontology itself:
 #
 #   ex:P1               3 violations  CQ1, CQ2, CQ4
 #   ex:P2               1 violation   CQ3
@@ -20,6 +24,16 @@
 #   ex:P4               2 violations  CQ8/CQ9 Annex III point 2, CQ8 deployer category
 #   ex:P4-FRIANecessity 3 violations  CQ10 loc:EU, CQ8/CQ9 justification, CQ8 deployer
 #   ex:P5               1 violation   CQ8/CQ9 missing FRIA necessity assessment
+#   ex:P6               5 violations  CQ15 scope, risks, measures, systematic description, residual risk
+#                       2 warnings    CQ15 DPIA team, version log
+#   ex:P7-Risk1         1 violation   CQ15 risk level            1 warning  CQ15 risk source
+#   ex:P7-Risk2         1 violation   CQ15 high risk without a measure
+#   ex:P7-Measure       1 violation   CQ15 implementation status
+#   ex:P7-Transfer      1 violation   CQ15 third country
+#   ex:P8               5 violations  CQ16 tasks, affected groups, harms, human oversight, redress
+#                       1 warning     CQ16 governance mechanisms
+#   ex:P9-Harm          1 violation   CQ16 affected right        1 warning  CQ16 affected group
+#   ex:P9-Redress       2 warnings    CQ16 complaint processing, redress information
 #
 #   pyshacl -s shapes.ttl -a impacto.ttl tests/example-invalid.ttl
 # =====================================================================================
@@ -95,3 +109,78 @@ ex:IA5 a dpv:ImpactAssessment ;
 ex:P5 a dpv:Process ;
     rdfs:label "Invalid: high-risk AI process without a FRIA necessity assessment"@en ;
     dpv:isImplementedUsingTechnology ex:P5-System .
+
+
+# P6: an empty DPIA procedure: no scope, no systematic description, no risks, no measures,
+#     no residual risk assessment, no team and no version log.
+ex:P6 a eu-gdpr:DPIAProcedure ;
+    rdfs:label "Invalid: DPIA procedure without any of the content GDPR Art. 35(7) and the DPIA template ask for"@en .
+
+
+# P7: a DPIA procedure that is complete, but one risk has no level and no source, a high risk
+#     has no measure, a measure has no implementation status, and an international transfer
+#     names no third country.
+ex:P7-Process a impacto:eu-gdpr-DPIARequiredProcess ;
+    dpv:hasPurpose dpv:ServiceProvision ;
+    dpv:hasContext ex:P7-Transfer .
+
+ex:P7-Transfer a impacto:dpv-InternationalTransfer ;
+    rdfs:label "Invalid: international transfer without a third country"@en .
+
+ex:P7 a eu-gdpr:DPIAProcedure ;
+    rdfs:label "DPIA procedure whose risks and measures are incomplete"@en ;
+    dpv:hasScope ex:P7-Scope ;
+    dpv:hasContext ex:P7-Process ;
+    dpv:hasEntity ex:P7-Team ;
+    impacto:tech-usesDocumentation ex:P7-VersionLog ;
+    dpv:hasRisk ex:P7-Risk1, ex:P7-Risk2 ;
+    dpv:hasTechnicalMeasure ex:P7-Measure ;
+    dpv:hasAssessment ex:P7-Residual .
+
+ex:P7-Scope a impacto:eu-gdpr-DPIAScope .
+ex:P7-Team a impacto:dpv-DPIATeam .
+ex:P7-VersionLog a impacto:dpv-VersionLog .
+ex:P7-Residual a impacto:dpv-ResidualRiskAssessment .
+
+ex:P7-Risk1 a impacto:risk-DataConfidentialityThreat ;
+    rdfs:label "Invalid: risk without a level or a source"@en .
+
+ex:P7-Risk2 a impacto:risk-DataIntegrityThreat ;
+    rdfs:label "Invalid: high risk without a measure"@en ;
+    risk:hasRiskSource ex:P7-Malfunction ;
+    dpv:hasRiskLevel risk:HighRisk .
+
+ex:P7-Malfunction a impacto:risk-Malfunction .
+
+ex:P7-Measure a impacto:dpv-CybersecurityMeasure ;
+    rdfs:label "Invalid: measure without an implementation status"@en .
+
+
+# P8: an empty FRIA procedure: no tasks, no affected groups, no harms, no human oversight,
+#     no complaint or redress arrangements and no governance mechanisms.
+ex:P8 a impacto:eu-aiact-FRIAProcedure ;
+    rdfs:label "Invalid: FRIA procedure without any of the content AI Act Art. 27(1)(a)-(f) asks for"@en .
+
+
+# P9: a FRIA procedure that is complete, but its harm names no right and no group, and the
+#     redress mechanism records only how complaints are received.
+ex:P9 a impacto:eu-aiact-FRIAProcedure ;
+    rdfs:label "FRIA procedure whose harm and redress mechanism are incomplete"@en ;
+    dpv:hasContext ex:P9-Task ;
+    dpv:hasHumanSubject ex:P9-Group ;
+    dpv:hasImpact ex:P9-Harm ;
+    dpv:hasOrganisationalMeasure ex:P9-Oversight, ex:P9-Monitoring, ex:P9-Redress .
+
+ex:P9-Task a impacto:eu-aiact-Task .
+ex:P9-Group a impacto:dpv-GeneralPublic .
+ex:P9-Oversight a impacto:eu-aiact-HumanOversightTraining .
+ex:P9-Monitoring a impacto:eu-aiact-MonitoringMechanism .
+
+ex:P9-Harm a impacto:risk-FundamentalRightsHarm ;
+    rdfs:label "Invalid: fundamental rights harm without a right or an affected group"@en .
+
+ex:P9-Redress a impacto:eu-aiact-RedressMechanism ;
+    rdfs:label "Warning: redress mechanism with only the receiving step"@en ;
+    dct:hasPart ex:P9-Receiving .
+
+ex:P9-Receiving a impacto:eu-aiact-ComplaintReceiving .

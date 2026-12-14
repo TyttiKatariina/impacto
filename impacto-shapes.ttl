@@ -9,6 +9,8 @@
 @prefix eu-aiact: <https://w3id.org/dpv/legal/eu/aiact#> .
 @prefix tech:     <https://w3id.org/dpv/tech#> .
 @prefix loc:      <https://w3id.org/dpv/loc#> .
+@prefix risk:     <https://w3id.org/dpv/risk#> .
+@prefix dct:      <http://purl.org/dc/terms/> .
 @prefix impacto:  <https://tyttikatariina.github.io/IMPACTO/#> .
 @prefix shapes:   <https://tyttikatariina.github.io/IMPACTO/shapes#> .
 
@@ -16,6 +18,7 @@
 # IMPACTO SHACL shapes
 #   Part A  checks the ontology (impacto.rdf)
 #   Part B  checks records of DPIA and FRIA requirements (e.g. example.ttl)
+#           and, from v1.1, the content of DPIA and FRIA procedures (CQ15, CQ16)
 # Each message names the competency question and the article that was not met.
 # =====================================================================================
 
@@ -31,6 +34,8 @@ shapes: a owl:Ontology ;
         [ sh:prefix "eu-aiact" ; sh:namespace "https://w3id.org/dpv/legal/eu/aiact#"^^xsd:anyURI ] ,
         [ sh:prefix "tech" ;     sh:namespace "https://w3id.org/dpv/tech#"^^xsd:anyURI ] ,
         [ sh:prefix "loc" ;      sh:namespace "https://w3id.org/dpv/loc#"^^xsd:anyURI ] ,
+        [ sh:prefix "risk" ;     sh:namespace "https://w3id.org/dpv/risk#"^^xsd:anyURI ] ,
+        [ sh:prefix "dct" ;      sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ] ,
         [ sh:prefix "impacto" ;  sh:namespace "https://tyttikatariina.github.io/IMPACTO/#"^^xsd:anyURI ] .
 
 
@@ -272,5 +277,274 @@ shapes:FRIANecessityAssessmentShape a sh:NodeShape ;
                     ?entity a ?entityType .
                     FILTER(?entityType IN (eu-aiact:AIDeployer, impacto:eu-aiact-PublicLawGovernedDeployer, impacto:eu-aiact-PublicServiceProvidingPrivateEntityDeployer))
                 }
+            }"""
+    ] .
+
+
+# -------------------------------------------------------------------------------------
+# Part A (v1.1): the ontology, checked against DPV
+#   Run with the DPV 2.3 modules in the data graph; otherwise every external parent is reported.
+# -------------------------------------------------------------------------------------
+
+shapes:IMPACTOParentDefinedShape a sh:NodeShape ;
+    rdfs:label "IMPACTO term parent is defined"@en ;
+    sh:targetSubjectsOf skos:broader, rdfs:subPropertyOf ;
+    sh:sparql [
+        sh:message "NFR1: the parent of an IMPACTO term must be a term defined in DPV (or another IMPACTO term); {?parent} has no label." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this ?parent WHERE {
+                $this skos:broader|rdfs:subPropertyOf ?parent .
+                FILTER(STRSTARTS(STR($this), "https://tyttikatariina.github.io/IMPACTO/#"))
+                FILTER NOT EXISTS { ?parent skos:prefLabel ?label }
+            }"""
+    ] .
+
+shapes:IMPACTOTermSourceShape a sh:NodeShape ;
+    rdfs:label "IMPACTO term source"@en ;
+    sh:targetSubjectsOf skos:prefLabel ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this skos:prefLabel ?label .
+                FILTER(STRSTARTS(STR($this), "https://tyttikatariina.github.io/IMPACTO/#"))
+                FILTER NOT EXISTS { $this a owl:Ontology }
+                FILTER NOT EXISTS { $this dct:source ?source }
+            }"""
+    ] .
+
+
+# -------------------------------------------------------------------------------------
+# Part B (v1.1): content of a DPIA, following the DPIA template (CQ15)
+# -------------------------------------------------------------------------------------
+
+shapes:DPIAProcedureShape a sh:NodeShape ;
+    rdfs:label "CQ15 DPIA procedure content"@en ;
+    sh:targetClass eu-gdpr:DPIAProcedure ;
+    sh:property [
+        sh:path dpv:hasScope ;
+        sh:minCount 1 ;
+        sh:class impacto:eu-gdpr-DPIAScope ;
+        sh:message "CQ15: the DPIA must state its scope (impacto:eu-gdpr-DPIAScope)."
+    ] , [
+        sh:path dpv:hasRisk ;
+        sh:minCount 1 ;
+        sh:message "CQ15: the DPIA must assess the risks to the rights and freedoms of data subjects (GDPR Art. 35(7)(c))."
+    ] , [
+        sh:path [ sh:alternativePath ( dpv:hasTechnicalMeasure dpv:hasOrganisationalMeasure dpv:hasLegalMeasure ) ] ;
+        sh:minCount 1 ;
+        sh:message "CQ15: the DPIA must record the measures envisaged to address the risks (GDPR Art. 35(7)(d))."
+    ] ;
+    sh:sparql [
+        sh:message "CQ15: the DPIA must contain a systematic description of the processing and its purposes (GDPR Art. 35(7)(a)): link the processing with dpv:hasContext and give its purpose." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this a eu-gdpr:DPIAProcedure .
+                FILTER NOT EXISTS { $this dpv:hasContext ?process . ?process dpv:hasPurpose ?purpose }
+            }"""
+    ] , [
+        sh:message "CQ15: the DPIA must record a residual risk assessment (impacto:dpv-ResidualRiskAssessment), which decides whether prior consultation is needed (GDPR Art. 36(1))." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this a eu-gdpr:DPIAProcedure .
+                FILTER NOT EXISTS { $this dpv:hasAssessment ?residual . ?residual a impacto:dpv-ResidualRiskAssessment }
+            }"""
+    ] .
+
+shapes:DPIAProcedureDocumentationShape a sh:NodeShape ;
+    rdfs:label "CQ15 DPIA documentation (template fields)"@en ;
+    sh:targetClass eu-gdpr:DPIAProcedure ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message "CQ15: the DPIA template asks for the team behind the DPIA (impacto:dpv-DPIATeam)." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this a eu-gdpr:DPIAProcedure .
+                FILTER NOT EXISTS { $this dpv:hasEntity ?team . ?team a impacto:dpv-DPIATeam }
+            }"""
+    ] , [
+        sh:message "CQ15: the DPIA template asks for a version log (impacto:dpv-VersionLog)." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this a eu-gdpr:DPIAProcedure .
+                FILTER NOT EXISTS { $this impacto:tech-usesDocumentation ?log . ?log a impacto:dpv-VersionLog }
+            }"""
+    ] .
+
+shapes:DPIARiskShape a sh:NodeShape ;
+    rdfs:label "CQ15 risk assessed in a DPIA"@en ;
+    sh:target [ a sh:SPARQLTarget ;
+        sh:prefixes shapes: ;
+        sh:select """SELECT ?this WHERE { ?dpia a eu-gdpr:DPIAProcedure ; dpv:hasRisk ?this . }""" ] ;
+    sh:property [
+        sh:path dpv:hasRiskLevel ;
+        sh:minCount 1 ;
+        sh:message "CQ15: each risk in the DPIA must have a risk level (GDPR Art. 35(7)(c))."
+    ] , [
+        sh:path risk:hasRiskSource ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "CQ15: the DPIA template asks for the risk sources of each risk (e.g. impacto:risk-UnlawfulEvent, impacto:risk-Malfunction)."
+    ] ;
+    sh:sparql [
+        sh:message "CQ15: a high risk in the DPIA must be addressed by a measure (dpv:isMitigatedByMeasure) (GDPR Art. 35(7)(d))." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this dpv:hasRiskLevel risk:HighRisk .
+                FILTER NOT EXISTS { $this dpv:isMitigatedByMeasure ?measure }
+            }"""
+    ] .
+
+shapes:DPIAMeasureStatusShape a sh:NodeShape ;
+    rdfs:label "CQ15 implementation status of a DPIA measure"@en ;
+    sh:target [ a sh:SPARQLTarget ;
+        sh:prefixes shapes: ;
+        sh:select """SELECT ?this WHERE { ?dpia a eu-gdpr:DPIAProcedure ; dpv:hasTechnicalMeasure|dpv:hasOrganisationalMeasure|dpv:hasLegalMeasure ?this . }""" ] ;
+    sh:property [
+        sh:path dpv:hasStatus ;
+        sh:minCount 1 ;
+        sh:class impacto:dpv-ImplementationStatus ;
+        sh:message "CQ15: each measure in the DPIA action plan must have an implementation status (impacto:dpv-ImplementationStatus: planned, partially implemented or implemented)."
+    ] .
+
+shapes:InternationalTransferShape a sh:NodeShape ;
+    rdfs:label "CQ15 international transfer"@en ;
+    sh:targetClass impacto:dpv-InternationalTransfer ;
+    sh:property [
+        sh:path dpv:hasThirdCountry ;
+        sh:minCount 1 ;
+        sh:message "CQ15: an international transfer must name the third country (dpv:hasThirdCountry) (GDPR Chapter V)."
+    ] .
+
+
+# -------------------------------------------------------------------------------------
+# Part B (v1.1): content of a FRIA, following the FRIA template (CQ16)
+# -------------------------------------------------------------------------------------
+
+shapes:FRIAProcedureShape a sh:NodeShape ;
+    rdfs:label "CQ16 FRIA procedure content"@en ;
+    sh:targetClass impacto:eu-aiact-FRIAProcedure ;
+    sh:sparql [
+        sh:message "CQ16: the FRIA must describe the deployer's processes and tasks in which the system is used (impacto:eu-aiact-Task or impacto:eu-aiact-ProcessDescription) (AI Act Art. 27(1)(a))." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this a impacto:eu-aiact-FRIAProcedure .
+                FILTER NOT EXISTS {
+                    $this dpv:hasContext ?task .
+                    ?task a ?type . FILTER(?type IN (impacto:eu-aiact-Task, impacto:eu-aiact-ProcessDescription))
+                }
+            }"""
+    ] , [
+        sh:message "CQ16: the FRIA must name the categories of natural persons and groups likely to be affected (AI Act Art. 27(1)(c))." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this a impacto:eu-aiact-FRIAProcedure .
+                FILTER NOT EXISTS {
+                    $this dpv:hasHumanSubject ?group .
+                    ?group a/skos:broader* ?groupType .
+                    FILTER(?groupType IN (impacto:dpv-HumanGroup, dpv:VulnerableHuman, dpv:NaturalPerson))
+                }
+            }"""
+    ] , [
+        sh:message "CQ16: the FRIA must identify the specific risks of harm to the affected persons (impacto:risk-FundamentalRightsHarm) (AI Act Art. 27(1)(d))." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this a impacto:eu-aiact-FRIAProcedure .
+                FILTER NOT EXISTS { $this dpv:hasImpact ?harm . ?harm a/skos:broader* impacto:risk-FundamentalRightsHarm }
+            }"""
+    ] , [
+        sh:message "CQ16: the FRIA must describe the human oversight measures (a eu-aiact:DeployerHumanOversightMeasure, e.g. impacto:eu-aiact-HumanOversightTraining) (AI Act Art. 27(1)(e))." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this a impacto:eu-aiact-FRIAProcedure .
+                FILTER NOT EXISTS {
+                    $this dpv:hasOrganisationalMeasure|dpv:hasTechnicalMeasure ?m .
+                    ?m a/skos:broader* eu-aiact:DeployerHumanOversightMeasure
+                }
+            }"""
+    ] , [
+        sh:message "CQ16: the FRIA must describe the complaint and redress arrangements (impacto:eu-aiact-RedressMechanism or impacto:eu-aiact-ComplaintMechanism) (AI Act Art. 27(1)(f))." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this a impacto:eu-aiact-FRIAProcedure .
+                FILTER NOT EXISTS {
+                    $this dpv:hasOrganisationalMeasure ?m .
+                    ?m a/skos:broader* ?type . FILTER(?type IN (impacto:eu-aiact-RedressMechanism, impacto:eu-aiact-ComplaintMechanism))
+                }
+            }"""
+    ] .
+
+shapes:FRIAGovernanceShape a sh:NodeShape ;
+    rdfs:label "CQ16 FRIA internal governance mechanisms"@en ;
+    sh:targetClass impacto:eu-aiact-FRIAProcedure ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message "CQ16: the FRIA template asks for mechanisms to monitor, evaluate, report and respond to risks (e.g. impacto:eu-aiact-MonitoringMechanism) (AI Act Art. 27(1)(f))." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this a impacto:eu-aiact-FRIAProcedure .
+                FILTER NOT EXISTS {
+                    $this dpv:hasOrganisationalMeasure ?m .
+                    ?m a ?type .
+                    FILTER(?type IN (impacto:eu-aiact-MonitoringMechanism, impacto:eu-aiact-EvaluationMechanism, impacto:eu-aiact-ReportingMechanism, impacto:eu-aiact-ResponseMechanism))
+                }
+            }"""
+    ] .
+
+shapes:FundamentalRightsHarmShape a sh:NodeShape ;
+    rdfs:label "CQ16 fundamental rights harm"@en ;
+    sh:targetClass impacto:risk-FundamentalRightsHarm ;
+    sh:property [
+        sh:path dpv:hasImpactOn ;
+        sh:minCount 1 ;
+        sh:message "CQ16: a fundamental rights harm must name the right it affects (dpv:hasImpactOn, e.g. eu-rights:A21-NonDiscrimination) (AI Act Art. 27(1)(d))."
+    ] , [
+        sh:path dpv:hasHumanSubject ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "CQ16: the FRIA template asks which affected group each harm falls on (dpv:hasHumanSubject)."
+    ] .
+
+shapes:RedressMechanismShape a sh:NodeShape ;
+    rdfs:label "CQ16 complaint and redress steps"@en ;
+    sh:targetClass impacto:eu-aiact-RedressMechanism ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message "CQ16: the FRIA template asks how complaints are received, processed and how complainants are told of redress; no complaint receiving step (impacto:eu-aiact-ComplaintReceiving) is recorded." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this a impacto:eu-aiact-RedressMechanism .
+                FILTER NOT EXISTS { $this dct:hasPart ?step . ?step a impacto:eu-aiact-ComplaintReceiving }
+            }"""
+    ] , [
+        sh:message "CQ16: the FRIA template asks how complaints are received, processed and how complainants are told of redress; no complaint processing step (impacto:eu-aiact-ComplaintProcessing) is recorded." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this a impacto:eu-aiact-RedressMechanism .
+                FILTER NOT EXISTS { $this dct:hasPart ?step . ?step a impacto:eu-aiact-ComplaintProcessing }
+            }"""
+    ] , [
+        sh:message "CQ16: the FRIA template asks how complaints are received, processed and how complainants are told of redress; no redress information step (impacto:eu-aiact-ComplaintRedressInformation) is recorded." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this a impacto:eu-aiact-RedressMechanism .
+                FILTER NOT EXISTS { $this dct:hasPart ?step . ?step a impacto:eu-aiact-ComplaintRedressInformation }
             }"""
     ] .

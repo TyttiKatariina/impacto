@@ -11,6 +11,10 @@
 @prefix eu-aiact: <https://w3id.org/dpv/legal/eu/aiact#> .
 @prefix ie:       <https://w3id.org/dpv/legal/ie#> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:      <http://purl.org/dc/terms/> .
+@prefix risk:     <https://w3id.org/dpv/risk#> .
+@prefix eu-rights: <https://w3id.org/dpv/rights/eu#> .
+@prefix vair:     <https://w3id.org/vair#> .
 
 # =====================================================================================
 # IMPACTO worked examples. All organisations are fictional.
@@ -18,6 +22,11 @@
 #   EX1  Processing of special category data                 ->  DPIA required
 #   EX2  Biometric AI system, AI Act Annex III point 1(a)     ->  FRIA required and DPIA required
 #   EX3  Critical infrastructure AI system, Annex III point 2 ->  FRIA not required (exempt), no DPIA
+#   EX4  Credit scoring AI system, Annex III point 5(b)       ->  DPIA and FRIA required, both carried out
+#   EX5  Staff performance AI system, Annex III point 4(b)    ->  DPIA and FRIA required, FRIA carried out
+#
+# EX1-EX3 stop at the requirement (CQ1-CQ14). EX4 and EX5 go on to record the content of the DPIA
+# and the FRIA with the concepts taken from the DPIA and FRIA templates (CQ15, CQ16).
 #
 # Each example records whether an assessment is required, why, where, and who is responsible.
 # The processing is described with HAPT and DPV concepts. Justifications point to the conditions
@@ -26,9 +35,10 @@
 #
 # A DPIA requirement is recorded on the process (impacto:eu-gdpr-DPIARequiredProcess or
 # impacto:eu-gdpr-DPIANotRequiredProcess) and on the DPIA necessity assessment. A FRIA
-# requirement has no process class: it is recorded by the FRIA necessity assessment, its status
-# and the determinations given as context (eu-aiact:HighRiskAISystem, impacto:eu-aiact-NotExempt,
-# impacto:eu-aiact-Exempt).
+# requirement has no process class: it is recorded by the FRIA necessity assessment and its
+# statuses: the FRIA necessity status (impacto:eu-aiact-FRIARequired or impacto:eu-aiact-FRIAExempt)
+# and the exemption determination (impacto:eu-aiact-NotExempt or impacto:eu-aiact-Exempt), which is
+# itself a FRIA necessity status. eu-aiact:HighRiskAISystem is given as context.
 # =====================================================================================
 
 
@@ -111,8 +121,8 @@ ex:EX2-DPIANecessity a eu-gdpr:DPIANecessityAssessment ;
 
 ex:EX2-FRIANecessity a impacto:eu-aiact-FRIANecessityAssessment ;
     rdfs:label "Is a FRIA required for EX2?"@en ;
-    dpv:hasStatus impacto:eu-aiact-FRIARequired ;
-    dpv:hasContext eu-aiact:HighRiskAISystem, impacto:eu-aiact-NotExempt ;
+    dpv:hasStatus impacto:eu-aiact-FRIARequired, impacto:eu-aiact-NotExempt ;  # Art. 27(1) exemption does not apply
+    dpv:hasContext eu-aiact:HighRiskAISystem ;
     dpv:hasJustification annex3:C1a ;
     dpv:hasResponsibleEntity ex:TransportAuthority ;
     dpv:hasJurisdiction loc:EU, loc:IE ;
@@ -145,9 +155,367 @@ ex:EX3-Processing a dpv:Process ;
 
 ex:EX3-FRIANecessity a impacto:eu-aiact-FRIANecessityAssessment ;
     rdfs:label "Is a FRIA required for EX3?"@en ;
-    dpv:hasStatus impacto:eu-aiact-FRIAExempt ;
-    dpv:hasContext eu-aiact:HighRiskAISystem, impacto:eu-aiact-Exempt ;
+    dpv:hasStatus impacto:eu-aiact-FRIAExempt, impacto:eu-aiact-Exempt ;
+    dpv:hasContext eu-aiact:HighRiskAISystem ;
     dpv:hasJustification annex3:C2 ;
     dpv:hasResponsibleEntity ex:WaterUtility ;
     dpv:hasJurisdiction loc:EU, loc:AT ;
     rdfs:comment "Art. 27(1) excludes high-risk AI systems intended to be used in the area listed in Annex III point 2."@en .
+
+
+# -------------------------------------------------------------------------------------
+# EX4  Credit scoring AI system (Annex III point 5(b)): DPIA and FRIA required and carried out
+#
+# A bank in Ireland uses an AI system to establish the credit score of loan applicants.
+# Annex III point 5(b) makes the system high-risk, and Art. 27(1) requires a FRIA from any
+# deployer of a 5(b) system, so the bank (a private entity) must carry one out. Profiling with
+# legal effects and the innovative use of AI require a DPIA (eu-gdpr:C4a, C6, C9).
+# EX4 then records the DPIA procedure (CQ15) and the FRIA procedure (CQ16).
+# The status values planned / partially implemented / implemented are not defined in IMPACTO,
+# so they are written here as example individuals of impacto:dpv-ImplementationStatus.
+# -------------------------------------------------------------------------------------
+
+ex:EX4 a dpv:ImpactAssessment ;
+    rdfs:label "EX4 DPIA and FRIA for an AI system that establishes the credit score of loan applicants"@en ;
+    dpv:hasProcess ex:EX4-Processing ;
+    dpv:hasAssessment ex:EX4-DPIANecessity, ex:EX4-FRIANecessity, ex:EX4-DPIAProcedure, ex:EX4-FRIAProcedure .
+
+ex:Bank a dpv:DataController, eu-aiact:AIDeployer ;
+    rdfs:label "Retail bank (example)"@en ;
+    dpv:hasDataProtectionOfficer ex:BankDPO ;
+    dpv:hasJurisdiction loc:IE .
+
+ex:BankDPO a dpv:DataProtectionOfficer ;
+    rdfs:label "Data protection officer of the bank"@en .
+
+ex:CreditScoringAI a eu-aiact:HighRiskAISystem-AnnexIII-5-b, eu-aiact:HighRiskAISystem ;
+    rdfs:label "AI system that establishes the credit score of natural persons"@en ;
+    tech:hasDeployer ex:Bank .
+
+# --- the processing and its systematic description (CQ15) ---
+
+ex:EX4-LoanApproval a impacto:dpv-BusinessProcess ;
+    rdfs:label "Consumer loan approval"@en .
+
+ex:EX4-Processing a impacto:eu-gdpr-DPIARequiredProcess ;
+    rdfs:label "Establishing the credit score of consumer loan applicants with an AI system"@en ;
+    dct:isPartOf ex:EX4-LoanApproval ;
+    dpv:hasPurpose vair:AssessingCreditworthiness ;
+    dpv:hasProcessing eu-gdpr:Profiling ;
+    dpv:hasContext dpv:ScoringOfIndividuals, dpv:InnovativeUseofNewTechnologies,
+                   ex:EX4-Nature, ex:EX4-Relationship, ex:EX4-Transfer, ex:EX4-StageCollection, ex:EX4-StageScoring ;
+    dpv:hasDataSubject dpv:Applicant ;
+    dpv:hasDataController ex:Bank ;
+    dpv:isImplementedUsingTechnology ex:CreditScoringAI ;
+    dpv:hasJurisdiction loc:IE .
+
+ex:EX4-Nature a impacto:dpv-ProcessingNature ;
+    rdfs:label "Automated scoring of income, repayment history and existing debts"@en .
+
+ex:EX4-Relationship a impacto:dpv-ControllerDataSubjectRelationship ;
+    rdfs:label "Applicants are prospective customers of the bank"@en .
+
+ex:EX4-Transfer a impacto:dpv-InternationalTransfer ;
+    rdfs:label "Model hosting by a processor in the United States"@en ;
+    dpv:hasThirdCountry loc:US .
+
+ex:EX4-StageCollection a impacto:dpv-ProcessingStage ;
+    rdfs:label "Collection of the application form and credit bureau data"@en ;
+    dpv:isBefore ex:EX4-StageScoring .
+
+ex:EX4-StageScoring a impacto:dpv-ProcessingStage ;
+    rdfs:label "Scoring by the AI system"@en .
+
+ex:EX4-DataFlow a impacto:dpv-DataFlowDiagram ;
+    rdfs:label "Data flow diagram of the credit scoring process"@en .
+
+# --- the requirement (CQ1, CQ8) ---
+
+ex:EX4-DPIANecessity a eu-gdpr:DPIANecessityAssessment ;
+    rdfs:label "Is a DPIA required for EX4?"@en ;
+    dpv:hasStatus eu-gdpr:DPIARequired ;
+    dpv:hasJustification eu-gdpr:C4a, eu-gdpr:C6, eu-gdpr:C9 ;
+    dpv:hasResponsibleEntity ex:Bank ;
+    dpv:hasJurisdiction loc:IE ;
+    dpv:isBefore ex:EX4-DPIAProcedure .
+
+ex:EX4-FRIANecessity a impacto:eu-aiact-FRIANecessityAssessment ;
+    rdfs:label "Is a FRIA required for EX4?"@en ;
+    dpv:hasStatus impacto:eu-aiact-FRIARequired, impacto:eu-aiact-NotExempt ;  # Art. 27(1) exemption does not apply
+    dpv:hasContext eu-aiact:HighRiskAISystem ;
+    dpv:hasJustification annex3:C5b ;
+    dpv:hasResponsibleEntity ex:Bank ;
+    dpv:hasJurisdiction loc:EU, loc:IE ;
+    dpv:isBefore ex:EX4-FRIAProcedure ;
+    rdfs:comment "Art. 27(1) requires a FRIA from every deployer of a system referred to in Annex III point 5(b)."@en .
+
+# --- the DPIA procedure (CQ15) ---
+
+ex:EX4-DPIAProcedure a eu-gdpr:DPIAProcedure ;
+    rdfs:label "DPIA of the credit scoring process"@en ;
+    dpv:hasScope ex:EX4-DPIAScope ;
+    dpv:hasContext ex:EX4-Processing ;
+    dpv:hasResponsibleEntity ex:Bank ;
+    dpv:hasEntity ex:EX4-DPIATeam ;
+    impacto:tech-usesDocumentation ex:EX4-DataFlow, ex:EX4-VersionLog, ex:EX4-EDPBGuidance ;
+    dpv:hasDuration ex:EX4-Expiry ;
+    dpv:hasRisk ex:EX4-Risk-Confidentiality, ex:EX4-Risk-Integrity, ex:EX4-Risk-Availability ;
+    dpv:hasTechnicalMeasure ex:EX4-Encryption ;
+    dpv:hasOrganisationalMeasure ex:EX4-PrivacyNotice, ex:EX4-AccuracyReview, ex:EX4-CodeOfConduct ;
+    dpv:hasLegalMeasure ex:EX4-ProcessorContract ;
+    dpv:hasAssessment ex:EX4-RiskPrioritisation, ex:EX4-ResidualRisk ;
+    dpv:hasJurisdiction loc:IE .
+
+ex:EX4-DPIAScope a impacto:eu-gdpr-DPIAScope ;
+    rdfs:label "Covers credit scoring of consumer loan applicants; does not cover mortgage underwriting"@en .
+
+ex:EX4-DPIATeam a impacto:dpv-DPIATeam ;
+    rdfs:label "Credit risk, IT security and the data protection officer"@en ;
+    dpv:hasEntity ex:BankDPO .
+
+ex:EX4-VersionLog a impacto:dpv-VersionLog ;
+    rdfs:label "Version 1.0, first DPIA before deployment"@en .
+
+ex:EX4-EDPBGuidance a impacto:dpv-EDPBGuidance ;
+    rdfs:label "WP248 rev.01 guidelines on DPIA (endorsed by the EDPB)"@en .
+
+ex:EX4-Expiry a impacto:eu-gdpr-DPIAExpirationCondition ;
+    rdfs:label "Reassess when the model is retrained or after 12 months"@en .
+
+ex:Planned a impacto:dpv-ImplementationStatus ; rdfs:label "Planned"@en .
+ex:PartiallyImplemented a impacto:dpv-ImplementationStatus ; rdfs:label "Partially implemented"@en .
+ex:Implemented a impacto:dpv-ImplementationStatus ; rdfs:label "Implemented"@en .
+
+ex:EX4-Encryption a impacto:dpv-CybersecurityMeasure ;
+    rdfs:label "Encryption of applicant data at rest and in transit"@en ;
+    dpv:hasStatus ex:Implemented .
+
+ex:EX4-PrivacyNotice a impacto:dpv-InformationProvisionMeasure ;
+    rdfs:label "Notice to applicants about automated scoring and the right to human intervention"@en ;
+    dpv:hasStatus ex:Implemented .
+
+ex:EX4-AccuracyReview a dpv:OrganisationalMeasure ;
+    rdfs:label "Quarterly review of credit bureau data accuracy"@en ;
+    dpv:hasContext impacto:dpv-DataQuality ;
+    dpv:hasStatus ex:PartiallyImplemented .
+
+ex:EX4-CodeOfConduct a impacto:eu-gdpr-ApprovedCodeOfConductCompliance ;
+    rdfs:label "Compliance with the approved code of conduct for credit reporting (GDPR Art. 35(8))"@en ;
+    dpv:hasStatus ex:Implemented .
+
+ex:EX4-ProcessorContract a impacto:dpv-ContractualMeasure ;
+    rdfs:label "Data processing agreement with standard contractual clauses for the hosting provider"@en ;
+    dpv:hasStatus ex:Planned .
+
+ex:EX4-Risk-Confidentiality a impacto:risk-DataConfidentialityThreat ;
+    rdfs:label "Disclosure of applicants' financial data"@en ;
+    risk:hasRiskSource ex:EX4-UnlawfulAccess ;
+    dpv:hasConsequence ex:EX4-DataProtectionHarm ;
+    dpv:hasRiskLevel risk:HighRisk ;
+    dpv:isMitigatedByMeasure ex:EX4-Encryption, ex:EX4-ProcessorContract .
+
+ex:EX4-Risk-Integrity a impacto:risk-DataIntegrityThreat ;
+    rdfs:label "Wrong scores from inaccurate or altered input data"@en ;
+    risk:hasRiskSource ex:EX4-Malfunction, ex:EX4-DesignDeviation ;
+    dpv:hasConsequence ex:EX4-DataProtectionHarm ;
+    dpv:hasRiskLevel risk:ModerateRisk ;
+    dpv:isMitigatedByMeasure ex:EX4-AccuracyReview .
+
+ex:EX4-Risk-Availability a impacto:risk-DataAvailabilityThreat ;
+    rdfs:label "Scores unavailable during an outage of the hosting provider"@en ;
+    risk:hasRiskSource ex:EX4-Outage, ex:EX4-FallbackMode ;
+    dpv:hasRiskLevel risk:LowRisk ;
+    dpv:isMitigatedByMeasure ex:EX4-ProcessorContract .
+
+ex:EX4-UnlawfulAccess a impacto:risk-UnlawfulEvent ;
+    rdfs:label "Unauthorised access to the scoring database"@en ;
+    dpv:hasContext ex:EX4-InternetExposure .
+
+ex:EX4-InternetExposure a impacto:risk-ModulatingFactor ;
+    rdfs:label "Scoring API reachable from the internet increases likelihood"@en .
+
+ex:EX4-Malfunction a impacto:risk-Malfunction ;
+    rdfs:label "Failure of the credit bureau data feed"@en .
+
+ex:EX4-DesignDeviation a impacto:risk-DeviationFromDesign ;
+    rdfs:label "Model features drift from the documented design"@en .
+
+ex:EX4-Outage a impacto:risk-AbnormalEvent ;
+    rdfs:label "Outage of the hosting provider"@en .
+
+ex:EX4-FallbackMode a impacto:risk-NonDefaultEvent, impacto:risk-DeviationFromDefault ;
+    rdfs:label "Manual fallback scoring used instead of the default automated configuration"@en .
+
+ex:EX4-DataProtectionHarm a impacto:risk-DataProtectionHarm ;
+    rdfs:label "Loss of confidentiality or accuracy of applicants' personal data"@en .
+
+ex:EX4-RiskMetric a impacto:risk-RiskMetric ;
+    rdfs:label "Likelihood x severity on a 4 x 4 matrix"@en .
+
+ex:EX4-RiskPrioritisation a impacto:risk-RiskPrioritisation ;
+    rdfs:label "Risks ranked by matrix score: confidentiality, integrity, availability"@en ;
+    dpv:hasContext ex:EX4-RiskMetric ;
+    dpv:isBefore ex:EX4-ResidualRisk .
+
+ex:EX4-ResidualRisk a impacto:dpv-ResidualRiskAssessment ;
+    rdfs:label "Residual risk after measures: low, so no prior consultation of the DPA"@en ;
+    dpv:hasRiskLevel risk:LowRisk .
+
+# --- the FRIA procedure (CQ16) ---
+
+ex:EX4-FRIAProcedure a impacto:eu-aiact-FRIAProcedure ;
+    rdfs:label "FRIA of the credit scoring system"@en ;
+    dpv:hasContext ex:EX4-TaskScoring ;
+    dpv:hasHumanSubject ex:EX4-Women, ex:EX4-ThirdCountryNationals, ex:EX4-LowIncome, ex:EX4-SociallyExcluded,
+                        ex:EX4-PersonsWithDisabilities, ex:EX4-MinorityEthnic ;
+    dpv:hasImpact ex:EX4-DiscriminationHarm, ex:EX4-DataProtectionHarm ;
+    dpv:hasOrganisationalMeasure ex:EX4-OversightTraining, ex:EX4-OversightCompetence,
+                                 ex:EX4-OversightAuthority, ex:EX4-OversightSupport,
+                                 ex:EX4-Monitoring, ex:EX4-Evaluation, ex:EX4-Reporting, ex:EX4-Response, ex:EX4-Redress ;
+    impacto:tech-usesDocumentation ex:EX4-DPIAProcedure ;
+    dpv:hasDuration ex:EX4-PeriodOfUse ;      # FRIA (b) period of use, reused from DPV
+    dpv:hasFrequency ex:EX4-FrequencyOfUse ;  # FRIA (b) frequency of use, reused from DPV
+    dpv:hasJurisdiction loc:EU, loc:IE .
+
+ex:EX4-PeriodOfUse a dpv:EndlessDuration ;
+    rdfs:label "Used for every loan application until the system is withdrawn"@en .
+
+ex:EX4-FrequencyOfUse a dpv:ContinuousFrequency ;
+    rdfs:label "Used on each incoming credit application"@en .
+
+ex:EX4-TaskScoring a impacto:eu-aiact-Task ;
+    rdfs:label "Loan officer reviews the AI credit score before deciding"@en ;
+    dct:isPartOf ex:EX4-Processing .
+
+ex:EX4-Women a impacto:dpv-Women ; rdfs:label "Women applying for loans"@en .
+ex:EX4-ThirdCountryNationals a impacto:dpv-ThirdCountryNationals ; rdfs:label "Applicants without EU nationality and short credit histories"@en .
+ex:EX4-LowIncome a impacto:dpv-PersonsInVulnerableEconomicSituation ; rdfs:label "Low-income applicants"@en .
+ex:EX4-SociallyExcluded a impacto:dpv-PersonsInVulnerableSocialSituation ; rdfs:label "Applicants without a fixed address"@en .
+ex:EX4-PersonsWithDisabilities a impacto:dpv-PersonsWithDisabilities ; rdfs:label "Applicants receiving disability allowance as income"@en .
+ex:EX4-MinorityEthnic a impacto:dpv-PersonsOfMinorityEthnicBackground ; rdfs:label "Applicants of minority ethnic background"@en .
+
+ex:EX4-DiscriminationHarm a impacto:risk-FundamentalRightsHarm ;
+    rdfs:label "Lower scores for groups under-represented in the training data"@en ;
+    dpv:hasImpactOn eu-rights:A21-NonDiscrimination ;
+    dpv:hasHumanSubject ex:EX4-Women, ex:EX4-ThirdCountryNationals, ex:EX4-MinorityEthnic ;
+    dpv:hasRiskLevel risk:HighRisk .
+
+ex:EX4-OversightTraining a impacto:eu-aiact-HumanOversightTraining ; rdfs:label "Training of loan officers on the limits of the score"@en .
+ex:EX4-OversightCompetence a impacto:eu-aiact-HumanOversightCompetence ; rdfs:label "Loan officers with credit risk qualification"@en .
+ex:EX4-OversightAuthority a impacto:eu-aiact-HumanOversightAuthority ; rdfs:label "Loan officers may override the score"@en .
+ex:EX4-OversightSupport a impacto:eu-aiact-HumanOversightSupport ; rdfs:label "Explanations of the main factors behind each score"@en .
+
+ex:EX4-Monitoring a impacto:eu-aiact-MonitoringMechanism ; rdfs:label "Monthly approval rates by group"@en .
+ex:EX4-Evaluation a impacto:eu-aiact-EvaluationMechanism ; rdfs:label "Annual bias audit of the model"@en .
+ex:EX4-Reporting a impacto:eu-aiact-ReportingMechanism ; rdfs:label "Escalation of disparities to the compliance officer"@en .
+ex:EX4-Response a impacto:eu-aiact-ResponseMechanism ; rdfs:label "Suspension of automated scoring for an affected group"@en .
+
+ex:EX4-Redress a impacto:eu-aiact-RedressMechanism ;
+    rdfs:label "Complaints and redress for declined applicants"@en ;
+    dct:hasPart ex:EX4-ComplaintReceiving, ex:EX4-ComplaintProcessing, ex:EX4-ComplaintRedressInfo .
+
+ex:EX4-ComplaintReceiving a impacto:eu-aiact-ComplaintReceiving ; rdfs:label "Online complaint form"@en .
+ex:EX4-ComplaintProcessing a impacto:eu-aiact-ComplaintProcessing ; rdfs:label "Human review of the decision within 15 days"@en .
+ex:EX4-ComplaintRedressInfo a impacto:eu-aiact-ComplaintRedressInformation ; rdfs:label "Information on the Financial Services Ombudsman"@en .
+
+ex:EX4-FRIANotification a impacto:eu-aiact-FRIANotification ;
+    rdfs:label "Notification of the FRIA results to the market surveillance authority"@en ;
+    dpv:hasContext impacto:eu-aiact-FirstUse ;
+    dpv:hasStatus impacto:eu-aiact-FRIANotificationSent .
+
+
+# -------------------------------------------------------------------------------------
+# EX5  Staff performance AI system (Annex III point 4(b)): FRIA required and carried out
+#
+# A public university in Finland uses an AI system to allocate teaching tasks and evaluate the
+# performance of academic staff. Annex III point 4(b) makes it high-risk; the university is a
+# body governed by public law, so Art. 27(1) requires a FRIA. Profiling of employees requires a
+# DPIA. EX5 records the FRIA procedure and shows the other affected groups and rights from the
+# FRIA template (CQ16): workers' rights and academic freedom.
+# -------------------------------------------------------------------------------------
+
+ex:EX5 a dpv:ImpactAssessment ;
+    rdfs:label "EX5 FRIA for an AI system that allocates tasks to and evaluates university staff"@en ;
+    dpv:hasProcess ex:EX5-Processing ;
+    dpv:hasAssessment ex:EX5-DPIANecessity, ex:EX5-FRIANecessity, ex:EX5-FRIAProcedure .
+
+ex:University a dpv:DataController, eu-aiact:AIDeployer, impacto:eu-aiact-PublicLawGovernedDeployer, hapt:dpv-PublicLawBody ;
+    rdfs:label "Public university (example)"@en ;
+    dpv:hasDataProtectionOfficer ex:UniversityDPO ;
+    dpv:hasJurisdiction loc:FI .
+
+ex:UniversityDPO a dpv:DataProtectionOfficer ;
+    rdfs:label "Data protection officer of the university"@en .
+
+ex:StaffAI a eu-aiact:HighRiskAISystem-AnnexIII-4-b, eu-aiact:HighRiskAISystem ;
+    rdfs:label "AI system that allocates teaching and evaluates staff performance"@en ;
+    tech:hasDeployer ex:University .
+
+ex:EX5-Processing a impacto:eu-gdpr-DPIARequiredProcess ;
+    rdfs:label "Allocating teaching tasks and evaluating the performance of academic staff with an AI system"@en ;
+    dpv:hasPurpose dpv:PersonnelPerformanceEvaluation ;
+    dpv:hasProcessing eu-gdpr:Profiling ;
+    dpv:hasDataSubject dpv:Employee ;
+    dpv:hasDataController ex:University ;
+    dpv:isImplementedUsingTechnology ex:StaffAI ;
+    dpv:hasJurisdiction loc:FI .
+
+ex:EX5-DPIANecessity a eu-gdpr:DPIANecessityAssessment ;
+    rdfs:label "Is a DPIA required for EX5?"@en ;
+    dpv:hasStatus eu-gdpr:DPIARequired ;
+    dpv:hasJustification eu-gdpr:C4a, eu-gdpr:C9 ;
+    dpv:hasResponsibleEntity ex:University ;
+    dpv:hasJurisdiction loc:FI .
+
+ex:EX5-FRIANecessity a impacto:eu-aiact-FRIANecessityAssessment ;
+    rdfs:label "Is a FRIA required for EX5?"@en ;
+    dpv:hasStatus impacto:eu-aiact-FRIARequired, impacto:eu-aiact-NotExempt ;  # Art. 27(1) exemption does not apply
+    dpv:hasContext eu-aiact:HighRiskAISystem ;
+    dpv:hasJustification annex3:C4b ;
+    dpv:hasResponsibleEntity ex:University ;
+    dpv:hasJurisdiction loc:EU, loc:FI ;
+    dpv:isBefore ex:EX5-FRIAProcedure .
+
+ex:EX5-FRIAProcedure a impacto:eu-aiact-FRIAProcedure ;
+    rdfs:label "FRIA of the staff performance system"@en ;
+    dpv:hasContext ex:EX5-TaskAllocation ;
+    dpv:hasHumanSubject ex:EX5-Women, ex:EX5-PersonsWithDisabilities, ex:EX5-LGBTIQ, ex:EX5-Religious,
+                        ex:EX5-Belief, ex:EX5-RacialMinority, ex:EX5-ThirdCountryNationals, ex:EX5-Students ;
+    dpv:hasImpact ex:EX5-WorkersRightsHarm, ex:EX5-AcademicFreedomHarm ;
+    dpv:hasOrganisationalMeasure ex:EX5-OversightTraining, ex:EX5-OversightAuthority, ex:EX5-Monitoring, ex:EX5-Redress ;
+    dpv:hasJurisdiction loc:EU, loc:FI .
+
+ex:EX5-TaskAllocation a impacto:eu-aiact-Task ;
+    rdfs:label "Head of department confirms the proposed teaching allocation"@en ;
+    dct:isPartOf ex:EX5-Processing .
+
+ex:EX5-Women a impacto:dpv-Women ; rdfs:label "Women academics"@en .
+ex:EX5-PersonsWithDisabilities a impacto:dpv-PersonsWithDisabilities ; rdfs:label "Staff with disabilities"@en .
+ex:EX5-LGBTIQ a impacto:dpv-LGBTIQPlusPersons ; rdfs:label "LGBTIQ+ staff"@en .
+ex:EX5-Religious a impacto:dpv-PersonsOfReligiousGroups ; rdfs:label "Staff observing religious holidays"@en .
+ex:EX5-Belief a impacto:dpv-PersonsOfBeliefGroups ; rdfs:label "Staff of non-religious belief groups"@en .
+ex:EX5-RacialMinority a impacto:dpv-PersonsOfRacialMinorities ; rdfs:label "Staff of racial minorities"@en .
+ex:EX5-ThirdCountryNationals a impacto:dpv-ThirdCountryNationals ; rdfs:label "Staff on work permits"@en .
+ex:EX5-Students a impacto:dpv-GeneralPublic ; rdfs:label "Students and the public who rely on teaching quality"@en .
+
+ex:EX5-WorkersRightsHarm a impacto:risk-FundamentalRightsHarm ;
+    rdfs:label "Unfair working conditions from opaque task allocation"@en ;
+    dpv:hasImpactOn impacto:eu-rights-WorkersRights ;
+    dpv:hasHumanSubject ex:EX5-Women, ex:EX5-PersonsWithDisabilities .
+
+ex:EX5-AcademicFreedomHarm a impacto:risk-FundamentalRightsHarm ;
+    rdfs:label "Chilling effect on research topics that score poorly"@en ;
+    dpv:hasImpactOn impacto:eu-rights-AcademicFreedom ;
+    dpv:hasHumanSubject ex:EX5-Women, ex:EX5-ThirdCountryNationals, ex:EX5-LGBTIQ .
+
+ex:EX5-OversightTraining a impacto:eu-aiact-HumanOversightTraining ; rdfs:label "Training for heads of department"@en .
+ex:EX5-OversightAuthority a impacto:eu-aiact-HumanOversightAuthority ; rdfs:label "Heads of department may reject any allocation"@en .
+ex:EX5-Monitoring a impacto:eu-aiact-MonitoringMechanism ; rdfs:label "Workload by group reviewed each semester"@en .
+
+ex:EX5-Redress a impacto:eu-aiact-RedressMechanism ;
+    rdfs:label "Staff grievance procedure"@en ;
+    dct:hasPart ex:EX5-ComplaintReceiving, ex:EX5-ComplaintProcessing, ex:EX5-ComplaintRedressInfo .
+
+ex:EX5-ComplaintReceiving a impacto:eu-aiact-ComplaintReceiving ; rdfs:label "Grievance submitted to HR or the staff union"@en .
+ex:EX5-ComplaintProcessing a impacto:eu-aiact-ComplaintProcessing ; rdfs:label "Joint HR and union review"@en .
+ex:EX5-ComplaintRedressInfo a impacto:eu-aiact-ComplaintRedressInformation ; rdfs:label "Information on appeal to the labour court"@en .

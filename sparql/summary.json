@@ -1,0 +1,211 @@
+[
+  {
+    "query": "cq01.rq",
+    "title": "CQ1: How is a process that requires a DPIA represented?",
+    "rows": 8,
+    "answered": true,
+    "not_found": [],
+    "impacto_terms_not_in_examples": [
+      "impacto:eu-gdpr-DPIAProcess"
+    ]
+  },
+  {
+    "query": "cq02.rq",
+    "title": "CQ2: What are the roles associated with a DPIA?",
+    "rows": 7,
+    "answered": true,
+    "not_found": [],
+    "impacto_terms_not_in_examples": []
+  },
+  {
+    "query": "cq03.rq",
+    "title": "CQ3: How is a process that does not require a DPIA represented?",
+    "rows": 9,
+    "answered": true,
+    "not_found": [],
+    "impacto_terms_not_in_examples": [
+      "impacto:eu-gdpr-DPIANotRequiredProcess",
+      "impacto:dpv-DPIAExemption",
+      "impacto:dpv-DPIAExemptionA35"
+    ]
+  },
+  {
+    "query": "cq04.rq",
+    "title": "CQ4: In which jurisdictions does this process always require a DPIA?",
+    "rows": 73,
+    "answered": true,
+    "not_found": [],
+    "impacto_terms_not_in_examples": []
+  },
+  {
+    "query": "cq05.rq",
+    "title": "CQ5: How is the procedure of conducting a DPIA represented?",
+    "rows": 14,
+    "answered": true,
+    "not_found": [],
+    "impacto_terms_not_in_examples": []
+  },
+  {
+    "query": "cq06.rq",
+    "title": "CQ6: How are changes in the risk of processing operations categorised, and how is the review of the DPIA recorded?",
+    "rows": 9,
+    "answered": true,
+    "not_found": [],
+    "impacto_terms_not_in_examples": [
+      "impacto:eu-gdpr-RiskChangeCategory",
+      "impacto:eu-gdpr-PredeterminedRiskChange",
+      "impacto:eu-gdpr-NonpredeterminedRiskChange",
+      "impacto:eu-gdpr-DPIAReviewStatus",
+      "impacto:eu-gdpr-DPIAReviewPending",
+      "impacto:eu-gdpr-DPIAReviewComplete",
+      "impacto:eu-gdpr-hasRiskChangeCategory",
+      "impacto:eu-gdpr-hasChangeDescription"
+    ]
+  },
+  {
+    "query": "cq07.rq",
+    "title": "CQ7: Which authority must be consulted after the DPIA?",
+    "rows": 6,
+    "answered": true,
+    "not_found": [],
+    "impacto_terms_not_in_examples": []
+  },
+  {
+    "query": "cq08.rq",
+    "title": "CQ8: How is a process that requires a FRIA represented?",
+    "rows": 13,
+    "answered": true,
+    "not_found": [],
+    "impacto_terms_not_in_examples": [
+      "impacto:eu-aiact-FRIANecessityDetermination",
+      "impacto:eu-aiact-PublicServiceProvidingPrivateEntityDeployer"
+    ]
+  },
+  {
+    "query": "cq09.rq",
+    "title": "CQ9: How is a process that does not require a FRIA represented?",
+    "rows": 8,
+    "answered": true,
+    "not_found": [],
+    "impacto_terms_not_in_examples": [
+      "impacto:eu-aiact-FRIANotRequired",
+      "impacto:eu-aiact-FRIAExemptions"
+    ]
+  },
+  {
+    "query": "cq10.rq",
+    "title": "CQ10: Which is the applicable jurisdiction for the FRIA requirement?",
+    "rows": 8,
+    "answered": true,
+    "not_found": [],
+    "impacto_terms_not_in_examples": []
+  },
+  {
+    "query": "cq11.rq",
+    "title": "CQ11: How is the procedure of conducting a FRIA, and its outcome, represented?",
+    "rows": 28,
+    "answered": true,
+    "not_found": [],
+    "impacto_terms_not_in_examples": [
+      "impacto:eu-aiact-ProcessDescription",
+      "impacto:ai-AISubject",
+      "impacto:ai-NaturalPersonCategorySubjects",
+      "impacto:dpv-AffectedEntity",
+      "impacto:eu-rights-FundamentalRightsEngagement",
+      "impacto:eu-rights-AffectedRight",
+      "impacto:eu-aiact-InternalGovernanceMeasures",
+      "impacto:eu-aiact-ComplaintMechanism",
+      "impacto:eu-aiact-ConsultationWithAffectedEntities",
+      "impacto:eu-aiact-ConsultationWithProvider",
+      "impacto:eu-aiact-FRIAOutcome",
+      "impacto:eu-aiact-FRIAOutcomeStatus",
+      "impacto:eu-aiact-FRIAPermitsDeployment",
+      "impacto:eu-aiact-FRIAProhibitsDeployment",
+      "impacto:eu-aiact-FRIARiskStatus",
+      "impacto:eu-aiact-FRIAIndicatesHighRisk",
+      "impacto:eu-aiact-FRIAIndicatesLowRisk",
+      "impacto:eu-aiact-FRIAIndicatesNoRisk"
+    ]
+  },
+  {
+    "query": "cq12.rq",
+    "title": "CQ12: How are changes that require the FRIA to be updated categorised, and how is the update recorded?",
+    "rows": 9,
+    "answered": true,
+    "not_found": [],
+    "impacto_terms_not_in_examples": [
+      "impacto:eu-aiact-FRIAUpdateStatus",
+      "impacto:eu-aiact-FRIAUpdatePending",
+      "impacto:eu-aiact-FRIAUpdateComplete"
+    ]
+  },
+  {
+    "query": "cq13.rq",
+    "title": "CQ13: Which authority must be notified or consulted after the FRIA, and what is the notification status?",
+    "rows": 12,
+    "answered": true,
+    "not_found": [],
+    "impacto_terms_not_in_examples": [
+      "impacto:eu-aiact-FRIAObligationtoNotify",
+      "impacto:eu-aiact-FRIANotificationStatus",
+      "impacto:eu-aiact-FRIANotificationPending",
+      "impacto:eu-aiact-FRIAMarketSurveillanceAuthorityNotified",
+      "impacto:eu-aiact-A46-Notification-Exemptions",
+      "impacto:eu-aiact-FRIARequiresConsultation",
+      "impacto:eu-aiact-ConsultationWithMarketSurveillanceAuthority"
+    ]
+  },
+  {
+    "query": "cq14.rq",
+    "title": "CQ14: What documentation and tools were used for the FRIA?",
+    "rows": 8,
+    "answered": true,
+    "not_found": [],
+    "impacto_terms_not_in_examples": [
+      "impacto:eu-aiact-FRIATemplate",
+      "impacto:eu-aiact-RightsQuestionnaire",
+      "impacto:eu-aiact-AutomatedTool",
+      "impacto:eu-aiact-ImpactAssessmentReuse",
+      "impacto:eu-aiact-ExistingDPIAInput",
+      "impacto:eu-aiact-ReuseOfExistingFRIA"
+    ]
+  },
+  {
+    "query": "cq15-records.rq",
+    "title": "CQ15 (records): What information does each DPIA in the examples record, following the DPIA template?",
+    "rows": 22,
+    "answered": true,
+    "not_found": [],
+    "impacto_terms_not_in_examples": []
+  },
+  {
+    "query": "cq15.rq",
+    "title": "CQ15: What information does a DPIA record, following the DPIA template?",
+    "rows": 44,
+    "answered": true,
+    "not_found": [],
+    "impacto_terms_not_in_examples": [
+      "impacto:risk-DataThreat"
+    ]
+  },
+  {
+    "query": "cq16-records.rq",
+    "title": "CQ16 (records): What information does each FRIA in the examples record, following the FRIA template?",
+    "rows": 35,
+    "answered": true,
+    "not_found": [],
+    "impacto_terms_not_in_examples": []
+  },
+  {
+    "query": "cq16.rq",
+    "title": "CQ16: What information does a FRIA record, following the FRIA template?",
+    "rows": 43,
+    "answered": true,
+    "not_found": [],
+    "impacto_terms_not_in_examples": [
+      "impacto:dpv-HumanGroup",
+      "impacto:dpv-Woman",
+      "impacto:dpv-PersonWithDisabilities"
+    ]
+  }
+]

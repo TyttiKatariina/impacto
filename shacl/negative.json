@@ -1,0 +1,386 @@
+[
+ {
+  "focus": "ex:P1",
+  "severity": "Violation",
+  "message": "CQ1: the impact assessment of this process must contain a DPIA necessity assessment with status eu-gdpr:DPIARequired.",
+  "shape": "shapes:DPIARequiredProcessShape"
+ },
+ {
+  "focus": "ex:P1",
+  "severity": "Violation",
+  "message": "CQ2: a process that requires a DPIA must have a data controller.",
+  "shape": "shapes:DPIARequiredProcessShape"
+ },
+ {
+  "focus": "ex:P1",
+  "severity": "Violation",
+  "message": "CQ4: a process that requires a DPIA must state its jurisdiction.",
+  "shape": "shapes:DPIARequiredProcessShape"
+ },
+ {
+  "focus": "ex:P2",
+  "severity": "Violation",
+  "message": "CQ3: the impact assessment of this process must contain a DPIA necessity assessment with status eu-gdpr:DPIANotRequired.",
+  "shape": "shapes:DPIANotRequiredProcessShape"
+ },
+ {
+  "focus": "ex:P2-Necessity",
+  "severity": "Violation",
+  "message": "CQ1/CQ3: the DPIA necessity assessment must give its justification (the GDPR provision, list condition or exemption).",
+  "shape": "shapes:DPIANecessityAssessmentShape"
+ },
+ {
+  "focus": "ex:P2-Necessity",
+  "severity": "Violation",
+  "message": "CQ1/CQ3: the DPIA necessity assessment must have status eu-gdpr:DPIARequired or eu-gdpr:DPIANotRequired.",
+  "shape": "shapes:DPIANecessityAssessmentShape"
+ },
+ {
+  "focus": "ex:P2-Necessity",
+  "severity": "Violation",
+  "message": "CQ2: the controller is responsible for the DPIA (Art. 35(1)).",
+  "shape": "shapes:DPIANecessityAssessmentShape"
+ },
+ {
+  "focus": "ex:P3-Necessity",
+  "severity": "Warning",
+  "message": "CQ2: the controller has no data protection officer; where one is designated, the controller must seek their advice (Art. 35(2)).",
+  "shape": "shapes:DPIAAdviceOfDPOShape"
+ },
+ {
+  "focus": "ex:P4",
+  "severity": "Violation",
+  "message": "CQ8/CQ9: Art. 27(1) excludes high-risk AI systems in the area of Annex III point 2 (critical infrastructure); the FRIA necessity status of this process should be impacto:eu-aiact-FRIAExempt.",
+  "shape": "shapes:FRIARequiredProcessShape"
+ },
+ {
+  "focus": "ex:P4",
+  "severity": "Violation",
+  "message": "CQ8: the deployer must be a body governed by public law or a private entity providing public services, or the system must be referred to in Annex III point 5(b) or 5(c).",
+  "shape": "shapes:FRIARequiredProcessShape"
+ },
+ {
+  "focus": "ex:P4-FRIANecessity",
+  "severity": "Violation",
+  "message": "CQ10: the FRIA requirement applies in the EU; the necessity assessment must state loc:EU.",
+  "shape": "shapes:FRIANecessityAssessmentShape"
+ },
+ {
+  "focus": "ex:P4-FRIANecessity",
+  "severity": "Violation",
+  "message": "CQ8/CQ9: the FRIA necessity assessment must give its justification (e.g. the Annex III point).",
+  "shape": "shapes:FRIANecessityAssessmentShape"
+ },
+ {
+  "focus": "ex:P4-FRIANecessity",
+  "severity": "Violation",
+  "message": "CQ8: the deployer is responsible for the FRIA (Art. 27(1)).",
+  "shape": "shapes:FRIANecessityAssessmentShape"
+ },
+ {
+  "focus": "ex:P5",
+  "severity": "Violation",
+  "message": "CQ8/CQ9: this process is implemented using a high-risk AI system, so its impact assessment must contain a FRIA necessity assessment with status impacto:eu-aiact-FRIARequired, impacto:eu-aiact-FRIANotRequired or impacto:eu-aiact-FRIAExempt.",
+  "shape": "shapes:FRIANotRequiredProcessShape"
+ },
+ {
+  "focus": "ex:P6",
+  "severity": "Violation",
+  "message": "CQ15: the DPIA must assess the risks to the rights and freedoms of data subjects (GDPR Art. 35(7)(c)).",
+  "shape": "shapes:DPIAProcedureShape"
+ },
+ {
+  "focus": "ex:P6",
+  "severity": "Violation",
+  "message": "CQ15: the DPIA must contain a systematic description of the processing and its purposes (GDPR Art. 35(7)(a)): link the processing with dpv:hasContext and give its purpose.",
+  "shape": "shapes:DPIAProcedureShape"
+ },
+ {
+  "focus": "ex:P6",
+  "severity": "Violation",
+  "message": "CQ15: the DPIA must record a residual risk assessment (impacto:dpv-ResidualRiskAssessment), which decides whether prior consultation is needed (GDPR Art. 36(1)).",
+  "shape": "shapes:DPIAProcedureShape"
+ },
+ {
+  "focus": "ex:P6",
+  "severity": "Violation",
+  "message": "CQ15: the DPIA must record the measures envisaged to address the risks (GDPR Art. 35(7)(d)).",
+  "shape": "shapes:DPIAProcedureShape"
+ },
+ {
+  "focus": "ex:P6",
+  "severity": "Violation",
+  "message": "CQ15: the DPIA must state its scope (impacto:eu-gdpr-DPIAScope).",
+  "shape": "shapes:DPIAProcedureShape"
+ },
+ {
+  "focus": "ex:P6",
+  "severity": "Warning",
+  "message": "CQ15: the DPIA template asks for a version log (impacto:dpv-VersionLog).",
+  "shape": "shapes:DPIAProcedureDocumentationShape"
+ },
+ {
+  "focus": "ex:P6",
+  "severity": "Warning",
+  "message": "CQ15: the DPIA template asks for the team behind the DPIA (impacto:dpv-DPIATeam).",
+  "shape": "shapes:DPIAProcedureDocumentationShape"
+ },
+ {
+  "focus": "ex:P7-Measure",
+  "severity": "Violation",
+  "message": "CQ15: each measure in the DPIA action plan must have an implementation status (impacto:dpv-ImplementationStatus: planned, partially implemented or implemented).",
+  "shape": "shapes:DPIAMeasureStatusShape"
+ },
+ {
+  "focus": "ex:P7-Risk1",
+  "severity": "Violation",
+  "message": "CQ15: each risk in the DPIA must have a risk level (GDPR Art. 35(7)(c)).",
+  "shape": "shapes:DPIARiskShape"
+ },
+ {
+  "focus": "ex:P7-Risk1",
+  "severity": "Warning",
+  "message": "CQ15: the DPIA template asks for the risk sources of each risk (e.g. impacto:risk-UnlawfulEvent, impacto:risk-Malfunction).",
+  "shape": "shapes:DPIARiskShape"
+ },
+ {
+  "focus": "ex:P7-Risk2",
+  "severity": "Violation",
+  "message": "CQ15: a high risk in the DPIA must be addressed by a measure (dpv:isMitigatedByMeasure) (GDPR Art. 35(7)(d)).",
+  "shape": "shapes:DPIARiskShape"
+ },
+ {
+  "focus": "ex:P7-Transfer",
+  "severity": "Violation",
+  "message": "CQ15: an international transfer must name the third country (dpv:hasThirdCountry) (GDPR Chapter V).",
+  "shape": "shapes:InternationalTransferShape"
+ },
+ {
+  "focus": "ex:P8",
+  "severity": "Violation",
+  "message": "CQ16: the FRIA must describe the complaint and redress arrangements (impacto:eu-aiact-RedressMechanism or impacto:eu-aiact-ComplaintMechanism) (AI Act Art. 27(1)(f)).",
+  "shape": "shapes:FRIAProcedureShape"
+ },
+ {
+  "focus": "ex:P8",
+  "severity": "Violation",
+  "message": "CQ16: the FRIA must describe the deployer's processes and tasks in which the system is used (impacto:eu-aiact-Task or impacto:eu-aiact-ProcessDescription) (AI Act Art. 27(1)(a)).",
+  "shape": "shapes:FRIAProcedureShape"
+ },
+ {
+  "focus": "ex:P8",
+  "severity": "Violation",
+  "message": "CQ16: the FRIA must describe the human oversight measures (a eu-aiact:DeployerHumanOversightMeasure, e.g. impacto:eu-aiact-HumanOversightTraining) (AI Act Art. 27(1)(e)).",
+  "shape": "shapes:FRIAProcedureShape"
+ },
+ {
+  "focus": "ex:P8",
+  "severity": "Violation",
+  "message": "CQ16: the FRIA must identify the specific risks of harm to the affected persons (impacto:risk-FundamentalRightsHarm) (AI Act Art. 27(1)(d)).",
+  "shape": "shapes:FRIAProcedureShape"
+ },
+ {
+  "focus": "ex:P8",
+  "severity": "Violation",
+  "message": "CQ16: the FRIA must name the categories of natural persons and groups likely to be affected (AI Act Art. 27(1)(c)).",
+  "shape": "shapes:FRIAProcedureShape"
+ },
+ {
+  "focus": "ex:P8",
+  "severity": "Warning",
+  "message": "CQ16: the FRIA template asks for mechanisms to monitor, evaluate, report and respond to risks (e.g. impacto:eu-aiact-MonitoringMechanism) (AI Act Art. 27(1)(f)).",
+  "shape": "shapes:FRIAGovernanceShape"
+ },
+ {
+  "focus": "ex:P9-Harm",
+  "severity": "Violation",
+  "message": "CQ16: a fundamental rights harm must name the right it affects (dpv:hasImpactOn, e.g. eu-rights:A21-NonDiscrimination) (AI Act Art. 27(1)(d)).",
+  "shape": "shapes:FundamentalRightsHarmShape"
+ },
+ {
+  "focus": "ex:P9-Harm",
+  "severity": "Warning",
+  "message": "CQ16: the FRIA template asks which affected group each harm falls on (dpv:hasHumanSubject).",
+  "shape": "shapes:FundamentalRightsHarmShape"
+ },
+ {
+  "focus": "ex:P9-Redress",
+  "severity": "Warning",
+  "message": "CQ16: the FRIA template asks how complaints are received, processed and how complainants are told of redress; no complaint processing step (impacto:eu-aiact-ComplaintProcessing) is recorded.",
+  "shape": "shapes:RedressMechanismShape"
+ },
+ {
+  "focus": "ex:P9-Redress",
+  "severity": "Warning",
+  "message": "CQ16: the FRIA template asks how complaints are received, processed and how complainants are told of redress; no redress information step (impacto:eu-aiact-ComplaintRedressInformation) is recorded.",
+  "shape": "shapes:RedressMechanismShape"
+ },
+ {
+  "focus": "impacto:dpv-AffectedEntity",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-CommercialBenefit",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-DPIAExemptionA35",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-ProtectionOfCommercialInterest",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-ProtectionOfOperationalSecurity",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-ProtectionOfPublicInterest",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-ConsultationWithAffectedEntities",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-ConsultationWithMarketSurveillanceAuthority",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-ConsultationWithProvider",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-Exempt",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAIndicatesHighRisk",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAIndicatesLowRisk",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAIndicatesNoRisk",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIANecessityDetermination",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIANecessityStatus",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIANotRequired",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIANotificationPending",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIANotificationSent",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIANotificationStatus",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAOutcomeStatus",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAPermitsDeployment",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAProhibitsDeployment",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIARequired",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIARequiresConsultation",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIARiskStatus",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-NotExempt",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-rights-AffectedRight",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-rights-FundamentalRightsEngagement",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ }
+]

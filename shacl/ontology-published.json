@@ -1,0 +1,800 @@
+[
+ {
+  "focus": "impacto:ai-AISubject",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:ai-NaturalPersonCategorySubjects",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-AffectedEntity",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-BusinessProcess",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-CommercialBenefit",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-ContractualMeasure",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-ControllerDataSubjectRelationship",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-CybersecurityMeasure",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-DPIAExemption",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-DPIAExemptionA35",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-DPIATeam",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-DataFlowDiagram",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-DataQuality",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-DataSubjectBehaviourMonitoring",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-DataSubjectGoodsOffer",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-DataSubjectServicesOffer",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-EDPBGuidance",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-GeneralPublic",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-HumanGroup",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-ImplementationStatus",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-InformationProvisionMeasure",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-InternationalTransfer",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-LGBTIQPlusPersons",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-PersonWithDisabilities",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-PersonsInVulnerableEconomicSituation",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-PersonsInVulnerableSocialSituation",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-PersonsOfBeliefGroups",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-PersonsOfMinorityEthnicBackground",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-PersonsOfRacialMinorities",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-PersonsOfReligiousGroups",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-PersonsWithDisabilities",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-ProcessingNature",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-ProcessingStage",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-ProtectionOfCommercialInterest",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-ProtectionOfOperationalSecurity",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-ProtectionOfPublicInterest",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-ResidualRiskAssessment",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-ThirdCountryNationals",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-VersionLog",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-Woman",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:dpv-Women",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-A46-Notification-Exemptions",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-AutomatedTool",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-ComplaintMechanism",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-ComplaintProcessing",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-ComplaintReceiving",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-ComplaintRedressInformation",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-ConsultationWithAffectedEntities",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-ConsultationWithMarketSurveillanceAuthority",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-ConsultationWithProvider",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-EvaluationMechanism",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-Exempt",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-ExistingDPIAInput",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAExempt",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAExemptions",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAIndicatesHighRisk",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAIndicatesLowRisk",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAIndicatesNoRisk",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAMarketSurveillanceAuthorityNotified",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIANecessity",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIANecessityAssessment",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIANecessityDetermination",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIANecessityStatus",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIANotRequired",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIANotification",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIANotificationPending",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIANotificationSent",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIANotificationStatus",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAObligationtoNotify",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAOutcome",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAOutcomeStatus",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAPermitsDeployment",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAProcedure",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAProhibitsDeployment",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIARequired",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIARequiresConsultation",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIARiskStatus",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIATemplate",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAUpdateComplete",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAUpdatePending",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FRIAUpdateStatus",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-FirstUse",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-HumanOversightAuthority",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-HumanOversightCompetence",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-HumanOversightSupport",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-HumanOversightTraining",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-ImpactAssessmentReuse",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-InternalGovernanceMeasures",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-MonitoringMechanism",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-NotExempt",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-ProcessDescription",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-PublicLawGovernedDeployer",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-PublicServiceProvidingPrivateEntityDeployer",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-RedressMechanism",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-ReportingMechanism",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-ResponseMechanism",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-ReuseOfExistingFRIA",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-RightsQuestionnaire",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-aiact-Task",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-gdpr-ApprovedCodeOfConductCompliance",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-gdpr-DPIAExpirationCondition",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-gdpr-DPIANotRequiredProcess",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-gdpr-DPIAProcess",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-gdpr-DPIARequiredProcess",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-gdpr-DPIAReviewComplete",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-gdpr-DPIAReviewPending",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-gdpr-DPIAReviewStatus",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-gdpr-DPIAScope",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-gdpr-NonpredeterminedRiskChange",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-gdpr-PredeterminedRiskChange",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-gdpr-RiskChangeCategory",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-gdpr-hasChangeDescription",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-gdpr-hasRiskChangeCategory",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-rights-AcademicFreedom",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-rights-AffectedRight",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-rights-FundamentalRightsEngagement",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:eu-rights-WorkersRights",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:risk-AbnormalEvent",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:risk-DataAvailabilityThreat",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:risk-DataConfidentialityThreat",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:risk-DataIntegrityThreat",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:risk-DataProtectionHarm",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:risk-DataThreat",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:risk-DeviationFromDefault",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:risk-DeviationFromDesign",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:risk-FundamentalRightsHarm",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:risk-Malfunction",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:risk-ModulatingFactor",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:risk-NonDefaultEvent",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:risk-RiskMetric",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:risk-RiskPrioritisation",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:risk-UnlawfulEvent",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ },
+ {
+  "focus": "impacto:tech-usesDocumentation",
+  "severity": "Warning",
+  "message": "NFR3: an IMPACTO term should give its source (dct:source): the article or the template field it comes from.",
+  "shape": "shapes:IMPACTOTermSourceShape"
+ }
+]
