@@ -1,221 +1,138 @@
 {
   "@context": {
     "ai": "https://w3id.org/dpv/ai#",
-    "dcterms": "http://purl.org/dc/terms/",
+    "dct": "http://purl.org/dc/terms/",
     "dpv": "https://w3id.org/dpv#",
     "eu-aiact": "https://w3id.org/dpv/legal/eu/aiact#",
-    "eu-gdpr": "https://w3id.org/dpv/legal/eu/gdpr#",
+    "eu-rights": "https://w3id.org/dpv/rights/eu#",
     "impacto": "https://tyttikatariina.github.io/IMPACTO/#",
     "owl": "http://www.w3.org/2002/07/owl#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "risk": "https://w3id.org/dpv/risk#",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "tech": "https://w3id.org/dpv/tech#",
     "vann": "http://purl.org/vocab/vann/"
   },
   "@graph": [
     {
-      "@id": "https://tyttikatariina.github.io/IMPACTO/",
-      "@type": [
-        "skos:ConceptScheme",
-        "owl:Ontology"
-      ],
-      "dcterms:contributor": "Harshvardhan J. Pandit",
-      "dcterms:created": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "YYYY-MM-DD"
-      },
-      "dcterms:creator": "Tytti Rintamäki",
-      "dcterms:description": {
-        "@language": "en",
-        "@value": "IMPACTO represents impact assessment requirements and processes based on the GDPR and the EU AI Act, specifically the Data Protection Impact Assessment (DPIA) and the Fundamental Rights Impact Assessment (FRIA)."
-      },
-      "dcterms:license": {
-        "@id": "http://creativecommons.org/licenses/by/4.0/"
-      },
-      "dcterms:modified": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-04"
-      },
-      "dcterms:publisher": "ADAPT Centre, Dublin City University",
-      "dcterms:source": [
-        {
-          "@language": "en",
-          "@value": "GDPR (Regulation EU 2016/679)"
-        },
-        {
-          "@language": "en",
-          "@value": "EU AI Act (Regulation EU 2024/1689)"
-        }
-      ],
-      "dcterms:title": "IMPACTO",
-      "owl:versionIRI": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/1.0"
-      },
-      "owl:versionInfo": {
-        "@language": "en",
-        "@value": "1.0"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "Impact Assessment Ontology"
-      },
-      "skos:altLabel": {
-        "@language": "en",
-        "@value": "IMPACTO"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "IMPACTO represents impact assessment requirements and processes based on the GDPR and the EU AI Act, specifically the Data Protection Impact Assessment (DPIA) and the Fundamental Rights Impact Assessment (FRIA)."
-      },
-      "skos:notation": "impacto",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Licensed under a Creative Commons Attribution 4.0 International License (CC BY 4.0)."
-        },
-        {
-          "@language": "en",
-          "@value": "Version 1.0"
-        },
-        {
-          "@language": "en",
-          "@value": "Authors: Tytti Rintamäki (ADAPT Centre, Dublin City University); Harshvardhan J. Pandit (AI Accountability Lab, Trinity College Dublin)"
-        },
-        {
-          "@language": "en",
-          "@value": "Sources: GDPR (Regulation EU 2016/679); EU AI Act (Regulation EU 2024/1689)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "IMPACTO (Impact Assessment Ontology)"
-      },
-      "vann:preferredNamespacePrefix": "impacto",
-      "vann:preferredNamespaceUri": "https://tyttikatariina.github.io/IMPACTO/#"
-    },
-    {
-      "@id": "impacto:ai-AISubject",
+      "@id": "impacto:eu-aiact-FRIAOutcomeStatus",
       "@type": "skos:Concept",
       "skos:broader": {
-        "@id": "ai:AI"
+        "@id": "dpv:AuditStatus"
       },
       "skos:definition": {
         "@language": "en",
-        "@value": "A natural person or group of persons that is subject to, or affected by, the use of an AI system."
+        "@value": "A status associated with eu-aiact:FRIAOutcome (via dpv:hasStatus) that represents the specific result determined at the conclusion of the FRIA procedure."
       },
       "skos:inScheme": {
         "@id": "https://tyttikatariina.github.io/IMPACTO/"
       },
-      "skos:notation": "ai-AISubject",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV AI extension (ai)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(1)(c)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "AI Subject"
-      }
-    },
-    {
-      "@id": "impacto:ai-NaturalPersonCategorySubjects",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "ai:AI"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "The categories of natural persons and groups likely to be affected by the use of an AI system in a specific context."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "ai-NaturalPersonCategorySubjects",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV AI extension (ai)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(1)(c)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Natural Person Category Subjects"
-      }
-    },
-    {
-      "@id": "impacto:dpv-AffectedEntity",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "dpv:Entity"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "An entity, such as a natural person, group or organisation, that is affected by the impacts of processing or of the use of a technology."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "dpv-AffectedEntity",
+      "skos:notation": "eu-aiact-FRIAOutcomeStatus",
       "skos:note": {
         "@language": "en",
-        "@value": "Proposed for: DPV core (dpv)"
+        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
       },
       "skos:prefLabel": {
         "@language": "en",
-        "@value": "Affected Entity"
+        "@value": "FRIA Outcome Status"
       }
     },
     {
-      "@id": "impacto:dpv-CommercialBenefit",
+      "@id": "impacto:eu-aiact-PublicServiceProvidingPrivateEntityDeployer",
       "@type": "skos:Concept",
       "skos:broader": {
-        "@id": "dpv:Purpose"
+        "@id": "eu-aiact:AIDeployer"
       },
       "skos:definition": {
         "@language": "en",
-        "@value": "Purposes associated with obtaining or preserving a commercial benefit for an organisation."
+        "@value": "A deployer that is a private entity providing public services."
       },
       "skos:inScheme": {
         "@id": "https://tyttikatariina.github.io/IMPACTO/"
       },
-      "skos:notation": "dpv-CommercialBenefit",
+      "skos:notation": "eu-aiact-PublicServiceProvidingPrivateEntityDeployer",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(1)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Public Service Providing Private Entity Deployer"
+      }
+    },
+    {
+      "@id": "impacto:eu-gdpr-PredeterminedRiskChange",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-gdpr-RiskChangeCategory"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A change in risk that was anticipated and accounted for in the original DPIA and for which a review was in place/ scheduled for."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-gdpr-PredeterminedRiskChange",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV GDPR extension (eu-gdpr)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: GDPR Art. 35(11)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Predetermined Risk Change"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIANotRequired",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIANecessityStatus"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A FRIA necessity status indicating that the organisation is not required to conduct a FRIA."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIANotRequired",
       "skos:note": {
         "@language": "en",
-        "@value": "Proposed for: DPV core (dpv)"
+        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
       },
       "skos:prefLabel": {
         "@language": "en",
-        "@value": "Commercial Benefit"
-      },
-      "skos:scopeNote": {
-        "@language": "en",
-        "@value": "Proposed as the parent of dpv:ProtectionOfCommercialInterest."
+        "@value": "FRIA Not Required"
       }
     },
     {
-      "@id": "impacto:dpv-DPIAExemption",
+      "@id": "impacto:dpv-InternationalTransfer",
       "@type": "skos:Concept",
       "skos:broader": {
-        "@id": "dpv:DPIA"
+        "@id": "dpv:ProcessingContext"
       },
       "skos:definition": {
         "@language": "en",
-        "@value": "The one condition under which specific processing is exempt from the obligation to carry out a DPIA as per GDPR Art. 35(10)."
+        "@value": "A processing context in which personal data is transferred to a third country or international organisation."
       },
       "skos:inScheme": {
         "@id": "https://tyttikatariina.github.io/IMPACTO/"
       },
-      "skos:notation": "dpv-DPIAExemption",
+      "skos:notation": "dpv-InternationalTransfer",
       "skos:note": [
         {
           "@language": "en",
@@ -223,51 +140,28 @@
         },
         {
           "@language": "en",
-          "@value": "Source: GDPR Art. 35(10)"
+          "@value": "Source: DPIA template: International transfer"
         }
       ],
       "skos:prefLabel": {
         "@language": "en",
-        "@value": "DPIA Exemption"
+        "@value": "International Transfer"
       }
     },
     {
-      "@id": "impacto:dpv-DPIAExemptionA35",
+      "@id": "impacto:dpv-DPIATeam",
       "@type": "skos:Concept",
       "skos:broader": {
-        "@id": "impacto:dpv-DPIAExemption"
+        "@id": "dpv:OrganisationalUnit"
       },
       "skos:definition": {
         "@language": "en",
-        "@value": "The specific DPIA exemption in Article 35 of the GDPR which states that if processing under Article 6(1)(c) or (e) is goverened by Union or MemberState law and a DPIA was already conducted as part o a general impact assesment, a further DPIA is not required unless the Member State considers one necessary before processing."
+        "@value": "The people or units who carried out the DPIA."
       },
       "skos:inScheme": {
         "@id": "https://tyttikatariina.github.io/IMPACTO/"
       },
-      "skos:notation": "dpv-DPIAExemptionA35",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV core (dpv)"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "DPIA Exemption A35"
-      }
-    },
-    {
-      "@id": "impacto:dpv-DataSubjectBehaviourMonitoring",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "dpv:Purpose"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "Processing related to the monitoring of the behaviour of data subjects, as far as that behaviour takes place within the Union."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "dpv-DataSubjectBehaviourMonitoring",
+      "skos:notation": "dpv-DPIATeam",
       "skos:note": [
         {
           "@language": "en",
@@ -275,139 +169,64 @@
         },
         {
           "@language": "en",
-          "@value": "Source: GDPR Art. 3(2)(b)"
+          "@value": "Source: DPIA template: Team behind the DPIA"
         }
       ],
       "skos:prefLabel": {
         "@language": "en",
-        "@value": "Data Subject Behaviour Monitoring"
+        "@value": "DPIA Team"
       }
     },
     {
-      "@id": "impacto:dpv-DataSubjectGoodsOffer",
+      "@id": "impacto:eu-aiact-InternalGovernanceMeasures",
       "@type": "skos:Concept",
       "skos:broader": {
-        "@id": "dpv:Purpose"
+        "@id": "dpv:AIGovernance"
       },
       "skos:definition": {
         "@language": "en",
-        "@value": "Processing related to the offering of goods to data subjects, irrespective of whether a payment is required."
+        "@value": "Arrangements for internal governance to be taken by the deployer in the case of the materialisation of risks to fundamental rights."
       },
       "skos:inScheme": {
         "@id": "https://tyttikatariina.github.io/IMPACTO/"
       },
-      "skos:notation": "dpv-DataSubjectGoodsOffer",
+      "skos:notation": "eu-aiact-InternalGovernanceMeasures",
       "skos:note": [
         {
           "@language": "en",
-          "@value": "Proposed for: DPV core (dpv)"
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
         },
         {
           "@language": "en",
-          "@value": "Source: GDPR Art. 3(2)(a)"
+          "@value": "Source: AI Act Art. 27(1)(f)"
         }
       ],
       "skos:prefLabel": {
         "@language": "en",
-        "@value": "Data Subject Goods Offer"
+        "@value": "Internal Governance Measures"
       }
     },
     {
-      "@id": "impacto:dpv-DataSubjectServicesOffer",
+      "@id": "impacto:eu-aiact-FRIAProhibitsDeployment",
       "@type": "skos:Concept",
       "skos:broader": {
-        "@id": "dpv:Purpose"
+        "@id": "impacto:eu-aiact-FRIAOutcomeStatus"
       },
       "skos:definition": {
         "@language": "en",
-        "@value": "Processing related to the offering of services to data subjects, irrespective of whether a payment is required."
+        "@value": "A FRIA outcome status indicating that the AI system should not be deployed because of the identified impacts on fundamental rights."
       },
       "skos:inScheme": {
         "@id": "https://tyttikatariina.github.io/IMPACTO/"
       },
-      "skos:notation": "dpv-DataSubjectServicesOffer",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV core (dpv)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: GDPR Art. 3(2)(a)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Data Subject Services Offer"
-      }
-    },
-    {
-      "@id": "impacto:dpv-ProtectionOfCommercialInterest",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:dpv-CommercialBenefit"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "Processing carried out to protect the commercial interests of an organisation, such as trade secrets or business confidentiality."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "dpv-ProtectionOfCommercialInterest",
+      "skos:notation": "eu-aiact-FRIAProhibitsDeployment",
       "skos:note": {
         "@language": "en",
-        "@value": "Proposed for: DPV core (dpv)"
+        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
       },
       "skos:prefLabel": {
         "@language": "en",
-        "@value": "Protection Of Commercial Interest"
-      }
-    },
-    {
-      "@id": "impacto:dpv-ProtectionOfOperationalSecurity",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "dpv:Purpose"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "Processing carried out to protect the security of an organisation's operations, systems or premises."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "dpv-ProtectionOfOperationalSecurity",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV core (dpv)"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Protection Of Operational Security"
-      }
-    },
-    {
-      "@id": "impacto:dpv-ProtectionOfPublicInterest",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "dpv:PublicBenefit"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "Processing carried out to protect an interest of the public at large."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "dpv-ProtectionOfPublicInterest",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV core (dpv)"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Protection Of Public Interest"
+        "@value": "FRIA Prohibits Deployment"
       }
     },
     {
@@ -440,341 +259,68 @@
       }
     },
     {
-      "@id": "impacto:eu-aiact-AutomatedTool",
-      "@type": "skos:Concept",
+      "@id": "impacto:tech-usesDocumentation",
+      "@type": [
+        "rdf:Property",
+        "skos:Concept"
+      ],
+      "rdfs:subPropertyOf": {
+        "@id": "dpv:hasContext"
+      },
       "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIATemplate"
+        "@id": "dpv:hasContext"
       },
       "skos:definition": {
         "@language": "en",
-        "@value": "An automated tool through which the FRIA questionnaire template may be provided and completed."
+        "@value": "Indicates documentation used when carrying out an impact assessment, such as a previous DPIA from the provider or the AI Office FRIA template or tool."
       },
       "skos:inScheme": {
         "@id": "https://tyttikatariina.github.io/IMPACTO/"
       },
-      "skos:notation": "eu-aiact-AutomatedTool",
+      "skos:notation": "tech-usesDocumentation",
       "skos:note": [
         {
           "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+          "@value": "Proposed for: DPV Technology extension (tech)"
         },
         {
           "@language": "en",
-          "@value": "Source: AI Act Art. 27(5)"
+          "@value": "Range: https://w3id.org/dpv/tech#Documentation"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 26(9)"
         }
       ],
       "skos:prefLabel": {
         "@language": "en",
-        "@value": "Automated Tool"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-ComplaintMechanism",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "dpv:AIGovernance"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A complaint mechanism to be used by the deployer in the case of the materialisation of risks to fundamental rights."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-ComplaintMechanism",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(1)(f)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Complaint Mechanism"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-ConsultationWithAffectedEntities",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "dpv:Consultation"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "Consultation with the natural persons, groups or other entities likely to be affected by the use of the AI system, or with their representatives."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-ConsultationWithAffectedEntities",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Consultation with Affected Entities"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-ConsultationWithMarketSurveillanceAuthority",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "dpv:Consultation"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "Consultation with the market surveillance authority competent for the AI system."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-ConsultationWithMarketSurveillanceAuthority",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Consultation with Market Surveillance Authority"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-ConsultationWithProvider",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "dpv:Consultation"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "Consultation with the provider of the AI system, for example regarding the information provided under Article 13 or existing impact assessments."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-ConsultationWithProvider",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Consultation with Provider"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-Exempt",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIAExemptions"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A determination that the deployment of the AI system is exempt from the FRIA obligation."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-Exempt",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "AI System Exempt"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-ExistingDPIAInput",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-ImpactAssessmentReuse"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A DPIA conducted under GDPR Article 35 through which some FRIA obligations are already met, and which can be used as input in a FRIA."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-ExistingDPIAInput",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(4)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Existing DPIA Input"
+        "@value": "uses documentation"
       },
       "skos:related": {
-        "@id": "dpv:hasReuseCompatibility"
+        "@id": "tech:hasDocumentation"
       }
     },
     {
-      "@id": "impacto:eu-aiact-FRIAExempt",
+      "@id": "impacto:eu-aiact-FRIANotificationSent",
       "@type": "skos:Concept",
       "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIANecessityStatus"
+        "@id": "impacto:eu-aiact-FRIANotificationStatus"
       },
       "skos:definition": {
         "@language": "en",
-        "@value": "A FRIA necessity status indicating that a FRIA is not required because an exemption applies, such as for high-risk AI systems intended to be used in the area listed in point 2 of Annex III."
+        "@value": "A FRIA notification status indicating that the FRIA notification has been sent to the relevant market surveillance authority."
       },
       "skos:inScheme": {
         "@id": "https://tyttikatariina.github.io/IMPACTO/"
       },
-      "skos:notation": "eu-aiact-FRIAExempt",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(1)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Exempt"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIAExemptions",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIANecessityDetermination"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A determination of whether an exemption from the FRIA obligation applies to the deployment of the AI system."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIAExemptions",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(1)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Exemptions"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIAIndicatesHighRisk",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIARiskStatus"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A FRIA risk status indicating a high risk to fundamental rights."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIAIndicatesHighRisk",
+      "skos:notation": "eu-aiact-FRIANotificationSent",
       "skos:note": {
         "@language": "en",
         "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
       },
       "skos:prefLabel": {
         "@language": "en",
-        "@value": "FRIA Indicates High Risk"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIAIndicatesLowRisk",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIARiskStatus"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A FRIA risk status indicating a low risk to fundamental rights."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIAIndicatesLowRisk",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Indicates Low Risk"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIAIndicatesNoRisk",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIARiskStatus"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A FRIA risk status indicating no identified risk to fundamental rights."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIAIndicatesNoRisk",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Indicates No Risk"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIAMarketSurveillanceAuthorityNotified",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIANotification"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "Indication that the market surveillance authority has been notified of the results of the FRIA."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIAMarketSurveillanceAuthorityNotified",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(3)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Market Surveillance Authority Notified"
+        "@value": "FRIA Notification Sent"
       }
     },
     {
@@ -811,310 +357,6 @@
       }
     },
     {
-      "@id": "impacto:eu-aiact-FRIANecessityAssessment",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "eu-aiact:FRIA"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A process extending eu-aiact:FRIA that represents the step in which an organisation assesses whether it is necessary to conduct a FRIA, as required under AI Act Article 27(1). Associated with a FRIA using dpv:hasAssessment."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIANecessityAssessment",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(1)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Necessity Assessment"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIANecessityDetermination",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIANecessityStatus"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "The basis on which the necessity of a FRIA is determined, such as the risk classification of the AI system or the applicability of an exemption."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIANecessityDetermination",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Necessity Determination"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIANecessityStatus",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "dpv:AuditStatus"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A status associated with eu-aiact:FRIANecessityAssessment (via dpv:hasStatus) that represents the specific outcome of the necessity assessment process."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIANecessityStatus",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Necessity Status"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIANotRequired",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIANecessityStatus"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A FRIA necessity status indicating that the organisation is not required to conduct a FRIA."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIANotRequired",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Not Required"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIANotification",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "eu-aiact:FRIA"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "The step of notifying the market surveillance authority of the results of the FRIA, including the submission of the filled-out template."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIANotification",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(3)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Notification"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIANotificationPending",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIANotificationStatus"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A FRIA notification status indicating that a notification has been identified as needed but has not been sent."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIANotificationPending",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Notification Pending"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIANotificationSent",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIANotificationStatus"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A FRIA notification status indicating that the FRIA notification has been sent to the relevant market surveillance authority."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIANotificationSent",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Notification Sent"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIANotificationStatus",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIANotification"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A status associated with eu-aiact:FRIANotification (via dpv:hasStatus) that represents the state of the notification obligation and its fulfilment."
-      },
-      "skos:editorialNote": {
-        "@language": "en",
-        "@value": "The other status concepts in this index descend from dpv:AuditStatus; the source table gives eu-aiact:FRIANotification (a process) as the parent here."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIANotificationStatus",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Notification Status"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIAObligationtoNotify",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIANotification"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "The obligation of the deployer to notify the market surveillance authority of the results of the FRIA once it has been performed."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIAObligationtoNotify",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(3)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Obligation to Notify"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIAOutcome",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "eu-aiact:FRIA"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A process extending eu-aiact:FRIA that represents the step of determining the result of the FRIA procedure, specifically whether the use of the AI system produces an impact on fundamental rights, as stated in AI Act Article 27(1). Associated with a FRIA using dpv:hasAssessment."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIAOutcome",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(1)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Outcome"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIAOutcomeStatus",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "dpv:AuditStatus"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A status associated with eu-aiact:FRIAOutcome (via dpv:hasStatus) that represents the specific result determined at the conclusion of the FRIA procedure."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIAOutcomeStatus",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Outcome Status"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIAPermitsDeployment",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIAOutcomeStatus"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A FRIA outcome status indicating that the deployment of the AI system may proceed."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIAPermitsDeployment",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Permits Deployment"
-      }
-    },
-    {
       "@id": "impacto:eu-aiact-FRIAProcedure",
       "@type": "skos:Concept",
       "skos:broader": {
@@ -1144,26 +386,171 @@
       }
     },
     {
-      "@id": "impacto:eu-aiact-FRIAProhibitsDeployment",
+      "@id": "impacto:eu-aiact-ComplaintMechanism",
       "@type": "skos:Concept",
       "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIAOutcomeStatus"
+        "@id": "dpv:AIGovernance"
       },
       "skos:definition": {
         "@language": "en",
-        "@value": "A FRIA outcome status indicating that the AI system should not be deployed because of the identified impacts on fundamental rights."
+        "@value": "A complaint mechanism to be used by the deployer in the case of the materialisation of risks to fundamental rights."
       },
       "skos:inScheme": {
         "@id": "https://tyttikatariina.github.io/IMPACTO/"
       },
-      "skos:notation": "eu-aiact-FRIAProhibitsDeployment",
+      "skos:notation": "eu-aiact-ComplaintMechanism",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(1)(f)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Complaint Mechanism"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIANotificationPending",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIANotificationStatus"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A FRIA notification status indicating that a notification has been identified as needed but has not been sent."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIANotificationPending",
       "skos:note": {
         "@language": "en",
         "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
       },
       "skos:prefLabel": {
         "@language": "en",
-        "@value": "FRIA Prohibits Deployment"
+        "@value": "FRIA Notification Pending"
+      }
+    },
+    {
+      "@id": "impacto:dpv-Woman",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:NaturalPerson"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A natural person who identifies as a woman."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-Woman",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Women"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Woman"
+      }
+    },
+    {
+      "@id": "impacto:dpv-VersionLog",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "tech:Documentation"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A record of the versions of a DPIA and the changes made to each."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-VersionLog",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Version log"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Version Log"
+      }
+    },
+    {
+      "@id": "impacto:dpv-PersonsInVulnerableSocialSituation",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:VulnerableHuman"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A group of natural persons in a vulnerable social situation, such as social exclusion or isolation."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-PersonsInVulnerableSocialSituation",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Persons in a vulnerable social situation"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Persons in Vulnerable Social Situation"
+      }
+    },
+    {
+      "@id": "impacto:eu-gdpr-RiskChangeCategory",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Context"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A categorisation of the change of risk associated with processing operations, requiring a DPIA review."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-gdpr-RiskChangeCategory",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV GDPR extension (eu-gdpr)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: GDPR Art. 35(11)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Risk Change Category"
       }
     },
     {
@@ -1190,65 +577,77 @@
       }
     },
     {
-      "@id": "impacto:eu-aiact-FRIARequiresConsultation",
+      "@id": "impacto:risk-ModulatingFactor",
       "@type": "skos:Concept",
       "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIAOutcomeStatus"
+        "@id": "risk:RiskManagement"
       },
       "skos:definition": {
         "@language": "en",
-        "@value": "A FRIA outcome status indicating that consultation is required before a decision on deployment can be taken."
+        "@value": "A factor that increases or decreases the likelihood or severity of a risk."
       },
       "skos:inScheme": {
         "@id": "https://tyttikatariina.github.io/IMPACTO/"
       },
-      "skos:notation": "eu-aiact-FRIARequiresConsultation",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-      },
+      "skos:notation": "risk-ModulatingFactor",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV risk module"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Modulating factors"
+        }
+      ],
       "skos:prefLabel": {
         "@language": "en",
-        "@value": "FRIA Requires Consultation"
+        "@value": "Modulating Factor"
       }
     },
     {
-      "@id": "impacto:eu-aiact-FRIARiskStatus",
+      "@id": "impacto:dpv-DataSubjectServicesOffer",
       "@type": "skos:Concept",
       "skos:broader": {
-        "@id": "dpv:AuditStatus"
+        "@id": "dpv:Purpose"
       },
       "skos:definition": {
         "@language": "en",
-        "@value": "A status representing the level of risk to fundamental rights indicated by a FRIA."
+        "@value": "Processing related to the offering of services to data subjects, irrespective of whether a payment is required."
       },
       "skos:inScheme": {
         "@id": "https://tyttikatariina.github.io/IMPACTO/"
       },
-      "skos:notation": "eu-aiact-FRIARiskStatus",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-      },
+      "skos:notation": "dpv-DataSubjectServicesOffer",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: GDPR Art. 3(2)(a)"
+        }
+      ],
       "skos:prefLabel": {
         "@language": "en",
-        "@value": "FRIA Risk Status"
+        "@value": "Data Subject Services Offer"
       }
     },
     {
-      "@id": "impacto:eu-aiact-FRIATemplate",
+      "@id": "impacto:eu-aiact-ResponseMechanism",
       "@type": "skos:Concept",
       "skos:broader": {
-        "@id": "eu-aiact:FRIA"
+        "@id": "dpv:GovernanceProcedures"
       },
       "skos:definition": {
         "@language": "en",
-        "@value": "The template for a questionnaire developed by the AI Office to facilitate deployers in complying with their FRIA obligations."
+        "@value": "A mechanism for responding to risks to fundamental rights that have materialised."
       },
       "skos:inScheme": {
         "@id": "https://tyttikatariina.github.io/IMPACTO/"
       },
-      "skos:notation": "eu-aiact-FRIATemplate",
+      "skos:notation": "eu-aiact-ResponseMechanism",
       "skos:note": [
         {
           "@language": "en",
@@ -1256,506 +655,12 @@
         },
         {
           "@language": "en",
-          "@value": "Source: AI Act Art. 27(5)"
+          "@value": "Source: FRIA template: Response mechanisms for materialised risks"
         }
       ],
       "skos:prefLabel": {
         "@language": "en",
-        "@value": "FRIA Template"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIAUpdateComplete",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIAUpdateStatus"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "Status reflecting a review has been carried out by the deployer if any elements listed in Art. 27(1) have changed or are no longer up to date."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIAUpdateComplete",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(2)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Update Complete"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIAUpdatePending",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIAUpdateStatus"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "Status reflecting a review is still pending and waiting to been carried out by the deployer if any elements listed in Art. 27(1) have changed or are no longer up to date."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIAUpdatePending",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(2)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Update Pending"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FRIAUpdateStatus",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "eu-aiact:FRIA"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "Status reflecting the deployers need to update the information in the FRIA if any elements listed in Art. 27(1) have changed or are no longer up to date."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FRIAUpdateStatus",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(2)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "FRIA Update Status"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-FrequencyOfUse",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "dpv:Technology"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "The frequency with which the high-risk AI system is intended to be used."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-FrequencyOfUse",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(1)(b)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Frequency Of Use"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-ImpactAssessmentReuse",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "eu-aiact:FRIA"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "The reuse of an existing and previously conducted impact assessment as input in a FRIA."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-ImpactAssessmentReuse",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(2)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Impact Assessment Reuse"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-InternalGovernanceMeasures",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "dpv:AIGovernance"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "Arrangements for internal governance to be taken by the deployer in the case of the materialisation of risks to fundamental rights."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-InternalGovernanceMeasures",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(1)(f)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Internal Governance Measures"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-NotExempt",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIAExemptions"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A determination that no exemption from the FRIA obligation applies to the deployment of the AI system."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-NotExempt",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "AI System Not Exempt"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-PeriodOfUse",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "dpv:Technology"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "The period of time within which the high-risk AI system is intended to be used."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-PeriodOfUse",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(1)(b)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Period Of Use"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-ProcessDescription",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "dpv:Context"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A description of the deployer's processes in which the high-risk AI system will be used in line with its intended purpose."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-ProcessDescription",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(1)(a)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Process Description"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-PublicLawGovernedDeployer",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "eu-aiact:AIDeployer"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A deployer that is a body governed by public law."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-PublicLawGovernedDeployer",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(1)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Public Law Governed Deployer"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-PublicServiceProvidingPrivateEntityDeployer",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "eu-aiact:AIDeployer"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A deployer that is a private entity providing public services."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-PublicServiceProvidingPrivateEntityDeployer",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(1)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Public Service Providing Private Entity Deployer"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-ReuseOfExistingFRIA",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-ImpactAssessmentReuse"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A previously conducted FRIA, or an existing impact assessment carried out by the provider, on which a deployer may rely in similar cases."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-ExistingFRIA",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(2)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Existing FRIA"
-      },
-      "skos:related": {
-        "@id": "dpv:hasReuseCompatibility"
-      }
-    },
-    {
-      "@id": "impacto:eu-aiact-RightsQuestionnaire",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-aiact-FRIATemplate"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A questionnaire through which a deployer documents its assessment of impacts on fundamental rights, based on the template provided by the AI Office."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-aiact-RightsQuestionnaire",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: AI Act Art. 27(5)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Rights Questionnaire"
-      }
-    },
-    {
-      "@id": "impacto:eu-gdpr-DPIANotRequiredProcess",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-gdpr-DPIAProcess"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A personal data processing activity that does not require a DPIA according to the whitelists of processing activities published by Member State Data Protection Authorities."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-gdpr-DPIANotRequiredProcess",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV GDPR extension (eu-gdpr)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: GDPR Art. 35(5); Member State DPA Not-Required Lists (AT, CZ, FR, HR, IT, LV, NL, ES)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "DPIA Not Required Process"
-      }
-    },
-    {
-      "@id": "impacto:eu-gdpr-DPIAProcess",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "dpv:Process"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "The process of conducting a DPIA that has two outcomes, either a DPIA is required and is conducted, or a DPIA is not required and is therefore not conducted."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-gdpr-DPIAProcess",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV GDPR extension (eu-gdpr)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: GDPR Art. 35"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "DPIA Process"
-      }
-    },
-    {
-      "@id": "impacto:eu-gdpr-DPIARequiredProcess",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-gdpr-DPIAProcess"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A personal data processing activity that requires a DPIA according to GDPR Article 35."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-gdpr-DPIARequiredProcess",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV GDPR extension (eu-gdpr)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: GDPR Art. 35"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "DPIA Required Process"
-      },
-      "skos:scopeNote": {
-        "@language": "en",
-        "@value": "The requirements for whether a DPIA is required for a specific process can be found in GDPR Art 35 and also in specific lists published by Member State Data Protection Authorities."
-      }
-    },
-    {
-      "@id": "impacto:eu-gdpr-DPIAReviewComplete",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "impacto:eu-gdpr-DPIAReviewStatus"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "Status reflecting a review has been carried out by the controller, where necessary, to assess whether processing is performed in accordance with the DPIA, at least when there is a change in the risk represented by the processing operations."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-gdpr-DPIAReviewComplete",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV EU GDPR (eu-gdpr)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: GDPR Art. 35(11)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "DPIA Review Complete"
+        "@value": "Response Mechanism"
       }
     },
     {
@@ -1804,7 +709,7 @@
       "skos:note": [
         {
           "@language": "en",
-          "@value": "Proposed for: DPV EU GDPR (dpv)"
+          "@value": "Proposed for: DPV GDPR extension (eu-gdpr)"
         },
         {
           "@language": "en",
@@ -1814,6 +719,2544 @@
       "skos:prefLabel": {
         "@language": "en",
         "@value": "DPIA Review Status"
+      }
+    },
+    {
+      "@id": "impacto:risk-RiskPrioritisation",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "risk:RiskEvaluation"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The ranking of risks by priority for action."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "risk-RiskPrioritisation",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV risk module"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Method: risk prioritisation"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Risk Prioritisation"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIAUpdateStatus",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "eu-aiact:FRIA"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Status reflecting the deployers need to update the information in the FRIA if any elements listed in Art. 27(1) have changed or are no longer up to date."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIAUpdateStatus",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(2)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Update Status"
+      }
+    },
+    {
+      "@id": "impacto:risk-RiskMetric",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "risk:RiskAnalysis"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A metric used to measure a risk."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "risk-RiskMetric",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV risk module"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Method: risk metrics"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Risk Metric"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIANecessityStatus",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:AuditStatus"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A status associated with eu-aiact:FRIANecessityAssessment (via dpv:hasStatus) that represents the specific outcome of the necessity assessment process."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIANecessityStatus",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Necessity Status"
+      }
+    },
+    {
+      "@id": "impacto:dpv-LGBTIQPlusPersons",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:dpv-HumanGroup"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A group of natural persons who identify as lesbian, gay, bisexual, transgender, intersex, queer or another sexual or gender minority."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-LGBTIQPlusPersons",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: LGBTIQ+ persons"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "LGBTIQ+ Persons"
+      }
+    },
+    {
+      "@id": "impacto:dpv-EDPBGuidance",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Guideline"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Guidance issued by the European Data Protection Board on when a DPIA is required."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-EDPBGuidance",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Reasons for a DPIA (EDPB guidance)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "EDPB Guidance"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-ConsultationWithProvider",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Consultation"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Consultation with the provider of the AI system, for example regarding the information provided under Article 13 or existing impact assessments."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-ConsultationWithProvider",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Consultation with Provider"
+      }
+    },
+    {
+      "@id": "impacto:eu-gdpr-hasRiskChangeCategory",
+      "@type": [
+        "rdf:Property",
+        "skos:Concept"
+      ],
+      "rdfs:subPropertyOf": {
+        "@id": "dpv:hasContext"
+      },
+      "skos:broader": {
+        "@id": "dpv:hasContext"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Indicates the category of change in risk associated with processing or with a DPIA."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-gdpr-hasRiskChangeCategory",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV GDPR extension (eu-gdpr)"
+        },
+        {
+          "@language": "en",
+          "@value": "Range: https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-RiskChangeCategory"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: GDPR Art. 35(11)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "has risk change category"
+      }
+    },
+    {
+      "@id": "impacto:dpv-PersonsOfMinorityEthnicBackground",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:VulnerableHuman"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A group of natural persons of a minority ethnic background."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-PersonsOfMinorityEthnicBackground",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Persons of minority ethnic background"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Persons of Minority Ethnic Background"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIANecessityDetermination",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIANecessityStatus"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The basis on which the necessity of a FRIA is determined, such as the risk classification of the AI system or the applicability of an exemption."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIANecessityDetermination",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Necessity Determination"
+      }
+    },
+    {
+      "@id": "impacto:dpv-HumanGroup",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Entity"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A collection of natural persons who share a characteristic."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-HumanGroup",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: enabling concept for affected groups"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Human Group"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "Copied from dpv:HumanSubject, for groups rather than individuals."
+      }
+    },
+    {
+      "@id": "impacto:dpv-GeneralPublic",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:dpv-HumanGroup"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Persons at large who may be affected by the system without being individually identified."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-GeneralPublic",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: The general public"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "General Public"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIAUpdateComplete",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIAUpdateStatus"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Status reflecting a review has been carried out by the deployer if any elements listed in Art. 27(1) have changed or are no longer up to date."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIAUpdateComplete",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(2)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Update Complete"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIATemplate",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "eu-aiact:FRIA"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The template for a questionnaire developed by the AI Office to facilitate deployers in complying with their FRIA obligations."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIATemplate",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(5)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Template"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIAExempt",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIANecessityStatus"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A FRIA necessity status indicating that a FRIA is not required because an exemption applies, such as for high-risk AI systems intended to be used in the area listed in point 2 of Annex III."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIAExempt",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(1)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Exempt"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-ComplaintProcessing",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-RedressMechanism"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The step of processing complaints received."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-ComplaintProcessing",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Processing of complaints"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Complaint Processing"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-ComplaintReceiving",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-RedressMechanism"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The step of receiving complaints about risks to fundamental rights."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-ComplaintReceiving",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Receiving of complaints"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Complaint Receiving"
+      }
+    },
+    {
+      "@id": "impacto:eu-gdpr-DPIAReviewComplete",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-gdpr-DPIAReviewStatus"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Status reflecting a review has been carried out by the controller, where necessary, to assess whether processing is performed in accordance with the DPIA, at least when there is a change in the risk represented by the processing operations."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-gdpr-DPIAReviewComplete",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU GDPR (eu-gdpr)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: GDPR Art. 35(11)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "DPIA Review Complete"
+      }
+    },
+    {
+      "@id": "impacto:eu-gdpr-DPIAScope",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Scope"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The scope of the DPIA: what it covers and what it does not."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-gdpr-DPIAScope",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV GDPR extension (eu-gdpr)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Scope of the DPIA"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "DPIA Scope"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIARiskStatus",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:AuditStatus"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A status representing the level of risk to fundamental rights indicated by a FRIA."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIARiskStatus",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Risk Status"
+      }
+    },
+    {
+      "@id": "impacto:dpv-DPIAExemption",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:DPIA"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The one condition under which specific processing is exempt from the obligation to carry out a DPIA as per GDPR Art. 35(10)."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-DPIAExemption",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: GDPR Art. 35(10)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "DPIA Exemption"
+      }
+    },
+    {
+      "@id": "impacto:dpv-PersonsInVulnerableEconomicSituation",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:VulnerableHuman"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A group of natural persons in a vulnerable economic situation, such as poverty or financial precarity."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-PersonsInVulnerableEconomicSituation",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Persons in a vulnerable economic situation"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Persons in Vulnerable Economic Situation"
+      }
+    },
+    {
+      "@id": "impacto:risk-AbnormalEvent",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "risk:Incident"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "An event that departs from the normal operation of the processing."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "risk-AbnormalEvent",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV risk module"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Abnormal events"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Abnormal Event"
+      }
+    },
+    {
+      "@id": "impacto:eu-gdpr-hasChangeDescription",
+      "@type": [
+        "rdf:Property",
+        "skos:Concept"
+      ],
+      "rdfs:subPropertyOf": {
+        "@id": "dpv:hasContext"
+      },
+      "skos:broader": {
+        "@id": "dpv:hasContext"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Provides a description of a change in the processing or its risk that is relevant to a DPIA review."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-gdpr-hasChangeDescription",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV GDPR extension (eu-gdpr)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: GDPR Art. 35(11)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "has change description"
+      }
+    },
+    {
+      "@id": "impacto:dpv-ControllerDataSubjectRelationship",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:ProcessingContext"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The relationship between the controller and the data subjects, such as customer or employee."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-ControllerDataSubjectRelationship",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Status of the controller's relationship with data subjects"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Controller Data Subject Relationship"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-HumanOversightTraining",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "eu-aiact:DeployerHumanOversightMeasure"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Training given to human overseers."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-HumanOversightTraining",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Human oversight training (text box)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Human Oversight Training"
+      }
+    },
+    {
+      "@id": "impacto:eu-rights-WorkersRights",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "eu-rights:T4-Solidarity"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The workers' rights in Articles 27 to 32 of the Charter of Fundamental Rights."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-rights-WorkersRights",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU Rights (eu-rights)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Workers' rights"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Workers' Rights"
+      }
+    },
+    {
+      "@id": "impacto:dpv-CybersecurityMeasure",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:SecurityMethod"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A measure that protects the security of the processing against cyber threats."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-CybersecurityMeasure",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Cybersecurity"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Cybersecurity Measure"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIAPermitsDeployment",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIAOutcomeStatus"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A FRIA outcome status indicating that the deployment of the AI system may proceed."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIAPermitsDeployment",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Permits Deployment"
+      }
+    },
+    {
+      "@id": "impacto:dpv-ThirdCountryNationals",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:VulnerableHuman"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Persons who are not nationals of an EU Member State."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-ThirdCountryNationals",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Third country nationals"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Third Country Nationals"
+      }
+    },
+    {
+      "@id": "impacto:dpv-Women",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:dpv-HumanGroup"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A group of women."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-Women",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Women"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Women"
+      }
+    },
+    {
+      "@id": "impacto:dpv-ProcessingStage",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:ProcessingContext"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A stage of the processing lifecycle, such as collection or storage."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-ProcessingStage",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Functional sheet, processing stage"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Processing Stage"
+      }
+    },
+    {
+      "@id": "impacto:dpv-ProtectionOfCommercialInterest",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:dpv-CommercialBenefit"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Processing carried out to protect the commercial interests of an organisation, such as trade secrets or business confidentiality."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-ProtectionOfCommercialInterest",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV core (dpv)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Protection Of Commercial Interest"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIAUpdatePending",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIAUpdateStatus"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Status reflecting a review is still pending and waiting to been carried out by the deployer if any elements listed in Art. 27(1) have changed or are no longer up to date."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIAUpdatePending",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(2)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Update Pending"
+      }
+    },
+    {
+      "@id": "impacto:eu-gdpr-DPIAProcess",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Process"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The process of conducting a DPIA that has two outcomes, either a DPIA is required and is conducted, or a DPIA is not required and is therefore not conducted."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-gdpr-DPIAProcess",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV GDPR extension (eu-gdpr)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: GDPR Art. 35"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "DPIA Process"
+      }
+    },
+    {
+      "@id": "impacto:risk-UnlawfulEvent",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "risk:Incident"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "An event involving processing that is not lawful."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "risk-UnlawfulEvent",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV risk module"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Unlawful events"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Unlawful Event"
+      }
+    },
+    {
+      "@id": "impacto:risk-DataIntegrityThreat",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:risk-DataThreat"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A threat to the integrity of data."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "risk-DataIntegrityThreat",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV risk module"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Threat to data integrity"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Data Integrity Threat"
+      }
+    },
+    {
+      "@id": "dpv:hasContext",
+      "@type": "rdf:Property"
+    },
+    {
+      "@id": "impacto:eu-aiact-HumanOversightSupport",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "eu-aiact:DeployerHumanOversightMeasure"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Support provided to human overseers."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-HumanOversightSupport",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Human oversight support (text box)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Human Oversight Support"
+      }
+    },
+    {
+      "@id": "impacto:dpv-ContractualMeasure",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:LegalMeasure"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A contractual measure in the DPIA action plan."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-ContractualMeasure",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Action plan: contractual measures"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Contractual Measure"
+      }
+    },
+    {
+      "@id": "impacto:eu-rights-AffectedRight",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "eu-rights:EUFundamentalRightsImpact"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A specific identified fundamental right that is affected by the use of an AI system."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-rights-AffectedRight",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: eu-rights"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Affected Right"
+      }
+    },
+    {
+      "@id": "impacto:dpv-CommercialBenefit",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Purpose"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Purposes associated with obtaining or preserving a commercial benefit for an organisation."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-CommercialBenefit",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV core (dpv)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Commercial Benefit"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "Proposed as the parent of dpv:ProtectionOfCommercialInterest."
+      }
+    },
+    {
+      "@id": "impacto:dpv-DataSubjectGoodsOffer",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Purpose"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Processing related to the offering of goods to data subjects, irrespective of whether a payment is required."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-DataSubjectGoodsOffer",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: GDPR Art. 3(2)(a)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Data Subject Goods Offer"
+      }
+    },
+    {
+      "@id": "impacto:dpv-InformationProvisionMeasure",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:TechnicalOrganisationalMeasure"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A measure for providing information to data subjects."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-InformationProvisionMeasure",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Information to be provided to data subjects"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Information Provision Measure"
+      }
+    },
+    {
+      "@id": "skos:Concept",
+      "@type": "rdfs:Class"
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIAIndicatesHighRisk",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIARiskStatus"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A FRIA risk status indicating a high risk to fundamental rights."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIAIndicatesHighRisk",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Indicates High Risk"
+      }
+    },
+    {
+      "@id": "impacto:eu-gdpr-DPIANotRequiredProcess",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-gdpr-DPIAProcess"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A personal data processing activity that does not require a DPIA according to the whitelists of processing activities published by Member State Data Protection Authorities."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-gdpr-DPIANotRequiredProcess",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV GDPR extension (eu-gdpr)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: GDPR Art. 35(5); Member State DPA Not-Required Lists (AT, CZ, FR, HR, IT, LV, NL, ES)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "DPIA Not Required Process"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-Task",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Process"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A task performed by the deployer when using the system, as a sub-step of a process."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-Task",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Tasks"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Task"
+      }
+    },
+    {
+      "@id": "impacto:dpv-DataQuality",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Principle"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The quality of personal data, such as its accuracy and currency."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-DataQuality",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Data quality"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Data Quality"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-Exempt",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIAExemptions"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A determination that the deployment of the AI system is exempt from the FRIA obligation."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-Exempt",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "AI System Exempt"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-EvaluationMechanism",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:GovernanceProcedures"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A mechanism for evaluating the system to detect risks to fundamental rights."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-EvaluationMechanism",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Evaluation mechanisms for detecting risks"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Evaluation Mechanism"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-ReuseOfExistingFRIA",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-ImpactAssessmentReuse"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A previously conducted FRIA, or an existing impact assessment carried out by the provider, on which a deployer may rely in similar cases."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-ReuseOfExistingFRIA",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(2)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Reuse of Existing FRIA"
+      },
+      "skos:related": {
+        "@id": "dpv:hasReuseCompatibility"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-ExistingDPIAInput",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-ImpactAssessmentReuse"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A DPIA conducted under GDPR Article 35 through which some FRIA obligations are already met, and which can be used as input in a FRIA."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-ExistingDPIAInput",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(4)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Existing DPIA Input"
+      },
+      "skos:related": {
+        "@id": "dpv:hasReuseCompatibility"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIAMarketSurveillanceAuthorityNotified",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIANotification"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Indication that the market surveillance authority has been notified of the results of the FRIA."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIAMarketSurveillanceAuthorityNotified",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(3)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Market Surveillance Authority Notified"
+      }
+    },
+    {
+      "@id": "impacto:dpv-AffectedEntity",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Entity"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "An entity, such as a natural person, group or organisation, that is affected by the impacts of processing or of the use of a technology."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-AffectedEntity",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV core (dpv)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Affected Entity"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-PublicLawGovernedDeployer",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "eu-aiact:AIDeployer"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A deployer that is a body governed by public law."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-PublicLawGovernedDeployer",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(1)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Public Law Governed Deployer"
+      }
+    },
+    {
+      "@id": "impacto:risk-FundamentalRightsHarm",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "risk:Harm"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Harm to fundamental rights."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "risk-FundamentalRightsHarm",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV risk module"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Risk of harm to fundamental rights"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Fundamental Rights Harm"
+      }
+    },
+    {
+      "@id": "impacto:dpv-PersonsOfReligiousGroups",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:VulnerableHuman"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A group of natural persons who belong to a religious group."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-PersonsOfReligiousGroups",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Persons belonging to religious groups"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Persons Belonging to Religious Groups"
+      }
+    },
+    {
+      "@id": "impacto:dpv-DataFlowDiagram",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "tech:Documentation"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A diagram showing how data flows through the processing."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-DataFlowDiagram",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Functional sheet, data flow diagram"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Data Flow Diagram"
+      }
+    },
+    {
+      "@id": "impacto:risk-DataConfidentialityThreat",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:risk-DataThreat"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A threat to the confidentiality of data."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "risk-DataConfidentialityThreat",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV risk module"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Threat to data confidentiality"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Data Confidentiality Threat"
+      }
+    },
+    {
+      "@id": "impacto:eu-rights-FundamentalRightsEngagement",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "eu-rights:EUFundamentalRightsImpact"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The rights that the specific use of an AI system engages with. E.g. in terms of impact, promotion, interference or limiting of fundamental rights."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-rights-FundamentalRightsEngagement",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: eu-rights"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Fundamental Rights Engagement"
+      }
+    },
+    {
+      "@id": "impacto:dpv-ImplementationStatus",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Status"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The implementation state of a measure: planned, partially implemented or implemented."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-ImplementationStatus",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Measure statuses"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Implementation Status"
+      }
+    },
+    {
+      "@id": "impacto:risk-DataAvailabilityThreat",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:risk-DataThreat"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A threat to the availability of data."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "risk-DataAvailabilityThreat",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV risk module"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Threat to data availability"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Data Availability Threat"
+      }
+    },
+    {
+      "@id": "impacto:risk-DeviationFromDefault",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "risk:TechnicalRiskConcept"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Processing that departs from its default configuration."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "risk-DeviationFromDefault",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV risk module"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Deviations from default"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Deviation From Default"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIAIndicatesNoRisk",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIARiskStatus"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A FRIA risk status indicating no identified risk to fundamental rights."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIAIndicatesNoRisk",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Indicates No Risk"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-AutomatedTool",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIATemplate"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "An automated tool through which the FRIA questionnaire template may be provided and completed."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-AutomatedTool",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(5)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Automated Tool"
+      }
+    },
+    {
+      "@id": "impacto:risk-DataProtectionHarm",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "risk:Harm"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Harm to the protection of personal data."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "risk-DataProtectionHarm",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV risk module"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Risk of harm to the protection of personal data"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Data Protection Harm"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIANotificationStatus",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIANotification"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A status associated with eu-aiact:FRIANotification (via dpv:hasStatus) that represents the state of the notification obligation and its fulfilment."
+      },
+      "skos:editorialNote": {
+        "@language": "en",
+        "@value": "The other status concepts in this index descend from dpv:AuditStatus; the source table gives eu-aiact:FRIANotification (a process) as the parent here."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIANotificationStatus",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Notification Status"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-ComplaintRedressInformation",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-RedressMechanism"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The step of informing complainants of the redress available to them."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-ComplaintRedressInformation",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Informing complainants of redress"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Complaint Redress Information"
+      }
+    },
+    {
+      "@id": "impacto:ai-AISubject",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "ai:AI"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A natural person or group of persons that is subject to, or affected by, the use of an AI system."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "ai-AISubject",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV AI extension (ai)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(1)(c)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "AI Subject"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-ConsultationWithMarketSurveillanceAuthority",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Consultation"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Consultation with the market surveillance authority competent for the AI system."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-ConsultationWithMarketSurveillanceAuthority",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Consultation with Market Surveillance Authority"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-HumanOversightCompetence",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "eu-aiact:DeployerHumanOversightMeasure"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The competence that human overseers need to oversee the system."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-HumanOversightCompetence",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Human oversight competence (text box)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Human Oversight Competence"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-NotExempt",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIAExemptions"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A determination that no exemption from the FRIA obligation applies to the deployment of the AI system."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-NotExempt",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "AI System Not Exempt"
+      }
+    },
+    {
+      "@id": "impacto:risk-DeviationFromDesign",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "risk:TechnicalRiskConcept"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Processing that departs from its design specification."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "risk-DeviationFromDesign",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV risk module"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Deviations from design"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Deviation From Design"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-ReportingMechanism",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:GovernanceProcedures"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A mechanism for reporting detected risks to fundamental rights."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-ReportingMechanism",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Reporting mechanisms for detecting risks"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Reporting Mechanism"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-HumanOversightAuthority",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "eu-aiact:DeployerHumanOversightMeasure"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The authority given to human overseers to intervene in or stop the system."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-HumanOversightAuthority",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Human oversight authority (text box)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Human Oversight Authority"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIAObligationtoNotify",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIANotification"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The obligation of the deployer to notify the market surveillance authority of the results of the FRIA once it has been performed."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIAObligationtoNotify",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(3)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Obligation to Notify"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIAExemptions",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIANecessityDetermination"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A determination of whether an exemption from the FRIA obligation applies to the deployment of the AI system."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIAExemptions",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(1)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Exemptions"
+      }
+    },
+    {
+      "@id": "impacto:dpv-PersonsOfRacialMinorities",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:VulnerableHuman"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A group of natural persons who belong to a racial minority."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-PersonsOfRacialMinorities",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Persons of racial minorities"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Persons of Racial Minorities"
+      }
+    },
+    {
+      "@id": "impacto:eu-gdpr-ApprovedCodeOfConductCompliance",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:CodeOfConduct"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Compliance with an approved code of conduct, taken into account under GDPR Art. 35(8)."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-gdpr-ApprovedCodeOfConductCompliance",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV GDPR extension (eu-gdpr)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Compliance with an approved code of conduct"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Approved Code of Conduct Compliance"
+      }
+    },
+    {
+      "@id": "impacto:risk-DataThreat",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "risk:Threat"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A threat to personal data."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "risk-DataThreat",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV risk module"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Data threat"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Data Threat"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-ImpactAssessmentReuse",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "eu-aiact:FRIA"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The reuse of an existing and previously conducted impact assessment as input in a FRIA."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-ImpactAssessmentReuse",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(2)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Impact Assessment Reuse"
+      }
+    },
+    {
+      "@id": "impacto:dpv-PersonsOfBeliefGroups",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:VulnerableHuman"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A group of natural persons who belong to a belief group."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-PersonsOfBeliefGroups",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Persons belonging to belief groups"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Persons Belonging to Belief Groups"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIARequiresConsultation",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIAOutcomeStatus"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A FRIA outcome status indicating that consultation is required before a decision on deployment can be taken."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIARequiresConsultation",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Requires Consultation"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIAIndicatesLowRisk",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIARiskStatus"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A FRIA risk status indicating a low risk to fundamental rights."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIAIndicatesLowRisk",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Indicates Low Risk"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FirstUse",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Context"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The notification concerns the first use of the high-risk AI system for its intended purpose."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FirstUse",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: First notification for the intended purpose"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "First Use"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-MonitoringMechanism",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:GovernanceProcedures"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A mechanism for monitoring the system to detect risks to fundamental rights."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-MonitoringMechanism",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Monitoring mechanisms for detecting risks"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Monitoring Mechanism"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-ConsultationWithAffectedEntities",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Consultation"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Consultation with the natural persons, groups or other entities likely to be affected by the use of the AI system, or with their representatives."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-ConsultationWithAffectedEntities",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Consultation with Affected Entities"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIANotification",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "eu-aiact:FRIA"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The step of notifying the market surveillance authority of the results of the FRIA, including the submission of the filled-out template."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIANotification",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(3)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Notification"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-RedressMechanism",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:GovernanceProcedures"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A mechanism through which affected persons can obtain redress."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-RedressMechanism",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Redress mechanisms"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Redress Mechanism"
+      }
+    },
+    {
+      "@id": "impacto:risk-NonDefaultEvent",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "risk:Incident"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "An event caused by processing that departs from its default configuration."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "risk-NonDefaultEvent",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV risk module"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Non-default events"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Non-Default Event"
+      }
+    },
+    {
+      "@id": "impacto:eu-gdpr-DPIAExpirationCondition",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Duration"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A condition under which a DPIA expires or must be reassessed."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-gdpr-DPIAExpirationCondition",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV GDPR extension (eu-gdpr)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: End date or expiration conditions"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "DPIA Expiration Condition"
       }
     },
     {
@@ -1846,19 +3289,48 @@
       }
     },
     {
-      "@id": "impacto:eu-gdpr-PredeterminedRiskChange",
+      "@id": "impacto:eu-rights-AcademicFreedom",
       "@type": "skos:Concept",
       "skos:broader": {
-        "@id": "impacto:eu-gdpr-RiskChangeCategory"
+        "@id": "eu-rights:A13-FreedomOfArtsSciences"
       },
       "skos:definition": {
         "@language": "en",
-        "@value": "A change in risk that was anticipated and accounted for in the original DPIA and for which a review was in place/ scheduled for."
+        "@value": "Freedom of academic activity, as part of the freedom of the arts and sciences."
       },
       "skos:inScheme": {
         "@id": "https://tyttikatariina.github.io/IMPACTO/"
       },
-      "skos:notation": "eu-gdpr-PredeterminedRiskChange",
+      "skos:notation": "eu-rights-AcademicFreedom",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU Rights (eu-rights)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Academic freedom"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Academic Freedom"
+      }
+    },
+    {
+      "@id": "impacto:eu-gdpr-DPIARequiredProcess",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-gdpr-DPIAProcess"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A personal data processing activity that requires a DPIA according to GDPR Article 35."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-gdpr-DPIARequiredProcess",
       "skos:note": [
         {
           "@language": "en",
@@ -1866,203 +3338,517 @@
         },
         {
           "@language": "en",
-          "@value": "Source: GDPR Art. 35(11)"
+          "@value": "Source: GDPR Art. 35"
         }
       ],
       "skos:prefLabel": {
         "@language": "en",
-        "@value": "Predetermined Risk Change"
+        "@value": "DPIA Required Process"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "The requirements for whether a DPIA is required for a specific process can be found in GDPR Art 35 and also in specific lists published by Member State Data Protection Authorities."
       }
     },
     {
-      "@id": "impacto:eu-gdpr-RiskChangeCategory",
+      "@id": "impacto:dpv-PersonWithDisabilities",
       "@type": "skos:Concept",
       "skos:broader": {
-        "@id": "dpv:Context"
+        "@id": "dpv:VulnerableHuman"
       },
       "skos:definition": {
         "@language": "en",
-        "@value": "A categorisation of the change of risk associated with processing operations, requiring a DPIA review."
+        "@value": "A natural person with a disability."
       },
       "skos:inScheme": {
         "@id": "https://tyttikatariina.github.io/IMPACTO/"
       },
-      "skos:notation": "eu-gdpr-RiskChangeCategory",
+      "skos:notation": "dpv-PersonWithDisabilities",
       "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV GDPR extension (eu-gdpr)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: GDPR Art. 35(11)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Risk Change Category"
-      }
-    },
-    {
-      "@id": "impacto:eu-gdpr-hasChangeDescription",
-      "@type": [
-        "rdf:Property",
-        "skos:Concept"
-      ],
-      "skos:broader": {
-        "@id": "dpv:hasContext"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "Provides a description of a change in the processing or its risk that is relevant to a DPIA review."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-gdpr-hasChangeDescription",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV GDPR extension (eu-gdpr)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: GDPR Art. 35(11)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "has change description"
-      }
-    },
-    {
-      "@id": "impacto:eu-gdpr-hasRiskChangeCategory",
-      "@type": [
-        "rdf:Property",
-        "skos:Concept"
-      ],
-      "skos:broader": {
-        "@id": "dpv:hasContext"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "Indicates the category of change in risk associated with processing or with a DPIA."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-gdpr-hasRiskChangeCategory",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Range: https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-RiskChangeCategory"
-        },
-        {
-          "@language": "en",
-          "@value": "Proposed for: DPV GDPR extension (eu-gdpr)"
-        },
-        {
-          "@language": "en",
-          "@value": "Source: GDPR Art. 35(11)"
-        }
-      ],
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "has risk change category"
-      }
-    },
-    {
-      "@id": "impacto:eu-rights-AffectedRight",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "https://w3id.org/dpv/rights/eu#EUFundamentalRightsImpact"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "A specific identified fundamental right that is affected by the use of an AI system."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-rights-AffectedRight",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: eu-rights"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Affected Right"
-      }
-    },
-    {
-      "@id": "impacto:eu-rights-FundamentalRightsEngagement",
-      "@type": "skos:Concept",
-      "skos:broader": {
-        "@id": "https://w3id.org/dpv/rights/eu#EUFundamentalRightsImpact"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "The rights that the specific use of an AI system engages with. E.g. in terms of impact, promotion, interference or limiting of fundamental rights."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "eu-rights-FundamentalRightsEngagement",
-      "skos:note": {
-        "@language": "en",
-        "@value": "Proposed for: eu-rights"
-      },
-      "skos:prefLabel": {
-        "@language": "en",
-        "@value": "Fundamental Rights Engagement"
-      }
-    },
-    {
-      "@id": "impacto:usesDocumentation",
-      "@type": [
-        "rdf:Property",
-        "skos:Concept"
-      ],
-      "skos:broader": {
-        "@id": "dpv:hasContext"
-      },
-      "skos:definition": {
-        "@language": "en",
-        "@value": "Indicates documentation used when carrying out an impact assessment, such as a previous DPIA from the provider or the AI Office FRIA template or tool."
-      },
-      "skos:inScheme": {
-        "@id": "https://tyttikatariina.github.io/IMPACTO/"
-      },
-      "skos:notation": "usesDocumentation",
-      "skos:note": [
-        {
-          "@language": "en",
-          "@value": "Range: https://w3id.org/dpv/tech#Documentation"
-        },
         {
           "@language": "en",
           "@value": "Proposed for: DPV core (dpv)"
         },
         {
           "@language": "en",
-          "@value": "Source: AI Act Art. 26(9)"
+          "@value": "Source: FRIA template: Persons with disabilities"
         }
       ],
       "skos:prefLabel": {
         "@language": "en",
-        "@value": "uses documentation"
-      },
-      "skos:related": {
-        "@id": "tech:hasDocumentation"
+        "@value": "Person With Disabilities"
       }
-    },
-    {
-      "@id": "skos:Concept",
-      "@type": "rdfs:Class"
     },
     {
       "@id": "skos:ConceptScheme",
       "@type": "rdfs:Class"
+    },
+    {
+      "@id": "impacto:dpv-DPIAExemptionA35",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:dpv-DPIAExemption"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The specific DPIA exemption in Article 35 of the GDPR which states that if processing under Article 6(1)(c) or (e) is goverened by Union or MemberState law and a DPIA was already conducted as part o a general impact assesment, a further DPIA is not required unless the Member State considers one necessary before processing."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-DPIAExemptionA35",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV core (dpv)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "DPIA Exemption A35"
+      }
+    },
+    {
+      "@id": "https://tyttikatariina.github.io/IMPACTO/",
+      "@type": [
+        "owl:Ontology",
+        "skos:ConceptScheme"
+      ],
+      "dct:contributor": [
+        "Harshvardhan J. Pandit",
+        "Edoardo Celeste"
+      ],
+      "dct:creator": "Tytti Rintamäki",
+      "dct:description": {
+        "@language": "en",
+        "@value": "IMPACTO represents impact assessment requirements and processes based on the GDPR and the EU AI Act, specifically the Data Protection Impact Assessment (DPIA) and the Fundamental Rights Impact Assessment (FRIA)."
+      },
+      "dct:license": {
+        "@id": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      "dct:modified": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-14"
+      },
+      "dct:publisher": "ADAPT Centre, Dublin City University",
+      "dct:source": [
+        {
+          "@language": "en",
+          "@value": "EU AI Act (Regulation EU 2024/1689)"
+        },
+        {
+          "@language": "en",
+          "@value": "GDPR (Regulation EU 2016/679)"
+        }
+      ],
+      "dct:title": "IMPACTO",
+      "owl:versionIRI": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/1.0"
+      },
+      "owl:versionInfo": {
+        "@language": "en",
+        "@value": "1.0"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Impact Assessment Ontology"
+      },
+      "skos:altLabel": {
+        "@language": "en",
+        "@value": "IMPACTO"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "IMPACTO represents impact assessment requirements and processes based on the GDPR and the EU AI Act, specifically the Data Protection Impact Assessment (DPIA) and the Fundamental Rights Impact Assessment (FRIA)."
+      },
+      "skos:notation": "impacto",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Licensed under a Creative Commons Attribution 4.0 International License (CC BY 4.0)."
+        },
+        {
+          "@language": "en",
+          "@value": "Sources: GDPR (Regulation EU 2016/679); EU AI Act (Regulation EU 2024/1689)"
+        },
+        {
+          "@language": "en",
+          "@value": "Version 1.0"
+        },
+        {
+          "@language": "en",
+          "@value": "Authors: Tytti Rintamäki (ADAPT Centre, Dublin City University); Edoardo Celeste (School of Law and Government, Dublin City University); Harshvardhan J. Pandit (AI Accountability Lab, Trinity College Dublin)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "IMPACTO (Impact Assessment Ontology)"
+      },
+      "vann:preferredNamespacePrefix": "impacto",
+      "vann:preferredNamespaceUri": "https://tyttikatariina.github.io/IMPACTO/#"
+    },
+    {
+      "@id": "impacto:dpv-ResidualRiskAssessment",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:RiskAssessment"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The assessment of the risks that remain after measures are applied."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-ResidualRiskAssessment",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Residual risk assessment (also FRIA: level after measures)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Residual Risk Assessment"
+      }
+    },
+    {
+      "@id": "impacto:risk-Malfunction",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "risk:TechnicalRiskConcept"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A failure of a system or component to operate as designed."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "risk-Malfunction",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV risk module"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Malfunctions"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Malfunction"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-RightsQuestionnaire",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "impacto:eu-aiact-FRIATemplate"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A questionnaire through which a deployer documents its assessment of impacts on fundamental rights, based on the template provided by the AI Office."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-RightsQuestionnaire",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(5)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Rights Questionnaire"
+      }
+    },
+    {
+      "@id": "impacto:dpv-ProtectionOfPublicInterest",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:PublicBenefit"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Processing carried out to protect an interest of the public at large."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-ProtectionOfPublicInterest",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV core (dpv)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Protection Of Public Interest"
+      }
+    },
+    {
+      "@id": "impacto:dpv-BusinessProcess",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Process"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A business process in which the processing takes place."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-BusinessProcess",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Business processes"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Business Process"
+      }
+    },
+    {
+      "@id": "impacto:ai-NaturalPersonCategorySubjects",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "ai:AI"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The categories of natural persons and groups likely to be affected by the use of an AI system in a specific context."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "ai-NaturalPersonCategorySubjects",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV AI extension (ai)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(1)(c)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Natural Person Category Subjects"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIANecessityAssessment",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "eu-aiact:FRIA"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A process extending eu-aiact:FRIA that represents the step in which an organisation assesses whether it is necessary to conduct a FRIA, as required under AI Act Article 27(1). Associated with a FRIA using dpv:hasAssessment."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIANecessityAssessment",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(1)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Necessity Assessment"
+      }
+    },
+    {
+      "@id": "impacto:dpv-ProcessingNature",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:ProcessingContext"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "The nature of the processing, such as the operations it involves."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-ProcessingNature",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: DPIA template: Nature of processing"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Processing Nature"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-ProcessDescription",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Context"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A description of the deployer's processes in which the high-risk AI system will be used in line with its intended purpose."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-ProcessDescription",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(1)(a)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Process Description"
+      }
+    },
+    {
+      "@id": "impacto:dpv-PersonsWithDisabilities",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:VulnerableHuman"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A group of natural persons with disabilities."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-PersonsWithDisabilities",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: FRIA template: Persons with disabilities"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Persons With Disabilities"
+      }
+    },
+    {
+      "@id": "impacto:dpv-ProtectionOfOperationalSecurity",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Purpose"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Processing carried out to protect the security of an organisation's operations, systems or premises."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-ProtectionOfOperationalSecurity",
+      "skos:note": {
+        "@language": "en",
+        "@value": "Proposed for: DPV core (dpv)"
+      },
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Protection Of Operational Security"
+      }
+    },
+    {
+      "@id": "impacto:dpv-DataSubjectBehaviourMonitoring",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "dpv:Purpose"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "Processing related to the monitoring of the behaviour of data subjects, as far as that behaviour takes place within the Union."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "dpv-DataSubjectBehaviourMonitoring",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV core (dpv)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: GDPR Art. 3(2)(b)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "Data Subject Behaviour Monitoring"
+      }
+    },
+    {
+      "@id": "impacto:eu-aiact-FRIAOutcome",
+      "@type": "skos:Concept",
+      "skos:broader": {
+        "@id": "eu-aiact:FRIA"
+      },
+      "skos:definition": {
+        "@language": "en",
+        "@value": "A process extending eu-aiact:FRIA that represents the step of determining the result of the FRIA procedure, specifically whether the use of the AI system produces an impact on fundamental rights, as stated in AI Act Article 27(1). Associated with a FRIA using dpv:hasAssessment."
+      },
+      "skos:inScheme": {
+        "@id": "https://tyttikatariina.github.io/IMPACTO/"
+      },
+      "skos:notation": "eu-aiact-FRIAOutcome",
+      "skos:note": [
+        {
+          "@language": "en",
+          "@value": "Proposed for: DPV EU AI Act extension (eu-aiact)"
+        },
+        {
+          "@language": "en",
+          "@value": "Source: AI Act Art. 27(1)"
+        }
+      ],
+      "skos:prefLabel": {
+        "@language": "en",
+        "@value": "FRIA Outcome"
+      }
     }
   ]
 }

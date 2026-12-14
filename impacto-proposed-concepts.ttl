@@ -14,11 +14,12 @@
 @prefix schema:    <https://schema.org/> .
 @prefix sw:        <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
 @prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:       <http://www.w3.org/2002/07/owl#> .
 
 # =====================================================================================
 # IMPACTO concepts proposed to DPV
 #
-# 135 terms: 132 concepts and 3 properties.
+# 133 terms: 130 concepts and 3 properties.
 # Each term records the fields DPV asks for when a new concept is proposed:
 #
 #   Term         skos:notation       unique ID, as in the index; the prefix names the DPV module
@@ -29,13 +30,14 @@
 #   Usage note   skos:scopeNote      considerations when using the term (scope, caution)
 #
 
-<https://tyttikatariina.github.io/IMPACTO/proposed-concepts> a skos:ConceptScheme ;
+<https://tyttikatariina.github.io/IMPACTO/proposed-concepts> a skos:ConceptScheme, owl:Ontology ;
     dct:title "IMPACTO concepts proposed to DPV"@en ;
     dct:description "Concepts defined in IMPACTO (Impact Assessment Ontology) and proposed for inclusion in the Data Privacy Vocabulary (DPV) and its extensions."@en ;
     dct:creator "Tytti Rintamäki" ;
-    dct:contributor "Harshvardhan J. Pandit" ;
+    dct:contributor "Edoardo Celeste", "Harshvardhan J. Pandit" ;
     dct:source <https://tyttikatariina.github.io/IMPACTO/> ;
-    dct:modified "2026-12-04"^^xsd:date ;
+    dct:modified "2026-12-14"^^xsd:date ;
+    owl:versionInfo "1.0" ;
     dct:license <http://creativecommons.org/licenses/by/4.0/> .
 
 # -------------------------------------------------------------------------------------
@@ -44,6 +46,7 @@
 
 # DPIA Process: proposed for DPV GDPR extension (eu-gdpr)
 impacto:eu-gdpr-DPIAProcess a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV GDPR extension (eu-gdpr)"@en ;
     skos:notation "eu-gdpr-DPIAProcess" ;
     skos:prefLabel "DPIA Process"@en ;
     skos:definition "The process of conducting a DPIA that has two outcomes, either a DPIA is required and is conducted, or a DPIA is not required and is therefore not conducted."@en ;
@@ -55,6 +58,7 @@ impacto:eu-gdpr-DPIAProcess a rdfs:Class, skos:Concept ;
 # DPIA Required Process: proposed for DPV GDPR extension (eu-gdpr)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:Process
 impacto:eu-gdpr-DPIARequiredProcess a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV GDPR extension (eu-gdpr)"@en ;
     skos:notation "eu-gdpr-DPIARequiredProcess" ;
     skos:prefLabel "DPIA Required Process"@en ;
     skos:definition "A personal data processing activity that requires a DPIA according to GDPR Article 35."@en ;
@@ -67,6 +71,7 @@ impacto:eu-gdpr-DPIARequiredProcess a rdfs:Class, skos:Concept ;
 # DPIA Not Required Process: proposed for DPV GDPR extension (eu-gdpr)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:Process
 impacto:eu-gdpr-DPIANotRequiredProcess a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV GDPR extension (eu-gdpr)"@en ;
     skos:notation "eu-gdpr-DPIANotRequiredProcess" ;
     skos:prefLabel "DPIA Not Required Process"@en ;
     skos:definition "A personal data processing activity that does not require a DPIA according to the whitelists of processing activities published by Member State Data Protection Authorities."@en ;
@@ -77,6 +82,7 @@ impacto:eu-gdpr-DPIANotRequiredProcess a rdfs:Class, skos:Concept ;
 
 # DPIA Exemption: proposed for DPV core (dpv)
 impacto:dpv-DPIAExemption a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-DPIAExemption" ;
     skos:prefLabel "DPIA Exemption"@en ;
     skos:definition "The one condition under which specific processing is exempt from the obligation to carry out a DPIA as per GDPR Art. 35(10)."@en ;
@@ -88,6 +94,7 @@ impacto:dpv-DPIAExemption a rdfs:Class, skos:Concept ;
 # DPIA Exemption A35: proposed for DPV core (dpv)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:DPIA
 impacto:dpv-DPIAExemptionA35 a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-DPIAExemptionA35" ;
     skos:prefLabel "DPIA Exemption A35"@en ;
     skos:definition "The specific DPIA exemption in Article 35 of the GDPR which states that if processing under Article 6(1)(c) or (e) is goverened by Union or MemberState law and a DPIA was already conducted as part o a general impact assesment, a further DPIA is not required unless the Member State considers one necessary before processing."@en ;
@@ -97,6 +104,7 @@ impacto:dpv-DPIAExemptionA35 a rdfs:Class, skos:Concept ;
 
 # DPIA Review Status: proposed for DPV GDPR extension (eu-gdpr)
 impacto:eu-gdpr-DPIAReviewStatus a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV GDPR extension (eu-gdpr)"@en ;
     skos:notation "eu-gdpr-DPIAReviewStatus" ;
     skos:prefLabel "DPIA Review Status"@en ;
     skos:definition "Status reflecting whether a review has been carried out by the controller, where necessary, to assess whether processing is performed in accordance with the DPIA, at least when there is a change in the risk represented by the processing operations."@en ;
@@ -108,6 +116,7 @@ impacto:eu-gdpr-DPIAReviewStatus a rdfs:Class, skos:Concept ;
 # DPIA Review Pending: proposed for DPV EU GDPR (eu-gdpr)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:AuditStatus
 impacto:eu-gdpr-DPIAReviewPending a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU GDPR (eu-gdpr)"@en ;
     skos:notation "eu-gdpr-DPIAReviewPending" ;
     skos:prefLabel "DPIA Review Pending"@en ;
     skos:definition "Status reflecting a review is still pending and waiting to been carried out by the controller, where necessary, to assess whether processing is performed in accordance with the DPIA, at least when there is a change in the risk represented by the processing operations."@en ;
@@ -119,6 +128,7 @@ impacto:eu-gdpr-DPIAReviewPending a rdfs:Class, skos:Concept ;
 # DPIA Review Complete: proposed for DPV EU GDPR (eu-gdpr)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:AuditStatus
 impacto:eu-gdpr-DPIAReviewComplete a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU GDPR (eu-gdpr)"@en ;
     skos:notation "eu-gdpr-DPIAReviewComplete" ;
     skos:prefLabel "DPIA Review Complete"@en ;
     skos:definition "Status reflecting a review has been carried out by the controller, where necessary, to assess whether processing is performed in accordance with the DPIA, at least when there is a change in the risk represented by the processing operations."@en ;
@@ -129,6 +139,7 @@ impacto:eu-gdpr-DPIAReviewComplete a rdfs:Class, skos:Concept ;
 
 # Risk Change Category: proposed for DPV GDPR extension (eu-gdpr)
 impacto:eu-gdpr-RiskChangeCategory a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV GDPR extension (eu-gdpr)"@en ;
     skos:notation "eu-gdpr-RiskChangeCategory" ;
     skos:prefLabel "Risk Change Category"@en ;
     skos:definition "A categorisation of the change of risk associated with processing operations, requiring a DPIA review."@en ;
@@ -140,6 +151,7 @@ impacto:eu-gdpr-RiskChangeCategory a rdfs:Class, skos:Concept ;
 # Predetermined Risk Change: proposed for DPV GDPR extension (eu-gdpr)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:Context
 impacto:eu-gdpr-PredeterminedRiskChange a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV GDPR extension (eu-gdpr)"@en ;
     skos:notation "eu-gdpr-PredeterminedRiskChange" ;
     skos:prefLabel "Predetermined Risk Change"@en ;
     skos:definition "A change in risk that was anticipated and accounted for in the original DPIA and for which a review was in place/ scheduled for."@en ;
@@ -151,6 +163,7 @@ impacto:eu-gdpr-PredeterminedRiskChange a rdfs:Class, skos:Concept ;
 # Non-predetermined Risk Change: proposed for DPV GDPR extension (eu-gdpr)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:Context
 impacto:eu-gdpr-NonpredeterminedRiskChange a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV GDPR extension (eu-gdpr)"@en ;
     skos:notation "eu-gdpr-NonpredeterminedRiskChange" ;
     skos:prefLabel "Non-predetermined Risk Change"@en ;
     skos:definition "A change in risk that was not anticipated or accounted for and requires an immediate review of the original DPIA."@en ;
@@ -165,6 +178,7 @@ impacto:eu-gdpr-NonpredeterminedRiskChange a rdfs:Class, skos:Concept ;
 
 # Data Subject Goods Offer: proposed for DPV core (dpv)
 impacto:dpv-DataSubjectGoodsOffer a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-DataSubjectGoodsOffer" ;
     skos:prefLabel "Data Subject Goods Offer"@en ;
     skos:definition "Processing related to the offering of goods to data subjects, irrespective of whether a payment is required."@en ;
@@ -175,6 +189,7 @@ impacto:dpv-DataSubjectGoodsOffer a rdfs:Class, skos:Concept ;
 
 # Data Subject Services Offer: proposed for DPV core (dpv)
 impacto:dpv-DataSubjectServicesOffer a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-DataSubjectServicesOffer" ;
     skos:prefLabel "Data Subject Services Offer"@en ;
     skos:definition "Processing related to the offering of services to data subjects, irrespective of whether a payment is required."@en ;
@@ -185,6 +200,7 @@ impacto:dpv-DataSubjectServicesOffer a rdfs:Class, skos:Concept ;
 
 # Data Subject Behaviour Monitoring: proposed for DPV core (dpv)
 impacto:dpv-DataSubjectBehaviourMonitoring a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-DataSubjectBehaviourMonitoring" ;
     skos:prefLabel "Data Subject Behaviour Monitoring"@en ;
     skos:definition "Processing related to the monitoring of the behaviour of data subjects, as far as that behaviour takes place within the Union."@en ;
@@ -195,6 +211,7 @@ impacto:dpv-DataSubjectBehaviourMonitoring a rdfs:Class, skos:Concept ;
 
 # Commercial Benefit: proposed for DPV core (dpv)
 impacto:dpv-CommercialBenefit a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-CommercialBenefit" ;
     skos:prefLabel "Commercial Benefit"@en ;
     skos:definition "Purposes associated with obtaining or preserving a commercial benefit for an organisation."@en ;
@@ -206,6 +223,7 @@ impacto:dpv-CommercialBenefit a rdfs:Class, skos:Concept ;
 # Protection Of Commercial Interest: proposed for DPV core (dpv)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:Purpose
 impacto:dpv-ProtectionOfCommercialInterest a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-ProtectionOfCommercialInterest" ;
     skos:prefLabel "Protection Of Commercial Interest"@en ;
     skos:definition "Processing carried out to protect the commercial interests of an organisation, such as trade secrets or business confidentiality."@en ;
@@ -215,6 +233,7 @@ impacto:dpv-ProtectionOfCommercialInterest a rdfs:Class, skos:Concept ;
 
 # Protection Of Public Interest: proposed for DPV core (dpv)
 impacto:dpv-ProtectionOfPublicInterest a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-ProtectionOfPublicInterest" ;
     skos:prefLabel "Protection Of Public Interest"@en ;
     skos:definition "Processing carried out to protect an interest of the public at large."@en ;
@@ -224,6 +243,7 @@ impacto:dpv-ProtectionOfPublicInterest a rdfs:Class, skos:Concept ;
 
 # Protection Of Operational Security: proposed for DPV core (dpv)
 impacto:dpv-ProtectionOfOperationalSecurity a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-ProtectionOfOperationalSecurity" ;
     skos:prefLabel "Protection Of Operational Security"@en ;
     skos:definition "Processing carried out to protect the security of an organisation's operations, systems or premises."@en ;
@@ -233,6 +253,7 @@ impacto:dpv-ProtectionOfOperationalSecurity a rdfs:Class, skos:Concept ;
 
 # Affected Entity: proposed for DPV core (dpv)
 impacto:dpv-AffectedEntity a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-AffectedEntity" ;
     skos:prefLabel "Affected Entity"@en ;
     skos:definition "An entity, such as a natural person, group or organisation, that is affected by the impacts of processing or of the use of a technology."@en ;
@@ -246,6 +267,7 @@ impacto:dpv-AffectedEntity a rdfs:Class, skos:Concept ;
 
 # FRIA Necessity: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-FRIANecessity a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIANecessity" ;
     skos:prefLabel "FRIA Necessity"@en ;
     skos:definition "Whether a FRIA is required for a given deployment of an AI system, as determined under AI Act Article 27(1)."@en ;
@@ -256,6 +278,7 @@ impacto:eu-aiact-FRIANecessity a rdfs:Class, skos:Concept ;
 
 # FRIA Necessity Assessment: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-FRIANecessityAssessment a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIANecessityAssessment" ;
     skos:prefLabel "FRIA Necessity Assessment"@en ;
     skos:definition "A process extending eu-aiact:FRIA that represents the step in which an organisation assesses whether it is necessary to conduct a FRIA, as required under AI Act Article 27(1). Associated with a FRIA using dpv:hasAssessment."@en ;
@@ -266,6 +289,7 @@ impacto:eu-aiact-FRIANecessityAssessment a rdfs:Class, skos:Concept ;
 
 # FRIA Procedure: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-FRIAProcedure a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIAProcedure" ;
     skos:prefLabel "FRIA Procedure"@en ;
     skos:definition "A process extending eu-aiact:FRIA that represents the activity of carrying out the FRIA itself, including collection and documentation of all required inputs as per AI Act Article 27(1). Associated with a FRIA using dpv:hasAssessment."@en ;
@@ -276,6 +300,7 @@ impacto:eu-aiact-FRIAProcedure a rdfs:Class, skos:Concept ;
 
 # FRIA Outcome: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-FRIAOutcome a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIAOutcome" ;
     skos:prefLabel "FRIA Outcome"@en ;
     skos:definition "A process extending eu-aiact:FRIA that represents the step of determining the result of the FRIA procedure, specifically whether the use of the AI system produces an impact on fundamental rights, as stated in AI Act Article 27(1). Associated with a FRIA using dpv:hasAssessment."@en ;
@@ -286,6 +311,7 @@ impacto:eu-aiact-FRIAOutcome a rdfs:Class, skos:Concept ;
 
 # FRIA Notification: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-FRIANotification a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIANotification" ;
     skos:prefLabel "FRIA Notification"@en ;
     skos:definition "The step of notifying the market surveillance authority of the results of the FRIA, including the submission of the filled-out template."@en ;
@@ -296,6 +322,7 @@ impacto:eu-aiact-FRIANotification a rdfs:Class, skos:Concept ;
 
 # FRIA Update Status: proposed for DPV EU AI Act (eu-aiact)
 impacto:eu-aiact-FRIAUpdateStatus a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIAUpdateStatus" ;
     skos:prefLabel "FRIA Update Status"@en ;
     skos:definition "Status reflecting the deployers need to update the information in the FRIA if any elements listed in Art. 27(1) have changed or are no longer up to date."@en ;
@@ -307,6 +334,7 @@ impacto:eu-aiact-FRIAUpdateStatus a rdfs:Class, skos:Concept ;
 # FRIA Update Pending: proposed for DPV EU AI Act (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: eu-aiact:FRIA
 impacto:eu-aiact-FRIAUpdatePending a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIAUpdatePending" ;
     skos:prefLabel "FRIA Update Pending"@en ;
     skos:definition "Status reflecting a review is still pending and waiting to been carried out by the deployer if any elements listed in Art. 27(1) have changed or are no longer up to date."@en ;
@@ -318,6 +346,7 @@ impacto:eu-aiact-FRIAUpdatePending a rdfs:Class, skos:Concept ;
 # FRIA Update Complete: proposed for DPV EU AI Act (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: eu-aiact:FRIA
 impacto:eu-aiact-FRIAUpdateComplete a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIAUpdateComplete" ;
     skos:prefLabel "FRIA Update Complete"@en ;
     skos:definition "Status reflecting a review has been carried out by the deployer if any elements listed in Art. 27(1) have changed or are no longer up to date."@en ;
@@ -328,6 +357,7 @@ impacto:eu-aiact-FRIAUpdateComplete a rdfs:Class, skos:Concept ;
 
 # Impact Assessment Reuse: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-ImpactAssessmentReuse a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-ImpactAssessmentReuse" ;
     skos:prefLabel "Impact Assessment Reuse"@en ;
     skos:definition "The reuse of an existing and previously conducted impact assessment as input in a FRIA."@en ;
@@ -339,6 +369,7 @@ impacto:eu-aiact-ImpactAssessmentReuse a rdfs:Class, skos:Concept ;
 # Reuse of Existing FRIA: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: eu-aiact:FRIA
 impacto:eu-aiact-ReuseOfExistingFRIA a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-ReuseOfExistingFRIA" ;
     skos:prefLabel "Reuse of Existing FRIA"@en ;
     skos:definition "A previously conducted FRIA, or an existing impact assessment carried out by the provider, on which a deployer may rely in similar cases."@en ;
@@ -351,6 +382,7 @@ impacto:eu-aiact-ReuseOfExistingFRIA a rdfs:Class, skos:Concept ;
 # Existing DPIA Input: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: eu-aiact:FRIA
 impacto:eu-aiact-ExistingDPIAInput a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-ExistingDPIAInput" ;
     skos:prefLabel "Existing DPIA Input"@en ;
     skos:definition "A DPIA conducted under GDPR Article 35 through which some FRIA obligations are already met, and which can be used as input in a FRIA."@en ;
@@ -366,6 +398,7 @@ impacto:eu-aiact-ExistingDPIAInput a rdfs:Class, skos:Concept ;
 
 # FRIA Necessity Status: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-FRIANecessityStatus a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIANecessityStatus" ;
     skos:prefLabel "FRIA Necessity Status"@en ;
     skos:definition "A status associated with eu-aiact:FRIANecessityAssessment (via dpv:hasStatus) that represents the specific outcome of the necessity assessment process."@en ;
@@ -376,6 +409,7 @@ impacto:eu-aiact-FRIANecessityStatus a rdfs:Class, skos:Concept ;
 # FRIA Required: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:AuditStatus
 impacto:eu-aiact-FRIARequired a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIARequired" ;
     skos:prefLabel "FRIA Required"@en ;
     skos:definition "A FRIA necessity status indicating that the organisation is required to conduct a FRIA."@en ;
@@ -386,6 +420,7 @@ impacto:eu-aiact-FRIARequired a rdfs:Class, skos:Concept ;
 # FRIA Not Required: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:AuditStatus
 impacto:eu-aiact-FRIANotRequired a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIANotRequired" ;
     skos:prefLabel "FRIA Not Required"@en ;
     skos:definition "A FRIA necessity status indicating that the organisation is not required to conduct a FRIA."@en ;
@@ -396,6 +431,7 @@ impacto:eu-aiact-FRIANotRequired a rdfs:Class, skos:Concept ;
 # FRIA Exempt: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:AuditStatus
 impacto:eu-aiact-FRIAExempt a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIAExempt" ;
     skos:prefLabel "FRIA Exempt"@en ;
     skos:definition "A FRIA necessity status indicating that a FRIA is not required because an exemption applies, such as for high-risk AI systems intended to be used in the area listed in point 2 of Annex III."@en ;
@@ -407,6 +443,7 @@ impacto:eu-aiact-FRIAExempt a rdfs:Class, skos:Concept ;
 # FRIA Necessity Determination: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:AuditStatus
 impacto:eu-aiact-FRIANecessityDetermination a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIANecessityDetermination" ;
     skos:prefLabel "FRIA Necessity Determination"@en ;
     skos:definition "The basis on which the necessity of a FRIA is determined, such as the risk classification of the AI system or the applicability of an exemption."@en ;
@@ -417,6 +454,7 @@ impacto:eu-aiact-FRIANecessityDetermination a rdfs:Class, skos:Concept ;
 # FRIA Exemptions: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:AuditStatus
 impacto:eu-aiact-FRIAExemptions a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIAExemptions" ;
     skos:prefLabel "FRIA Exemptions"@en ;
     skos:definition "A determination of whether an exemption from the FRIA obligation applies to the deployment of the AI system."@en ;
@@ -428,6 +466,7 @@ impacto:eu-aiact-FRIAExemptions a rdfs:Class, skos:Concept ;
 # AI System Exempt: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:AuditStatus
 impacto:eu-aiact-Exempt a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-Exempt" ;
     skos:prefLabel "AI System Exempt"@en ;
     skos:definition "A determination that the deployment of the AI system is exempt from the FRIA obligation."@en ;
@@ -438,6 +477,7 @@ impacto:eu-aiact-Exempt a rdfs:Class, skos:Concept ;
 # AI System Not Exempt: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:AuditStatus
 impacto:eu-aiact-NotExempt a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-NotExempt" ;
     skos:prefLabel "AI System Not Exempt"@en ;
     skos:definition "A determination that no exemption from the FRIA obligation applies to the deployment of the AI system."@en ;
@@ -451,6 +491,7 @@ impacto:eu-aiact-NotExempt a rdfs:Class, skos:Concept ;
 
 # FRIA Outcome Status: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-FRIAOutcomeStatus a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIAOutcomeStatus" ;
     skos:prefLabel "FRIA Outcome Status"@en ;
     skos:definition "A status associated with eu-aiact:FRIAOutcome (via dpv:hasStatus) that represents the specific result determined at the conclusion of the FRIA procedure."@en ;
@@ -461,6 +502,7 @@ impacto:eu-aiact-FRIAOutcomeStatus a rdfs:Class, skos:Concept ;
 # FRIA Permits Deployment: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:AuditStatus
 impacto:eu-aiact-FRIAPermitsDeployment a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIAPermitsDeployment" ;
     skos:prefLabel "FRIA Permits Deployment"@en ;
     skos:definition "A FRIA outcome status indicating that the deployment of the AI system may proceed."@en ;
@@ -471,6 +513,7 @@ impacto:eu-aiact-FRIAPermitsDeployment a rdfs:Class, skos:Concept ;
 # FRIA Prohibits Deployment: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:AuditStatus
 impacto:eu-aiact-FRIAProhibitsDeployment a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIAProhibitsDeployment" ;
     skos:prefLabel "FRIA Prohibits Deployment"@en ;
     skos:definition "A FRIA outcome status indicating that the AI system should not be deployed because of the identified impacts on fundamental rights."@en ;
@@ -481,6 +524,7 @@ impacto:eu-aiact-FRIAProhibitsDeployment a rdfs:Class, skos:Concept ;
 # FRIA Requires Consultation: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:AuditStatus
 impacto:eu-aiact-FRIARequiresConsultation a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIARequiresConsultation" ;
     skos:prefLabel "FRIA Requires Consultation"@en ;
     skos:definition "A FRIA outcome status indicating that consultation is required before a decision on deployment can be taken."@en ;
@@ -490,6 +534,7 @@ impacto:eu-aiact-FRIARequiresConsultation a rdfs:Class, skos:Concept ;
 
 # Consultation with Affected Entities: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-ConsultationWithAffectedEntities a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-ConsultationWithAffectedEntities" ;
     skos:prefLabel "Consultation with Affected Entities"@en ;
     skos:definition "Consultation with the natural persons, groups or other entities likely to be affected by the use of the AI system, or with their representatives."@en ;
@@ -499,6 +544,7 @@ impacto:eu-aiact-ConsultationWithAffectedEntities a rdfs:Class, skos:Concept ;
 
 # Consultation with Provider: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-ConsultationWithProvider a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-ConsultationWithProvider" ;
     skos:prefLabel "Consultation with Provider"@en ;
     skos:definition "Consultation with the provider of the AI system, for example regarding the information provided under Article 13 or existing impact assessments."@en ;
@@ -508,6 +554,7 @@ impacto:eu-aiact-ConsultationWithProvider a rdfs:Class, skos:Concept ;
 
 # Consultation with Market Surveillance Authority: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-ConsultationWithMarketSurveillanceAuthority a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-ConsultationWithMarketSurveillanceAuthority" ;
     skos:prefLabel "Consultation with Market Surveillance Authority"@en ;
     skos:definition "Consultation with the market surveillance authority competent for the AI system."@en ;
@@ -517,6 +564,7 @@ impacto:eu-aiact-ConsultationWithMarketSurveillanceAuthority a rdfs:Class, skos:
 
 # FRIA Risk Status: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-FRIARiskStatus a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIARiskStatus" ;
     skos:prefLabel "FRIA Risk Status"@en ;
     skos:definition "A status representing the level of risk to fundamental rights indicated by a FRIA."@en ;
@@ -527,6 +575,7 @@ impacto:eu-aiact-FRIARiskStatus a rdfs:Class, skos:Concept ;
 # FRIA Indicates High Risk: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:AuditStatus
 impacto:eu-aiact-FRIAIndicatesHighRisk a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIAIndicatesHighRisk" ;
     skos:prefLabel "FRIA Indicates High Risk"@en ;
     skos:definition "A FRIA risk status indicating a high risk to fundamental rights."@en ;
@@ -537,6 +586,7 @@ impacto:eu-aiact-FRIAIndicatesHighRisk a rdfs:Class, skos:Concept ;
 # FRIA Indicates Low Risk: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:AuditStatus
 impacto:eu-aiact-FRIAIndicatesLowRisk a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIAIndicatesLowRisk" ;
     skos:prefLabel "FRIA Indicates Low Risk"@en ;
     skos:definition "A FRIA risk status indicating a low risk to fundamental rights."@en ;
@@ -547,6 +597,7 @@ impacto:eu-aiact-FRIAIndicatesLowRisk a rdfs:Class, skos:Concept ;
 # FRIA Indicates No Risk: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:AuditStatus
 impacto:eu-aiact-FRIAIndicatesNoRisk a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIAIndicatesNoRisk" ;
     skos:prefLabel "FRIA Indicates No Risk"@en ;
     skos:definition "A FRIA risk status indicating no identified risk to fundamental rights."@en ;
@@ -561,6 +612,7 @@ impacto:eu-aiact-FRIAIndicatesNoRisk a rdfs:Class, skos:Concept ;
 # FRIA Notification Status: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: eu-aiact:FRIA
 impacto:eu-aiact-FRIANotificationStatus a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIANotificationStatus" ;
     skos:prefLabel "FRIA Notification Status"@en ;
     skos:definition "A status associated with eu-aiact:FRIANotification (via dpv:hasStatus) that represents the state of the notification obligation and its fulfilment."@en ;
@@ -571,6 +623,7 @@ impacto:eu-aiact-FRIANotificationStatus a rdfs:Class, skos:Concept ;
 # FRIA Notification Sent: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: eu-aiact:FRIA
 impacto:eu-aiact-FRIANotificationSent a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIANotificationSent" ;
     skos:prefLabel "FRIA Notification Sent"@en ;
     skos:definition "A FRIA notification status indicating that the FRIA notification has been sent to the relevant market surveillance authority."@en ;
@@ -581,6 +634,7 @@ impacto:eu-aiact-FRIANotificationSent a rdfs:Class, skos:Concept ;
 # FRIA Notification Pending: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: eu-aiact:FRIA
 impacto:eu-aiact-FRIANotificationPending a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIANotificationPending" ;
     skos:prefLabel "FRIA Notification Pending"@en ;
     skos:definition "A FRIA notification status indicating that a notification has been identified as needed but has not been sent."@en ;
@@ -591,6 +645,7 @@ impacto:eu-aiact-FRIANotificationPending a rdfs:Class, skos:Concept ;
 # FRIA Market Surveillance Authority Notified: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: eu-aiact:FRIA
 impacto:eu-aiact-FRIAMarketSurveillanceAuthorityNotified a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIAMarketSurveillanceAuthorityNotified" ;
     skos:prefLabel "FRIA Market Surveillance Authority Notified"@en ;
     skos:definition "Indication that the market surveillance authority has been notified of the results of the FRIA."@en ;
@@ -602,6 +657,7 @@ impacto:eu-aiact-FRIAMarketSurveillanceAuthorityNotified a rdfs:Class, skos:Conc
 # FRIA Obligation to Notify: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: eu-aiact:FRIA
 impacto:eu-aiact-FRIAObligationtoNotify a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIAObligationtoNotify" ;
     skos:prefLabel "FRIA Obligation to Notify"@en ;
     skos:definition "The obligation of the deployer to notify the market surveillance authority of the results of the FRIA once it has been performed."@en ;
@@ -613,6 +669,7 @@ impacto:eu-aiact-FRIAObligationtoNotify a rdfs:Class, skos:Concept ;
 # Art 46 Notification Exemptions: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: eu-aiact:FRIA
 impacto:eu-aiact-A46-Notification-Exemptions a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-A46-Notification-Exemptions" ;
     skos:prefLabel "Art 46 Notification Exemptions"@en ;
     skos:definition "The exemption from the obligation to notify the market surveillance authority that applies in the cases referred to in AI Act Article 46(1)."@en ;
@@ -627,6 +684,7 @@ impacto:eu-aiact-A46-Notification-Exemptions a rdfs:Class, skos:Concept ;
 
 # Public Law Governed Deployer: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-PublicLawGovernedDeployer a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-PublicLawGovernedDeployer" ;
     skos:prefLabel "Public Law Governed Deployer"@en ;
     skos:definition "A deployer that is a body governed by public law."@en ;
@@ -637,6 +695,7 @@ impacto:eu-aiact-PublicLawGovernedDeployer a rdfs:Class, skos:Concept ;
 
 # Public Service Providing Private Entity Deployer: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-PublicServiceProvidingPrivateEntityDeployer a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-PublicServiceProvidingPrivateEntityDeployer" ;
     skos:prefLabel "Public Service Providing Private Entity Deployer"@en ;
     skos:definition "A deployer that is a private entity providing public services."@en ;
@@ -647,6 +706,7 @@ impacto:eu-aiact-PublicServiceProvidingPrivateEntityDeployer a rdfs:Class, skos:
 
 # Process Description: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-ProcessDescription a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-ProcessDescription" ;
     skos:prefLabel "Process Description"@en ;
     skos:definition "A description of the deployer's processes in which the high-risk AI system will be used in line with its intended purpose."@en ;
@@ -655,28 +715,9 @@ impacto:eu-aiact-ProcessDescription a rdfs:Class, skos:Concept ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
 
-# Period Of Use: proposed for DPV EU AI Act extension (eu-aiact)
-impacto:eu-aiact-PeriodOfUse a rdfs:Class, skos:Concept ;
-    skos:notation "eu-aiact-PeriodOfUse" ;
-    skos:prefLabel "Period Of Use"@en ;
-    skos:definition "The period of time within which the high-risk AI system is intended to be used."@en ;
-    skos:broader dpv:Technology ;
-    dct:source [ a schema:WebPage ; schema:name "AI Act Art. 27(1)(b)"@en ; schema:url <https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng> ] ;
-    skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
-    sw:term_status "proposed"@en .
-
-# Frequency Of Use: proposed for DPV EU AI Act extension (eu-aiact)
-impacto:eu-aiact-FrequencyOfUse a rdfs:Class, skos:Concept ;
-    skos:notation "eu-aiact-FrequencyOfUse" ;
-    skos:prefLabel "Frequency Of Use"@en ;
-    skos:definition "The frequency with which the high-risk AI system is intended to be used."@en ;
-    skos:broader dpv:Technology ;
-    dct:source [ a schema:WebPage ; schema:name "AI Act Art. 27(1)(b)"@en ; schema:url <https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng> ] ;
-    skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
-    sw:term_status "proposed"@en .
-
 # AI Subject: proposed for DPV AI extension (ai)
 impacto:ai-AISubject a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV AI extension (ai)"@en ;
     skos:notation "ai-AISubject" ;
     skos:prefLabel "AI Subject"@en ;
     skos:definition "A natural person or group of persons that is subject to, or affected by, the use of an AI system."@en ;
@@ -687,6 +728,7 @@ impacto:ai-AISubject a rdfs:Class, skos:Concept ;
 
 # Natural Person Category Subjects: proposed for DPV AI extension (ai)
 impacto:ai-NaturalPersonCategorySubjects a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV AI extension (ai)"@en ;
     skos:notation "ai-NaturalPersonCategorySubjects" ;
     skos:prefLabel "Natural Person Category Subjects"@en ;
     skos:definition "The categories of natural persons and groups likely to be affected by the use of an AI system in a specific context."@en ;
@@ -697,6 +739,7 @@ impacto:ai-NaturalPersonCategorySubjects a rdfs:Class, skos:Concept ;
 
 # Internal Governance Measures: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-InternalGovernanceMeasures a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-InternalGovernanceMeasures" ;
     skos:prefLabel "Internal Governance Measures"@en ;
     skos:definition "Arrangements for internal governance to be taken by the deployer in the case of the materialisation of risks to fundamental rights."@en ;
@@ -707,6 +750,7 @@ impacto:eu-aiact-InternalGovernanceMeasures a rdfs:Class, skos:Concept ;
 
 # Complaint Mechanism: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-ComplaintMechanism a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-ComplaintMechanism" ;
     skos:prefLabel "Complaint Mechanism"@en ;
     skos:definition "A complaint mechanism to be used by the deployer in the case of the materialisation of risks to fundamental rights."@en ;
@@ -721,6 +765,7 @@ impacto:eu-aiact-ComplaintMechanism a rdfs:Class, skos:Concept ;
 
 # Fundamental Rights Engagement: proposed for eu-rights
 impacto:eu-rights-FundamentalRightsEngagement a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: eu-rights"@en ;
     skos:notation "eu-rights-FundamentalRightsEngagement" ;
     skos:prefLabel "Fundamental Rights Engagement"@en ;
     skos:definition "The rights that the specific use of an AI system engages with. E.g. in terms of impact, promotion, interference or limiting of fundamental rights."@en ;
@@ -730,6 +775,7 @@ impacto:eu-rights-FundamentalRightsEngagement a rdfs:Class, skos:Concept ;
 
 # Affected Right: proposed for eu-rights
 impacto:eu-rights-AffectedRight a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: eu-rights"@en ;
     skos:notation "eu-rights-AffectedRight" ;
     skos:prefLabel "Affected Right"@en ;
     skos:definition "A specific identified fundamental right that is affected by the use of an AI system."@en ;
@@ -743,6 +789,7 @@ impacto:eu-rights-AffectedRight a rdfs:Class, skos:Concept ;
 
 # FRIA Template: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-FRIATemplate a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FRIATemplate" ;
     skos:prefLabel "FRIA Template"@en ;
     skos:definition "The template for a questionnaire developed by the AI Office to facilitate deployers in complying with their FRIA obligations."@en ;
@@ -754,6 +801,7 @@ impacto:eu-aiact-FRIATemplate a rdfs:Class, skos:Concept ;
 # Rights Questionnaire: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: eu-aiact:FRIA
 impacto:eu-aiact-RightsQuestionnaire a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-RightsQuestionnaire" ;
     skos:prefLabel "Rights Questionnaire"@en ;
     skos:definition "A questionnaire through which a deployer documents its assessment of impacts on fundamental rights, based on the template provided by the AI Office."@en ;
@@ -765,6 +813,7 @@ impacto:eu-aiact-RightsQuestionnaire a rdfs:Class, skos:Concept ;
 # Automated Tool: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: eu-aiact:FRIA
 impacto:eu-aiact-AutomatedTool a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-AutomatedTool" ;
     skos:prefLabel "Automated Tool"@en ;
     skos:definition "An automated tool through which the FRIA questionnaire template may be provided and completed."@en ;
@@ -779,6 +828,7 @@ impacto:eu-aiact-AutomatedTool a rdfs:Class, skos:Concept ;
 
 # has risk change category: proposed for DPV GDPR extension (eu-gdpr)
 impacto:eu-gdpr-hasRiskChangeCategory a rdf:Property, skos:Concept ;
+    skos:note "Proposed for: DPV GDPR extension (eu-gdpr)"@en ;
     skos:notation "eu-gdpr-hasRiskChangeCategory" ;
     skos:prefLabel "has risk change category"@en ;
     skos:definition "Indicates the category of change in risk associated with processing or with a DPIA."@en ;
@@ -791,6 +841,7 @@ impacto:eu-gdpr-hasRiskChangeCategory a rdf:Property, skos:Concept ;
 
 # has change description: proposed for DPV GDPR extension (eu-gdpr)
 impacto:eu-gdpr-hasChangeDescription a rdf:Property, skos:Concept ;
+    skos:note "Proposed for: DPV GDPR extension (eu-gdpr)"@en ;
     skos:notation "eu-gdpr-hasChangeDescription" ;
     skos:prefLabel "has change description"@en ;
     skos:definition "Provides a description of a change in the processing or its risk that is relevant to a DPIA review."@en ;
@@ -802,6 +853,7 @@ impacto:eu-gdpr-hasChangeDescription a rdf:Property, skos:Concept ;
 
 # uses documentation: proposed for DPV Technology extension (tech)
 impacto:tech-usesDocumentation a rdf:Property, skos:Concept ;
+    skos:note "Proposed for: DPV Technology extension (tech)"@en ;
     skos:notation "tech-usesDocumentation" ;
     skos:prefLabel "uses documentation"@en ;
     skos:definition "Indicates documentation used when carrying out an impact assessment, such as a previous DPIA from the provider or the AI Office FRIA template or tool."@en ;
@@ -821,6 +873,7 @@ impacto:tech-usesDocumentation a rdf:Property, skos:Concept ;
 
 # Human Group: proposed for DPV core (dpv)
 impacto:dpv-HumanGroup a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-HumanGroup" ;
     skos:prefLabel "Human Group"@en ;
     skos:definition "A collection of natural persons who share a characteristic."@en ;
@@ -832,6 +885,7 @@ impacto:dpv-HumanGroup a rdfs:Class, skos:Concept ;
 
 # Woman: proposed for DPV core (dpv)
 impacto:dpv-Woman a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-Woman" ;
     skos:prefLabel "Woman"@en ;
     skos:definition "A natural person who identifies as a woman."@en ;
@@ -843,6 +897,7 @@ impacto:dpv-Woman a rdfs:Class, skos:Concept ;
 # Women: proposed for DPV core (dpv)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:Entity
 impacto:dpv-Women a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-Women" ;
     skos:prefLabel "Women"@en ;
     skos:definition "A group of women."@en ;
@@ -854,6 +909,7 @@ impacto:dpv-Women a rdfs:Class, skos:Concept ;
 # LGBTIQ+ Persons: proposed for DPV core (dpv)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:Entity
 impacto:dpv-LGBTIQPlusPersons a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-LGBTIQPlusPersons" ;
     skos:prefLabel "LGBTIQ+ Persons"@en ;
     skos:definition "A group of natural persons who identify as lesbian, gay, bisexual, transgender, intersex, queer or another sexual or gender minority."@en ;
@@ -865,6 +921,7 @@ impacto:dpv-LGBTIQPlusPersons a rdfs:Class, skos:Concept ;
 # General Public: proposed for DPV core (dpv)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:Entity
 impacto:dpv-GeneralPublic a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-GeneralPublic" ;
     skos:prefLabel "General Public"@en ;
     skos:definition "Persons at large who may be affected by the system without being individually identified."@en ;
@@ -875,6 +932,7 @@ impacto:dpv-GeneralPublic a rdfs:Class, skos:Concept ;
 
 # Person With Disabilities: proposed for DPV core (dpv)
 impacto:dpv-PersonWithDisabilities a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-PersonWithDisabilities" ;
     skos:prefLabel "Person With Disabilities"@en ;
     skos:definition "A natural person with a disability."@en ;
@@ -885,6 +943,7 @@ impacto:dpv-PersonWithDisabilities a rdfs:Class, skos:Concept ;
 
 # Persons With Disabilities: proposed for DPV core (dpv)
 impacto:dpv-PersonsWithDisabilities a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-PersonsWithDisabilities" ;
     skos:prefLabel "Persons With Disabilities"@en ;
     skos:definition "A group of natural persons with disabilities."@en ;
@@ -895,6 +954,7 @@ impacto:dpv-PersonsWithDisabilities a rdfs:Class, skos:Concept ;
 
 # Persons in Vulnerable Social Situation: proposed for DPV core (dpv)
 impacto:dpv-PersonsInVulnerableSocialSituation a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-PersonsInVulnerableSocialSituation" ;
     skos:prefLabel "Persons in Vulnerable Social Situation"@en ;
     skos:definition "A group of natural persons in a vulnerable social situation, such as social exclusion or isolation."@en ;
@@ -905,6 +965,7 @@ impacto:dpv-PersonsInVulnerableSocialSituation a rdfs:Class, skos:Concept ;
 
 # Persons in Vulnerable Economic Situation: proposed for DPV core (dpv)
 impacto:dpv-PersonsInVulnerableEconomicSituation a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-PersonsInVulnerableEconomicSituation" ;
     skos:prefLabel "Persons in Vulnerable Economic Situation"@en ;
     skos:definition "A group of natural persons in a vulnerable economic situation, such as poverty or financial precarity."@en ;
@@ -915,6 +976,7 @@ impacto:dpv-PersonsInVulnerableEconomicSituation a rdfs:Class, skos:Concept ;
 
 # Third Country Nationals: proposed for DPV core (dpv)
 impacto:dpv-ThirdCountryNationals a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-ThirdCountryNationals" ;
     skos:prefLabel "Third Country Nationals"@en ;
     skos:definition "Persons who are not nationals of an EU Member State."@en ;
@@ -925,6 +987,7 @@ impacto:dpv-ThirdCountryNationals a rdfs:Class, skos:Concept ;
 
 # Persons of Racial Minorities: proposed for DPV core (dpv)
 impacto:dpv-PersonsOfRacialMinorities a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-PersonsOfRacialMinorities" ;
     skos:prefLabel "Persons of Racial Minorities"@en ;
     skos:definition "A group of natural persons who belong to a racial minority."@en ;
@@ -935,6 +998,7 @@ impacto:dpv-PersonsOfRacialMinorities a rdfs:Class, skos:Concept ;
 
 # Persons of Minority Ethnic Background: proposed for DPV core (dpv)
 impacto:dpv-PersonsOfMinorityEthnicBackground a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-PersonsOfMinorityEthnicBackground" ;
     skos:prefLabel "Persons of Minority Ethnic Background"@en ;
     skos:definition "A group of natural persons of a minority ethnic background."@en ;
@@ -945,6 +1009,7 @@ impacto:dpv-PersonsOfMinorityEthnicBackground a rdfs:Class, skos:Concept ;
 
 # Persons Belonging to Religious Groups: proposed for DPV core (dpv)
 impacto:dpv-PersonsOfReligiousGroups a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-PersonsOfReligiousGroups" ;
     skos:prefLabel "Persons Belonging to Religious Groups"@en ;
     skos:definition "A group of natural persons who belong to a religious group."@en ;
@@ -955,6 +1020,7 @@ impacto:dpv-PersonsOfReligiousGroups a rdfs:Class, skos:Concept ;
 
 # Persons Belonging to Belief Groups: proposed for DPV core (dpv)
 impacto:dpv-PersonsOfBeliefGroups a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-PersonsOfBeliefGroups" ;
     skos:prefLabel "Persons Belonging to Belief Groups"@en ;
     skos:definition "A group of natural persons who belong to a belief group."@en ;
@@ -965,6 +1031,7 @@ impacto:dpv-PersonsOfBeliefGroups a rdfs:Class, skos:Concept ;
 
 # First Use: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-FirstUse a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-FirstUse" ;
     skos:prefLabel "First Use"@en ;
     skos:definition "The notification concerns the first use of the high-risk AI system for its intended purpose."@en ;
@@ -975,6 +1042,7 @@ impacto:eu-aiact-FirstUse a rdfs:Class, skos:Concept ;
 
 # Data Protection Harm: proposed for DPV risk module
 impacto:risk-DataProtectionHarm a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV risk module"@en ;
     skos:notation "risk-DataProtectionHarm" ;
     skos:prefLabel "Data Protection Harm"@en ;
     skos:definition "Harm to the protection of personal data."@en ;
@@ -985,6 +1053,7 @@ impacto:risk-DataProtectionHarm a rdfs:Class, skos:Concept ;
 
 # Fundamental Rights Harm: proposed for DPV risk module
 impacto:risk-FundamentalRightsHarm a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV risk module"@en ;
     skos:notation "risk-FundamentalRightsHarm" ;
     skos:prefLabel "Fundamental Rights Harm"@en ;
     skos:definition "Harm to fundamental rights."@en ;
@@ -995,6 +1064,7 @@ impacto:risk-FundamentalRightsHarm a rdfs:Class, skos:Concept ;
 
 # Workers' Rights: proposed for DPV EU Rights (eu-rights)
 impacto:eu-rights-WorkersRights a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU Rights (eu-rights)"@en ;
     skos:notation "eu-rights-WorkersRights" ;
     skos:prefLabel "Workers' Rights"@en ;
     skos:definition "The workers' rights in Articles 27 to 32 of the Charter of Fundamental Rights."@en ;
@@ -1005,6 +1075,7 @@ impacto:eu-rights-WorkersRights a rdfs:Class, skos:Concept ;
 
 # Academic Freedom: proposed for DPV EU Rights (eu-rights)
 impacto:eu-rights-AcademicFreedom a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU Rights (eu-rights)"@en ;
     skos:notation "eu-rights-AcademicFreedom" ;
     skos:prefLabel "Academic Freedom"@en ;
     skos:definition "Freedom of academic activity, as part of the freedom of the arts and sciences."@en ;
@@ -1015,6 +1086,7 @@ impacto:eu-rights-AcademicFreedom a rdfs:Class, skos:Concept ;
 
 # Monitoring Mechanism: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-MonitoringMechanism a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-MonitoringMechanism" ;
     skos:prefLabel "Monitoring Mechanism"@en ;
     skos:definition "A mechanism for monitoring the system to detect risks to fundamental rights."@en ;
@@ -1025,6 +1097,7 @@ impacto:eu-aiact-MonitoringMechanism a rdfs:Class, skos:Concept ;
 
 # Reporting Mechanism: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-ReportingMechanism a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-ReportingMechanism" ;
     skos:prefLabel "Reporting Mechanism"@en ;
     skos:definition "A mechanism for reporting detected risks to fundamental rights."@en ;
@@ -1035,6 +1108,7 @@ impacto:eu-aiact-ReportingMechanism a rdfs:Class, skos:Concept ;
 
 # Evaluation Mechanism: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-EvaluationMechanism a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-EvaluationMechanism" ;
     skos:prefLabel "Evaluation Mechanism"@en ;
     skos:definition "A mechanism for evaluating the system to detect risks to fundamental rights."@en ;
@@ -1045,6 +1119,7 @@ impacto:eu-aiact-EvaluationMechanism a rdfs:Class, skos:Concept ;
 
 # Response Mechanism: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-ResponseMechanism a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-ResponseMechanism" ;
     skos:prefLabel "Response Mechanism"@en ;
     skos:definition "A mechanism for responding to risks to fundamental rights that have materialised."@en ;
@@ -1055,6 +1130,7 @@ impacto:eu-aiact-ResponseMechanism a rdfs:Class, skos:Concept ;
 
 # Redress Mechanism: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-RedressMechanism a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-RedressMechanism" ;
     skos:prefLabel "Redress Mechanism"@en ;
     skos:definition "A mechanism through which affected persons can obtain redress."@en ;
@@ -1066,6 +1142,7 @@ impacto:eu-aiact-RedressMechanism a rdfs:Class, skos:Concept ;
 # Complaint Receiving: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:GovernanceProcedures
 impacto:eu-aiact-ComplaintReceiving a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-ComplaintReceiving" ;
     skos:prefLabel "Complaint Receiving"@en ;
     skos:definition "The step of receiving complaints about risks to fundamental rights."@en ;
@@ -1077,6 +1154,7 @@ impacto:eu-aiact-ComplaintReceiving a rdfs:Class, skos:Concept ;
 # Complaint Processing: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:GovernanceProcedures
 impacto:eu-aiact-ComplaintProcessing a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-ComplaintProcessing" ;
     skos:prefLabel "Complaint Processing"@en ;
     skos:definition "The step of processing complaints received."@en ;
@@ -1088,6 +1166,7 @@ impacto:eu-aiact-ComplaintProcessing a rdfs:Class, skos:Concept ;
 # Complaint Redress Information: proposed for DPV EU AI Act extension (eu-aiact)
 # Parent is a proposed term; nearest existing DPV ancestor: dpv:GovernanceProcedures
 impacto:eu-aiact-ComplaintRedressInformation a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-ComplaintRedressInformation" ;
     skos:prefLabel "Complaint Redress Information"@en ;
     skos:definition "The step of informing complainants of the redress available to them."@en ;
@@ -1098,6 +1177,7 @@ impacto:eu-aiact-ComplaintRedressInformation a rdfs:Class, skos:Concept ;
 
 # Human Oversight Competence: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-HumanOversightCompetence a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-HumanOversightCompetence" ;
     skos:prefLabel "Human Oversight Competence"@en ;
     skos:definition "The competence that human overseers need to oversee the system."@en ;
@@ -1108,6 +1188,7 @@ impacto:eu-aiact-HumanOversightCompetence a rdfs:Class, skos:Concept ;
 
 # Human Oversight Training: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-HumanOversightTraining a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-HumanOversightTraining" ;
     skos:prefLabel "Human Oversight Training"@en ;
     skos:definition "Training given to human overseers."@en ;
@@ -1118,6 +1199,7 @@ impacto:eu-aiact-HumanOversightTraining a rdfs:Class, skos:Concept ;
 
 # Human Oversight Authority: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-HumanOversightAuthority a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-HumanOversightAuthority" ;
     skos:prefLabel "Human Oversight Authority"@en ;
     skos:definition "The authority given to human overseers to intervene in or stop the system."@en ;
@@ -1128,6 +1210,7 @@ impacto:eu-aiact-HumanOversightAuthority a rdfs:Class, skos:Concept ;
 
 # Human Oversight Support: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-HumanOversightSupport a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-HumanOversightSupport" ;
     skos:prefLabel "Human Oversight Support"@en ;
     skos:definition "Support provided to human overseers."@en ;
@@ -1138,6 +1221,7 @@ impacto:eu-aiact-HumanOversightSupport a rdfs:Class, skos:Concept ;
 
 # Task: proposed for DPV EU AI Act extension (eu-aiact)
 impacto:eu-aiact-Task a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV EU AI Act extension (eu-aiact)"@en ;
     skos:notation "eu-aiact-Task" ;
     skos:prefLabel "Task"@en ;
     skos:definition "A task performed by the deployer when using the system, as a sub-step of a process."@en ;
@@ -1154,6 +1238,7 @@ impacto:eu-aiact-Task a rdfs:Class, skos:Concept ;
 
 # DPIA Expiration Condition: proposed for DPV GDPR extension (eu-gdpr)
 impacto:eu-gdpr-DPIAExpirationCondition a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV GDPR extension (eu-gdpr)"@en ;
     skos:notation "eu-gdpr-DPIAExpirationCondition" ;
     skos:prefLabel "DPIA Expiration Condition"@en ;
     skos:definition "A condition under which a DPIA expires or must be reassessed."@en ;
@@ -1164,6 +1249,7 @@ impacto:eu-gdpr-DPIAExpirationCondition a rdfs:Class, skos:Concept ;
 
 # Version Log: proposed for DPV core (dpv)
 impacto:dpv-VersionLog a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-VersionLog" ;
     skos:prefLabel "Version Log"@en ;
     skos:definition "A record of the versions of a DPIA and the changes made to each."@en ;
@@ -1174,6 +1260,7 @@ impacto:dpv-VersionLog a rdfs:Class, skos:Concept ;
 
 # DPIA Team: proposed for DPV core (dpv)
 impacto:dpv-DPIATeam a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-DPIATeam" ;
     skos:prefLabel "DPIA Team"@en ;
     skos:definition "The people or units who carried out the DPIA."@en ;
@@ -1184,6 +1271,7 @@ impacto:dpv-DPIATeam a rdfs:Class, skos:Concept ;
 
 # DPIA Scope: proposed for DPV GDPR extension (eu-gdpr)
 impacto:eu-gdpr-DPIAScope a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV GDPR extension (eu-gdpr)"@en ;
     skos:notation "eu-gdpr-DPIAScope" ;
     skos:prefLabel "DPIA Scope"@en ;
     skos:definition "The scope of the DPIA: what it covers and what it does not."@en ;
@@ -1194,6 +1282,7 @@ impacto:eu-gdpr-DPIAScope a rdfs:Class, skos:Concept ;
 
 # Processing Nature: proposed for DPV core (dpv)
 impacto:dpv-ProcessingNature a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-ProcessingNature" ;
     skos:prefLabel "Processing Nature"@en ;
     skos:definition "The nature of the processing, such as the operations it involves."@en ;
@@ -1204,6 +1293,7 @@ impacto:dpv-ProcessingNature a rdfs:Class, skos:Concept ;
 
 # Business Process: proposed for DPV core (dpv)
 impacto:dpv-BusinessProcess a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-BusinessProcess" ;
     skos:prefLabel "Business Process"@en ;
     skos:definition "A business process in which the processing takes place."@en ;
@@ -1214,6 +1304,7 @@ impacto:dpv-BusinessProcess a rdfs:Class, skos:Concept ;
 
 # Controller Data Subject Relationship: proposed for DPV core (dpv)
 impacto:dpv-ControllerDataSubjectRelationship a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-ControllerDataSubjectRelationship" ;
     skos:prefLabel "Controller Data Subject Relationship"@en ;
     skos:definition "The relationship between the controller and the data subjects, such as customer or employee."@en ;
@@ -1224,6 +1315,7 @@ impacto:dpv-ControllerDataSubjectRelationship a rdfs:Class, skos:Concept ;
 
 # International Transfer: proposed for DPV core (dpv)
 impacto:dpv-InternationalTransfer a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-InternationalTransfer" ;
     skos:prefLabel "International Transfer"@en ;
     skos:definition "A processing context in which personal data is transferred to a third country or international organisation."@en ;
@@ -1234,6 +1326,7 @@ impacto:dpv-InternationalTransfer a rdfs:Class, skos:Concept ;
 
 # Approved Code of Conduct Compliance: proposed for DPV GDPR extension (eu-gdpr)
 impacto:eu-gdpr-ApprovedCodeOfConductCompliance a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV GDPR extension (eu-gdpr)"@en ;
     skos:notation "eu-gdpr-ApprovedCodeOfConductCompliance" ;
     skos:prefLabel "Approved Code of Conduct Compliance"@en ;
     skos:definition "Compliance with an approved code of conduct, taken into account under GDPR Art. 35(8)."@en ;
@@ -1244,6 +1337,7 @@ impacto:eu-gdpr-ApprovedCodeOfConductCompliance a rdfs:Class, skos:Concept ;
 
 # Data Quality: proposed for DPV core (dpv)
 impacto:dpv-DataQuality a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-DataQuality" ;
     skos:prefLabel "Data Quality"@en ;
     skos:definition "The quality of personal data, such as its accuracy and currency."@en ;
@@ -1254,6 +1348,7 @@ impacto:dpv-DataQuality a rdfs:Class, skos:Concept ;
 
 # Implementation Status: proposed for DPV core (dpv)
 impacto:dpv-ImplementationStatus a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-ImplementationStatus" ;
     skos:prefLabel "Implementation Status"@en ;
     skos:definition "The implementation state of a measure: planned, partially implemented or implemented."@en ;
@@ -1264,6 +1359,7 @@ impacto:dpv-ImplementationStatus a rdfs:Class, skos:Concept ;
 
 # Information Provision Measure: proposed for DPV core (dpv)
 impacto:dpv-InformationProvisionMeasure a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-InformationProvisionMeasure" ;
     skos:prefLabel "Information Provision Measure"@en ;
     skos:definition "A measure for providing information to data subjects."@en ;
@@ -1274,6 +1370,7 @@ impacto:dpv-InformationProvisionMeasure a rdfs:Class, skos:Concept ;
 
 # Cybersecurity Measure: proposed for DPV core (dpv)
 impacto:dpv-CybersecurityMeasure a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-CybersecurityMeasure" ;
     skos:prefLabel "Cybersecurity Measure"@en ;
     skos:definition "A measure that protects the security of the processing against cyber threats."@en ;
@@ -1284,6 +1381,7 @@ impacto:dpv-CybersecurityMeasure a rdfs:Class, skos:Concept ;
 
 # Contractual Measure: proposed for DPV core (dpv)
 impacto:dpv-ContractualMeasure a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-ContractualMeasure" ;
     skos:prefLabel "Contractual Measure"@en ;
     skos:definition "A contractual measure in the DPIA action plan."@en ;
@@ -1294,6 +1392,7 @@ impacto:dpv-ContractualMeasure a rdfs:Class, skos:Concept ;
 
 # Malfunction: proposed for DPV risk module
 impacto:risk-Malfunction a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV risk module"@en ;
     skos:notation "risk-Malfunction" ;
     skos:prefLabel "Malfunction"@en ;
     skos:definition "A failure of a system or component to operate as designed."@en ;
@@ -1304,6 +1403,7 @@ impacto:risk-Malfunction a rdfs:Class, skos:Concept ;
 
 # Deviation From Design: proposed for DPV risk module
 impacto:risk-DeviationFromDesign a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV risk module"@en ;
     skos:notation "risk-DeviationFromDesign" ;
     skos:prefLabel "Deviation From Design"@en ;
     skos:definition "Processing that departs from its design specification."@en ;
@@ -1314,6 +1414,7 @@ impacto:risk-DeviationFromDesign a rdfs:Class, skos:Concept ;
 
 # Deviation From Default: proposed for DPV risk module
 impacto:risk-DeviationFromDefault a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV risk module"@en ;
     skos:notation "risk-DeviationFromDefault" ;
     skos:prefLabel "Deviation From Default"@en ;
     skos:definition "Processing that departs from its default configuration."@en ;
@@ -1324,6 +1425,7 @@ impacto:risk-DeviationFromDefault a rdfs:Class, skos:Concept ;
 
 # Data Threat: proposed for DPV risk module
 impacto:risk-DataThreat a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV risk module"@en ;
     skos:notation "risk-DataThreat" ;
     skos:prefLabel "Data Threat"@en ;
     skos:definition "A threat to personal data."@en ;
@@ -1335,6 +1437,7 @@ impacto:risk-DataThreat a rdfs:Class, skos:Concept ;
 # Data Confidentiality Threat: proposed for DPV risk module
 # Parent is a proposed term; nearest existing DPV ancestor: risk:Threat
 impacto:risk-DataConfidentialityThreat a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV risk module"@en ;
     skos:notation "risk-DataConfidentialityThreat" ;
     skos:prefLabel "Data Confidentiality Threat"@en ;
     skos:definition "A threat to the confidentiality of data."@en ;
@@ -1346,6 +1449,7 @@ impacto:risk-DataConfidentialityThreat a rdfs:Class, skos:Concept ;
 # Data Integrity Threat: proposed for DPV risk module
 # Parent is a proposed term; nearest existing DPV ancestor: risk:Threat
 impacto:risk-DataIntegrityThreat a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV risk module"@en ;
     skos:notation "risk-DataIntegrityThreat" ;
     skos:prefLabel "Data Integrity Threat"@en ;
     skos:definition "A threat to the integrity of data."@en ;
@@ -1357,6 +1461,7 @@ impacto:risk-DataIntegrityThreat a rdfs:Class, skos:Concept ;
 # Data Availability Threat: proposed for DPV risk module
 # Parent is a proposed term; nearest existing DPV ancestor: risk:Threat
 impacto:risk-DataAvailabilityThreat a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV risk module"@en ;
     skos:notation "risk-DataAvailabilityThreat" ;
     skos:prefLabel "Data Availability Threat"@en ;
     skos:definition "A threat to the availability of data."@en ;
@@ -1367,6 +1472,7 @@ impacto:risk-DataAvailabilityThreat a rdfs:Class, skos:Concept ;
 
 # Non-Default Event: proposed for DPV risk module
 impacto:risk-NonDefaultEvent a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV risk module"@en ;
     skos:notation "risk-NonDefaultEvent" ;
     skos:prefLabel "Non-Default Event"@en ;
     skos:definition "An event caused by processing that departs from its default configuration."@en ;
@@ -1377,6 +1483,7 @@ impacto:risk-NonDefaultEvent a rdfs:Class, skos:Concept ;
 
 # Abnormal Event: proposed for DPV risk module
 impacto:risk-AbnormalEvent a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV risk module"@en ;
     skos:notation "risk-AbnormalEvent" ;
     skos:prefLabel "Abnormal Event"@en ;
     skos:definition "An event that departs from the normal operation of the processing."@en ;
@@ -1387,6 +1494,7 @@ impacto:risk-AbnormalEvent a rdfs:Class, skos:Concept ;
 
 # Unlawful Event: proposed for DPV risk module
 impacto:risk-UnlawfulEvent a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV risk module"@en ;
     skos:notation "risk-UnlawfulEvent" ;
     skos:prefLabel "Unlawful Event"@en ;
     skos:definition "An event involving processing that is not lawful."@en ;
@@ -1397,6 +1505,7 @@ impacto:risk-UnlawfulEvent a rdfs:Class, skos:Concept ;
 
 # Risk Metric: proposed for DPV risk module
 impacto:risk-RiskMetric a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV risk module"@en ;
     skos:notation "risk-RiskMetric" ;
     skos:prefLabel "Risk Metric"@en ;
     skos:definition "A metric used to measure a risk."@en ;
@@ -1407,6 +1516,7 @@ impacto:risk-RiskMetric a rdfs:Class, skos:Concept ;
 
 # Risk Prioritisation: proposed for DPV risk module
 impacto:risk-RiskPrioritisation a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV risk module"@en ;
     skos:notation "risk-RiskPrioritisation" ;
     skos:prefLabel "Risk Prioritisation"@en ;
     skos:definition "The ranking of risks by priority for action."@en ;
@@ -1417,6 +1527,7 @@ impacto:risk-RiskPrioritisation a rdfs:Class, skos:Concept ;
 
 # Modulating Factor: proposed for DPV risk module
 impacto:risk-ModulatingFactor a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV risk module"@en ;
     skos:notation "risk-ModulatingFactor" ;
     skos:prefLabel "Modulating Factor"@en ;
     skos:definition "A factor that increases or decreases the likelihood or severity of a risk."@en ;
@@ -1427,6 +1538,7 @@ impacto:risk-ModulatingFactor a rdfs:Class, skos:Concept ;
 
 # Residual Risk Assessment: proposed for DPV core (dpv)
 impacto:dpv-ResidualRiskAssessment a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-ResidualRiskAssessment" ;
     skos:prefLabel "Residual Risk Assessment"@en ;
     skos:definition "The assessment of the risks that remain after measures are applied."@en ;
@@ -1437,6 +1549,7 @@ impacto:dpv-ResidualRiskAssessment a rdfs:Class, skos:Concept ;
 
 # Processing Stage: proposed for DPV core (dpv)
 impacto:dpv-ProcessingStage a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-ProcessingStage" ;
     skos:prefLabel "Processing Stage"@en ;
     skos:definition "A stage of the processing lifecycle, such as collection or storage."@en ;
@@ -1447,6 +1560,7 @@ impacto:dpv-ProcessingStage a rdfs:Class, skos:Concept ;
 
 # Data Flow Diagram: proposed for DPV core (dpv)
 impacto:dpv-DataFlowDiagram a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-DataFlowDiagram" ;
     skos:prefLabel "Data Flow Diagram"@en ;
     skos:definition "A diagram showing how data flows through the processing."@en ;
@@ -1457,6 +1571,7 @@ impacto:dpv-DataFlowDiagram a rdfs:Class, skos:Concept ;
 
 # EDPB Guidance: proposed for DPV core (dpv)
 impacto:dpv-EDPBGuidance a rdfs:Class, skos:Concept ;
+    skos:note "Proposed for: DPV core (dpv)"@en ;
     skos:notation "dpv-EDPBGuidance" ;
     skos:prefLabel "EDPB Guidance"@en ;
     skos:definition "Guidance issued by the European Data Protection Board on when a DPIA is required."@en ;
@@ -1464,3 +1579,12 @@ impacto:dpv-EDPBGuidance a rdfs:Class, skos:Concept ;
     dct:source [ a schema:WebPage ; schema:name "DPIA template: Reasons for a DPIA (EDPB guidance)"@en ; schema:url <https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_lt> ] ;
     skos:inScheme <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> ;
     sw:term_status "proposed"@en .
+
+# External terms used in this file. They are declared here so that tools that do not load DPV or
+# schema.org (such as OOPS!, pitfalls P34 "untyped class" and P35 "untyped property") know their type.
+dpv:hasContext a rdf:Property .
+schema:WebPage a rdfs:Class .
+skos:Concept a rdfs:Class .
+skos:ConceptScheme a rdfs:Class .
+schema:name a rdf:Property .
+schema:url a rdf:Property .

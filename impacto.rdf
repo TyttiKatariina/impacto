@@ -1,1142 +1,1243 @@
-<?xml version="1.0"?>
-<rdf:RDF xmlns="https://tyttikatariina.github.io/IMPACTO/#"
-     xml:base="https://tyttikatariina.github.io/IMPACTO/"
-     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
-     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
-     xmlns:dct="http://purl.org/dc/terms/"
-     xmlns:terms="http://purl.org/dc/terms/"
-     xmlns:owl="http://www.w3.org/2002/07/owl#"
-     xmlns:vann="http://purl.org/vocab/vann/"
-     xmlns:xml="http://www.w3.org/XML/1998/namespace"
-     xmlns:impacto="https://tyttikatariina.github.io/IMPACTO/#">
-
-    <!-- SKOS classes used in this file, declared so they are recognised as classes -->
-
-    <rdfs:Class rdf:about="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <rdfs:Class rdf:about="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
-
-    <skos:ConceptScheme rdf:about="https://tyttikatariina.github.io/IMPACTO/">
-        <skos:prefLabel xml:lang="en">IMPACTO (Impact Assessment Ontology)</skos:prefLabel>
-        <skos:altLabel xml:lang="en">IMPACTO</skos:altLabel>
-        <skos:notation>impacto</skos:notation>
-        <skos:definition xml:lang="en">IMPACTO represents impact assessment requirements and processes based on the GDPR and the EU AI Act, specifically the Data Protection Impact Assessment (DPIA) and the Fundamental Rights Impact Assessment (FRIA).</skos:definition>
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:dct="http://purl.org/dc/terms/"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:vann="http://purl.org/vocab/vann/"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#risk-DeviationFromDesign">
+    <skos:broader rdf:resource="https://w3id.org/dpv/risk#TechnicalRiskConcept"/>
+    <skos:definition xml:lang="en">Processing that departs from its design specification.</skos:definition>
+    <skos:inScheme>
+      <owl:Ontology rdf:about="https://tyttikatariina.github.io/IMPACTO/">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+        <rdfs:label xml:lang="en">Impact Assessment Ontology</rdfs:label>
+        <dct:contributor>Harshvardhan J. Pandit</dct:contributor>
+        <dct:contributor>Edoardo Celeste</dct:contributor>
+        <dct:creator>Tytti Rintamäki</dct:creator>
+        <dct:description xml:lang="en">IMPACTO represents impact assessment requirements and processes based on the GDPR and the EU AI Act, specifically the Data Protection Impact Assessment (DPIA) and the Fundamental Rights Impact Assessment (FRIA).</dct:description>
         <dct:license rdf:resource="http://creativecommons.org/licenses/by/4.0/"/>
+        <dct:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-14</dct:modified>
+        <dct:publisher>ADAPT Centre, Dublin City University</dct:publisher>
+        <dct:source xml:lang="en">EU AI Act (Regulation EU 2024/1689)</dct:source>
+        <dct:source xml:lang="en">GDPR (Regulation EU 2016/679)</dct:source>
+        <dct:title>IMPACTO</dct:title>
+        <vann:preferredNamespacePrefix>impacto</vann:preferredNamespacePrefix>
+        <vann:preferredNamespaceUri>https://tyttikatariina.github.io/IMPACTO/#</vann:preferredNamespaceUri>
+        <owl:versionIRI rdf:resource="https://tyttikatariina.github.io/IMPACTO/1.0"/>
+        <owl:versionInfo xml:lang="en">1.0</owl:versionInfo>
+        <skos:altLabel xml:lang="en">IMPACTO</skos:altLabel>
+        <skos:definition xml:lang="en">IMPACTO represents impact assessment requirements and processes based on the GDPR and the EU AI Act, specifically the Data Protection Impact Assessment (DPIA) and the Fundamental Rights Impact Assessment (FRIA).</skos:definition>
+        <skos:notation>impacto</skos:notation>
         <skos:note xml:lang="en">Licensed under a Creative Commons Attribution 4.0 International License (CC BY 4.0).</skos:note>
-        <skos:note xml:lang="en">Version 1.0</skos:note>
-        <skos:note xml:lang="en">Authors: Tytti Rintamäki (ADAPT Centre, Dublin City University); Harshvardhan J. Pandit (AI Accountability Lab, Trinity College Dublin)</skos:note>
         <skos:note xml:lang="en">Sources: GDPR (Regulation EU 2016/679); EU AI Act (Regulation EU 2024/1689)</skos:note>
-    </skos:ConceptScheme>
-
-<owl:Ontology rdf:about="https://tyttikatariina.github.io/IMPACTO/">
-    <owl:versionIRI rdf:resource="https://tyttikatariina.github.io/IMPACTO/1.0"/>
-    <owl:versionInfo xml:lang="en">1.0</owl:versionInfo>
-    <terms:title>IMPACTO</terms:title>
-    <rdfs:label xml:lang="en">Impact Assessment Ontology</rdfs:label>
-    <terms:description xml:lang="en">IMPACTO represents impact assessment requirements and processes based on the GDPR and the EU AI Act, specifically the Data Protection Impact Assessment (DPIA) and the Fundamental Rights Impact Assessment (FRIA).</terms:description>
-    <terms:creator>Tytti Rintamäki</terms:creator>
-    <terms:contributor>Harshvardhan J. Pandit</terms:contributor>
-    <terms:license rdf:resource="http://creativecommons.org/licenses/by/4.0/"/>
-    <terms:source xml:lang="en">GDPR (Regulation EU 2016/679)</terms:source>
-    <terms:source xml:lang="en">EU AI Act (Regulation EU 2024/1689)</terms:source>
-    <terms:publisher>ADAPT Centre, Dublin City University</terms:publisher>
-    <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">YYYY-MM-DD</terms:created>
-    <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-04</terms:modified>
-    <vann:preferredNamespacePrefix>impacto</vann:preferredNamespacePrefix>
-    <vann:preferredNamespaceUri>https://tyttikatariina.github.io/IMPACTO/#</vann:preferredNamespaceUri>
-</owl:Ontology>
-
-    <!-- 
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // DPIA Concepts
-    //
-    // The systematic description of the envisaged processing operations (GDPR Art. 35(7)(a))
-    // is not a new concept: the processing activities involved are listed and associated
-    // with the DPIA using dpv:hasContext.
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAProcess -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAProcess">
+        <skos:note xml:lang="en">Version 1.0</skos:note>
+        <skos:note xml:lang="en">Authors: Tytti Rintamäki (ADAPT Centre, Dublin City University); Edoardo Celeste (School of Law and Government, Dublin City University); Harshvardhan J. Pandit (AI Accountability Lab, Trinity College Dublin)</skos:note>
+        <skos:prefLabel xml:lang="en">IMPACTO (Impact Assessment Ontology)</skos:prefLabel>
+      </owl:Ontology>
+    </skos:inScheme>
+    <skos:notation>risk-DeviationFromDesign</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV risk module</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Deviations from design</skos:note>
+    <skos:prefLabel xml:lang="en">Deviation From Design</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-CybersecurityMeasure">
+    <skos:broader rdf:resource="https://w3id.org/dpv#SecurityMethod"/>
+    <skos:definition xml:lang="en">A measure that protects the security of the processing against cyber threats.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-CybersecurityMeasure</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Cybersecurity</skos:note>
+    <skos:prefLabel xml:lang="en">Cybersecurity Measure</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-ImplementationStatus">
+    <skos:broader rdf:resource="https://w3id.org/dpv#Status"/>
+    <skos:definition xml:lang="en">The implementation state of a measure: planned, partially implemented or implemented.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-ImplementationStatus</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Measure statuses</skos:note>
+    <skos:prefLabel xml:lang="en">Implementation Status</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-rights-AcademicFreedom">
+    <skos:broader rdf:resource="https://w3id.org/dpv/rights/eu#A13-FreedomOfArtsSciences"/>
+    <skos:definition xml:lang="en">Freedom of academic activity, as part of the freedom of the arts and sciences.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-rights-AcademicFreedom</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU Rights (eu-rights)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Academic freedom</skos:note>
+    <skos:prefLabel xml:lang="en">Academic Freedom</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-ProtectionOfOperationalSecurity">
+    <skos:broader rdf:resource="https://w3id.org/dpv#Purpose"/>
+    <skos:definition xml:lang="en">Processing carried out to protect the security of an organisation's operations, systems or premises.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-ProtectionOfOperationalSecurity</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:prefLabel xml:lang="en">Protection Of Operational Security</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-rights-AffectedRight">
+    <skos:broader rdf:resource="https://w3id.org/dpv/rights/eu#EUFundamentalRightsImpact"/>
+    <skos:definition xml:lang="en">A specific identified fundamental right that is affected by the use of an AI system.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-rights-AffectedRight</skos:notation>
+    <skos:note xml:lang="en">Proposed for: eu-rights</skos:note>
+    <skos:prefLabel xml:lang="en">Affected Right</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotRequired">
+    <skos:broader>
+      <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityStatus">
+        <skos:broader rdf:resource="https://w3id.org/dpv#AuditStatus"/>
+        <skos:definition xml:lang="en">A status associated with eu-aiact:FRIANecessityAssessment (via dpv:hasStatus) that represents the specific outcome of the necessity assessment process.</skos:definition>
         <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">DPIA Process</skos:prefLabel>
-        <skos:notation>eu-gdpr-DPIAProcess</skos:notation>
-        <skos:definition xml:lang="en">The process of conducting a DPIA that has two outcomes, either a DPIA is required and is conducted, or a DPIA is not required and is therefore not conducted.</skos:definition>
+        <skos:notation>eu-aiact-FRIANecessityStatus</skos:notation>
+        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+        <skos:prefLabel xml:lang="en">FRIA Necessity Status</skos:prefLabel>
+      </skos:Concept>
+    </skos:broader>
+    <skos:definition xml:lang="en">A FRIA necessity status indicating that the organisation is not required to conduct a FRIA.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIANotRequired</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Not Required</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-DataSubjectGoodsOffer">
+    <skos:broader rdf:resource="https://w3id.org/dpv#Purpose"/>
+    <skos:definition xml:lang="en">Processing related to the offering of goods to data subjects, irrespective of whether a payment is required.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-DataSubjectGoodsOffer</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: GDPR Art. 3(2)(a)</skos:note>
+    <skos:prefLabel xml:lang="en">Data Subject Goods Offer</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-Women">
+    <skos:broader>
+      <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-HumanGroup">
+        <skos:broader rdf:resource="https://w3id.org/dpv#Entity"/>
+        <skos:definition xml:lang="en">A collection of natural persons who share a characteristic.</skos:definition>
+        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+        <skos:notation>dpv-HumanGroup</skos:notation>
+        <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+        <skos:note xml:lang="en">Source: FRIA template: enabling concept for affected groups</skos:note>
+        <skos:prefLabel xml:lang="en">Human Group</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">Copied from dpv:HumanSubject, for groups rather than individuals.</skos:scopeNote>
+      </skos:Concept>
+    </skos:broader>
+    <skos:definition xml:lang="en">A group of women.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-Women</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Women</skos:note>
+    <skos:prefLabel xml:lang="en">Women</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIARequiresConsultation">
+    <skos:broader>
+      <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAOutcomeStatus">
+        <skos:broader rdf:resource="https://w3id.org/dpv#AuditStatus"/>
+        <skos:definition xml:lang="en">A status associated with eu-aiact:FRIAOutcome (via dpv:hasStatus) that represents the specific result determined at the conclusion of the FRIA procedure.</skos:definition>
+        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+        <skos:notation>eu-aiact-FRIAOutcomeStatus</skos:notation>
+        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+        <skos:prefLabel xml:lang="en">FRIA Outcome Status</skos:prefLabel>
+      </skos:Concept>
+    </skos:broader>
+    <skos:definition xml:lang="en">A FRIA outcome status indicating that consultation is required before a decision on deployment can be taken.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIARequiresConsultation</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Requires Consultation</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#risk-ModulatingFactor">
+    <skos:broader rdf:resource="https://w3id.org/dpv/risk#RiskManagement"/>
+    <skos:definition xml:lang="en">A factor that increases or decreases the likelihood or severity of a risk.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>risk-ModulatingFactor</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV risk module</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Modulating factors</skos:note>
+    <skos:prefLabel xml:lang="en">Modulating Factor</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FirstUse">
+    <skos:broader rdf:resource="https://w3id.org/dpv#Context"/>
+    <skos:definition xml:lang="en">The notification concerns the first use of the high-risk AI system for its intended purpose.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FirstUse</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: First notification for the intended purpose</skos:note>
+    <skos:prefLabel xml:lang="en">First Use</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#risk-NonDefaultEvent">
+    <skos:broader rdf:resource="https://w3id.org/dpv/risk#Incident"/>
+    <skos:definition xml:lang="en">An event caused by processing that departs from its default configuration.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>risk-NonDefaultEvent</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV risk module</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Non-default events</skos:note>
+    <skos:prefLabel xml:lang="en">Non-Default Event</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAIndicatesHighRisk">
+    <skos:broader>
+      <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIARiskStatus">
+        <skos:broader rdf:resource="https://w3id.org/dpv#AuditStatus"/>
+        <skos:definition xml:lang="en">A status representing the level of risk to fundamental rights indicated by a FRIA.</skos:definition>
+        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+        <skos:notation>eu-aiact-FRIARiskStatus</skos:notation>
+        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+        <skos:prefLabel xml:lang="en">FRIA Risk Status</skos:prefLabel>
+      </skos:Concept>
+    </skos:broader>
+    <skos:definition xml:lang="en">A FRIA risk status indicating a high risk to fundamental rights.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIAIndicatesHighRisk</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Indicates High Risk</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityAssessment">
+    <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#FRIA"/>
+    <skos:definition xml:lang="en">A process extending eu-aiact:FRIA that represents the step in which an organisation assesses whether it is necessary to conduct a FRIA, as required under AI Act Article 27(1). Associated with a FRIA using dpv:hasAssessment.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIANecessityAssessment</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(1)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Necessity Assessment</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-RightsQuestionnaire">
+    <skos:broader>
+      <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIATemplate">
+        <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#FRIA"/>
+        <skos:definition xml:lang="en">The template for a questionnaire developed by the AI Office to facilitate deployers in complying with their FRIA obligations.</skos:definition>
+        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+        <skos:notation>eu-aiact-FRIATemplate</skos:notation>
+        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+        <skos:note xml:lang="en">Source: AI Act Art. 27(5)</skos:note>
+        <skos:prefLabel xml:lang="en">FRIA Template</skos:prefLabel>
+      </skos:Concept>
+    </skos:broader>
+    <skos:definition xml:lang="en">A questionnaire through which a deployer documents its assessment of impacts on fundamental rights, based on the template provided by the AI Office.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-RightsQuestionnaire</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(5)</skos:note>
+    <skos:prefLabel xml:lang="en">Rights Questionnaire</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#risk-Malfunction">
+    <skos:broader rdf:resource="https://w3id.org/dpv/risk#TechnicalRiskConcept"/>
+    <skos:definition xml:lang="en">A failure of a system or component to operate as designed.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>risk-Malfunction</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV risk module</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Malfunctions</skos:note>
+    <skos:prefLabel xml:lang="en">Malfunction</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAObligationtoNotify">
+    <skos:broader>
+      <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotification">
+        <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#FRIA"/>
+        <skos:definition xml:lang="en">The step of notifying the market surveillance authority of the results of the FRIA, including the submission of the filled-out template.</skos:definition>
+        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+        <skos:notation>eu-aiact-FRIANotification</skos:notation>
+        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+        <skos:note xml:lang="en">Source: AI Act Art. 27(3)</skos:note>
+        <skos:prefLabel xml:lang="en">FRIA Notification</skos:prefLabel>
+      </skos:Concept>
+    </skos:broader>
+    <skos:definition xml:lang="en">The obligation of the deployer to notify the market surveillance authority of the results of the FRIA once it has been performed.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIAObligationtoNotify</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(3)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Obligation to Notify</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-DataFlowDiagram">
+    <skos:broader rdf:resource="https://w3id.org/dpv/tech#Documentation"/>
+    <skos:definition xml:lang="en">A diagram showing how data flows through the processing.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-DataFlowDiagram</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Functional sheet, data flow diagram</skos:note>
+    <skos:prefLabel xml:lang="en">Data Flow Diagram</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIANotRequiredProcess">
+    <skos:broader>
+      <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAProcess">
         <skos:broader rdf:resource="https://w3id.org/dpv#Process"/>
+        <skos:definition xml:lang="en">The process of conducting a DPIA that has two outcomes, either a DPIA is required and is conducted, or a DPIA is not required and is therefore not conducted.</skos:definition>
+        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+        <skos:notation>eu-gdpr-DPIAProcess</skos:notation>
         <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
         <skos:note xml:lang="en">Source: GDPR Art. 35</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIARequiredProcess -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIARequiredProcess">
+        <skos:prefLabel xml:lang="en">DPIA Process</skos:prefLabel>
+      </skos:Concept>
+    </skos:broader>
+    <skos:definition xml:lang="en">A personal data processing activity that does not require a DPIA according to the whitelists of processing activities published by Member State Data Protection Authorities.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-gdpr-DPIANotRequiredProcess</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
+    <skos:note xml:lang="en">Source: GDPR Art. 35(5); Member State DPA Not-Required Lists (AT, CZ, FR, HR, IT, LV, NL, ES)</skos:note>
+    <skos:prefLabel xml:lang="en">DPIA Not Required Process</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAScope">
+    <skos:broader rdf:resource="https://w3id.org/dpv#Scope"/>
+    <skos:definition xml:lang="en">The scope of the DPIA: what it covers and what it does not.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-gdpr-DPIAScope</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Scope of the DPIA</skos:note>
+    <skos:prefLabel xml:lang="en">DPIA Scope</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#risk-RiskPrioritisation">
+    <skos:broader rdf:resource="https://w3id.org/dpv/risk#RiskEvaluation"/>
+    <skos:definition xml:lang="en">The ranking of risks by priority for action.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>risk-RiskPrioritisation</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV risk module</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Method: risk prioritisation</skos:note>
+    <skos:prefLabel xml:lang="en">Risk Prioritisation</skos:prefLabel>
+  </skos:Concept>
+  <rdf:Property rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-hasChangeDescription">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:subPropertyOf>
+      <rdf:Property rdf:about="https://w3id.org/dpv#hasContext"/>
+    </rdfs:subPropertyOf>
+    <skos:broader rdf:resource="https://w3id.org/dpv#hasContext"/>
+    <skos:definition xml:lang="en">Provides a description of a change in the processing or its risk that is relevant to a DPIA review.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-gdpr-hasChangeDescription</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
+    <skos:note xml:lang="en">Source: GDPR Art. 35(11)</skos:note>
+    <skos:prefLabel xml:lang="en">has change description</skos:prefLabel>
+  </rdf:Property>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-LGBTIQPlusPersons">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#dpv-HumanGroup"/>
+    <skos:definition xml:lang="en">A group of natural persons who identify as lesbian, gay, bisexual, transgender, intersex, queer or another sexual or gender minority.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-LGBTIQPlusPersons</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: LGBTIQ+ persons</skos:note>
+    <skos:prefLabel xml:lang="en">LGBTIQ+ Persons</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-DataQuality">
+    <skos:broader rdf:resource="https://w3id.org/dpv#Principle"/>
+    <skos:definition xml:lang="en">The quality of personal data, such as its accuracy and currency.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-DataQuality</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Data quality</skos:note>
+    <skos:prefLabel xml:lang="en">Data Quality</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-DataSubjectServicesOffer">
+    <skos:broader rdf:resource="https://w3id.org/dpv#Purpose"/>
+    <skos:definition xml:lang="en">Processing related to the offering of services to data subjects, irrespective of whether a payment is required.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-DataSubjectServicesOffer</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: GDPR Art. 3(2)(a)</skos:note>
+    <skos:prefLabel xml:lang="en">Data Subject Services Offer</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#risk-DataIntegrityThreat">
+    <skos:broader>
+      <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#risk-DataThreat">
+        <skos:broader rdf:resource="https://w3id.org/dpv/risk#Threat"/>
+        <skos:definition xml:lang="en">A threat to personal data.</skos:definition>
         <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">DPIA Required Process</skos:prefLabel>
-        <skos:notation>eu-gdpr-DPIARequiredProcess</skos:notation>
-        <skos:definition xml:lang="en">A personal data processing activity that requires a DPIA according to GDPR Article 35.</skos:definition>
-        <skos:scopeNote xml:lang="en">The requirements for whether a DPIA is required for a specific process can be found in GDPR Art 35 and also in specific lists published by Member State Data Protection Authorities.</skos:scopeNote>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAProcess"/>
+        <skos:notation>risk-DataThreat</skos:notation>
+        <skos:note xml:lang="en">Proposed for: DPV risk module</skos:note>
+        <skos:note xml:lang="en">Source: DPIA template: Data threat</skos:note>
+        <skos:prefLabel xml:lang="en">Data Threat</skos:prefLabel>
+      </skos:Concept>
+    </skos:broader>
+    <skos:definition xml:lang="en">A threat to the integrity of data.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>risk-DataIntegrityThreat</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV risk module</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Threat to data integrity</skos:note>
+    <skos:prefLabel xml:lang="en">Data Integrity Threat</skos:prefLabel>
+  </skos:Concept>
+  <rdf:Property rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-hasRiskChangeCategory">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/dpv#hasContext"/>
+    <skos:broader rdf:resource="https://w3id.org/dpv#hasContext"/>
+    <skos:definition xml:lang="en">Indicates the category of change in risk associated with processing or with a DPIA.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-gdpr-hasRiskChangeCategory</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
+    <skos:note xml:lang="en">Range: https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-RiskChangeCategory</skos:note>
+    <skos:note xml:lang="en">Source: GDPR Art. 35(11)</skos:note>
+    <skos:prefLabel xml:lang="en">has risk change category</skos:prefLabel>
+  </rdf:Property>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-rights-WorkersRights">
+    <skos:broader rdf:resource="https://w3id.org/dpv/rights/eu#T4-Solidarity"/>
+    <skos:definition xml:lang="en">The workers' rights in Articles 27 to 32 of the Charter of Fundamental Rights.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-rights-WorkersRights</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU Rights (eu-rights)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Workers' rights</skos:note>
+    <skos:prefLabel xml:lang="en">Workers' Rights</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-HumanOversightSupport">
+    <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#DeployerHumanOversightMeasure"/>
+    <skos:definition xml:lang="en">Support provided to human overseers.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-HumanOversightSupport</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Human oversight support (text box)</skos:note>
+    <skos:prefLabel xml:lang="en">Human Oversight Support</skos:prefLabel>
+  </skos:Concept>
+  <rdf:Property rdf:about="https://tyttikatariina.github.io/IMPACTO/#tech-usesDocumentation">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/dpv#hasContext"/>
+    <skos:broader rdf:resource="https://w3id.org/dpv#hasContext"/>
+    <skos:definition xml:lang="en">Indicates documentation used when carrying out an impact assessment, such as a previous DPIA from the provider or the AI Office FRIA template or tool.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>tech-usesDocumentation</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV Technology extension (tech)</skos:note>
+    <skos:note xml:lang="en">Range: https://w3id.org/dpv/tech#Documentation</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 26(9)</skos:note>
+    <skos:prefLabel xml:lang="en">uses documentation</skos:prefLabel>
+    <skos:related rdf:resource="https://w3id.org/dpv/tech#hasDocumentation"/>
+  </rdf:Property>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#risk-RiskMetric">
+    <skos:broader rdf:resource="https://w3id.org/dpv/risk#RiskAnalysis"/>
+    <skos:definition xml:lang="en">A metric used to measure a risk.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>risk-RiskMetric</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV risk module</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Method: risk metrics</skos:note>
+    <skos:prefLabel xml:lang="en">Risk Metric</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-InternalGovernanceMeasures">
+    <skos:broader rdf:resource="https://w3id.org/dpv#AIGovernance"/>
+    <skos:definition xml:lang="en">Arrangements for internal governance to be taken by the deployer in the case of the materialisation of risks to fundamental rights.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-InternalGovernanceMeasures</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(1)(f)</skos:note>
+    <skos:prefLabel xml:lang="en">Internal Governance Measures</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-InternationalTransfer">
+    <skos:broader rdf:resource="https://w3id.org/dpv#ProcessingContext"/>
+    <skos:definition xml:lang="en">A processing context in which personal data is transferred to a third country or international organisation.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-InternationalTransfer</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: International transfer</skos:note>
+    <skos:prefLabel xml:lang="en">International Transfer</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-PersonWithDisabilities">
+    <skos:broader rdf:resource="https://w3id.org/dpv#VulnerableHuman"/>
+    <skos:definition xml:lang="en">A natural person with a disability.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-PersonWithDisabilities</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Persons with disabilities</skos:note>
+    <skos:prefLabel xml:lang="en">Person With Disabilities</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-PersonsOfReligiousGroups">
+    <skos:broader rdf:resource="https://w3id.org/dpv#VulnerableHuman"/>
+    <skos:definition xml:lang="en">A group of natural persons who belong to a religious group.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-PersonsOfReligiousGroups</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Persons belonging to religious groups</skos:note>
+    <skos:prefLabel xml:lang="en">Persons Belonging to Religious Groups</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-DPIATeam">
+    <skos:broader rdf:resource="https://w3id.org/dpv#OrganisationalUnit"/>
+    <skos:definition xml:lang="en">The people or units who carried out the DPIA.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-DPIATeam</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Team behind the DPIA</skos:note>
+    <skos:prefLabel xml:lang="en">DPIA Team</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-ThirdCountryNationals">
+    <skos:broader rdf:resource="https://w3id.org/dpv#VulnerableHuman"/>
+    <skos:definition xml:lang="en">Persons who are not nationals of an EU Member State.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-ThirdCountryNationals</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Third country nationals</skos:note>
+    <skos:prefLabel xml:lang="en">Third Country Nationals</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-Woman">
+    <skos:broader rdf:resource="https://w3id.org/dpv#NaturalPerson"/>
+    <skos:definition xml:lang="en">A natural person who identifies as a woman.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-Woman</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Women</skos:note>
+    <skos:prefLabel xml:lang="en">Woman</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ExistingDPIAInput">
+    <skos:broader>
+      <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ImpactAssessmentReuse">
+        <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#FRIA"/>
+        <skos:definition xml:lang="en">The reuse of an existing and previously conducted impact assessment as input in a FRIA.</skos:definition>
+        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+        <skos:notation>eu-aiact-ImpactAssessmentReuse</skos:notation>
+        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+        <skos:note xml:lang="en">Source: AI Act Art. 27(2)</skos:note>
+        <skos:prefLabel xml:lang="en">Impact Assessment Reuse</skos:prefLabel>
+      </skos:Concept>
+    </skos:broader>
+    <skos:definition xml:lang="en">A DPIA conducted under GDPR Article 35 through which some FRIA obligations are already met, and which can be used as input in a FRIA.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-ExistingDPIAInput</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(4)</skos:note>
+    <skos:prefLabel xml:lang="en">Existing DPIA Input</skos:prefLabel>
+    <skos:related rdf:resource="https://w3id.org/dpv#hasReuseCompatibility"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAExpirationCondition">
+    <skos:broader rdf:resource="https://w3id.org/dpv#Duration"/>
+    <skos:definition xml:lang="en">A condition under which a DPIA expires or must be reassessed.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-gdpr-DPIAExpirationCondition</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: End date or expiration conditions</skos:note>
+    <skos:prefLabel xml:lang="en">DPIA Expiration Condition</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-VersionLog">
+    <skos:broader rdf:resource="https://w3id.org/dpv/tech#Documentation"/>
+    <skos:definition xml:lang="en">A record of the versions of a DPIA and the changes made to each.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-VersionLog</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Version log</skos:note>
+    <skos:prefLabel xml:lang="en">Version Log</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-HumanOversightAuthority">
+    <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#DeployerHumanOversightMeasure"/>
+    <skos:definition xml:lang="en">The authority given to human overseers to intervene in or stop the system.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-HumanOversightAuthority</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Human oversight authority (text box)</skos:note>
+    <skos:prefLabel xml:lang="en">Human Oversight Authority</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ReuseOfExistingFRIA">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ImpactAssessmentReuse"/>
+    <skos:definition xml:lang="en">A previously conducted FRIA, or an existing impact assessment carried out by the provider, on which a deployer may rely in similar cases.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-ReuseOfExistingFRIA</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(2)</skos:note>
+    <skos:prefLabel xml:lang="en">Reuse of Existing FRIA</skos:prefLabel>
+    <skos:related rdf:resource="https://w3id.org/dpv#hasReuseCompatibility"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ComplaintProcessing">
+    <skos:broader>
+      <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-RedressMechanism">
+        <skos:broader rdf:resource="https://w3id.org/dpv#GovernanceProcedures"/>
+        <skos:definition xml:lang="en">A mechanism through which affected persons can obtain redress.</skos:definition>
+        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+        <skos:notation>eu-aiact-RedressMechanism</skos:notation>
+        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+        <skos:note xml:lang="en">Source: FRIA template: Redress mechanisms</skos:note>
+        <skos:prefLabel xml:lang="en">Redress Mechanism</skos:prefLabel>
+      </skos:Concept>
+    </skos:broader>
+    <skos:definition xml:lang="en">The step of processing complaints received.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-ComplaintProcessing</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Processing of complaints</skos:note>
+    <skos:prefLabel xml:lang="en">Complaint Processing</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAReviewComplete">
+    <skos:broader>
+      <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAReviewStatus">
+        <skos:broader rdf:resource="https://w3id.org/dpv#AuditStatus"/>
+        <skos:definition xml:lang="en">Status reflecting whether a review has been carried out by the controller, where necessary, to assess whether processing is performed in accordance with the DPIA, at least when there is a change in the risk represented by the processing operations.</skos:definition>
+        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+        <skos:notation>eu-gdpr-DPIAReviewStatus</skos:notation>
         <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
-        <skos:note xml:lang="en">Source: GDPR Art. 35</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIANotRequiredProcess -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIANotRequiredProcess">
+        <skos:note xml:lang="en">Source: GDPR Art. 35(11)</skos:note>
+        <skos:prefLabel xml:lang="en">DPIA Review Status</skos:prefLabel>
+      </skos:Concept>
+    </skos:broader>
+    <skos:definition xml:lang="en">Status reflecting a review has been carried out by the controller, where necessary, to assess whether processing is performed in accordance with the DPIA, at least when there is a change in the risk represented by the processing operations.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-gdpr-DPIAReviewComplete</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU GDPR (eu-gdpr)</skos:note>
+    <skos:note xml:lang="en">Source: GDPR Art. 35(11)</skos:note>
+    <skos:prefLabel xml:lang="en">DPIA Review Complete</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-rights-FundamentalRightsEngagement">
+    <skos:broader rdf:resource="https://w3id.org/dpv/rights/eu#EUFundamentalRightsImpact"/>
+    <skos:definition xml:lang="en">The rights that the specific use of an AI system engages with. E.g. in terms of impact, promotion, interference or limiting of fundamental rights.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-rights-FundamentalRightsEngagement</skos:notation>
+    <skos:note xml:lang="en">Proposed for: eu-rights</skos:note>
+    <skos:prefLabel xml:lang="en">Fundamental Rights Engagement</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-ProcessingNature">
+    <skos:broader rdf:resource="https://w3id.org/dpv#ProcessingContext"/>
+    <skos:definition xml:lang="en">The nature of the processing, such as the operations it involves.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-ProcessingNature</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Nature of processing</skos:note>
+    <skos:prefLabel xml:lang="en">Processing Nature</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAOutcome">
+    <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#FRIA"/>
+    <skos:definition xml:lang="en">A process extending eu-aiact:FRIA that represents the step of determining the result of the FRIA procedure, specifically whether the use of the AI system produces an impact on fundamental rights, as stated in AI Act Article 27(1). Associated with a FRIA using dpv:hasAssessment.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIAOutcome</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(1)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Outcome</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-MonitoringMechanism">
+    <skos:broader rdf:resource="https://w3id.org/dpv#GovernanceProcedures"/>
+    <skos:definition xml:lang="en">A mechanism for monitoring the system to detect risks to fundamental rights.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-MonitoringMechanism</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Monitoring mechanisms for detecting risks</skos:note>
+    <skos:prefLabel xml:lang="en">Monitoring Mechanism</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-ContractualMeasure">
+    <skos:broader rdf:resource="https://w3id.org/dpv#LegalMeasure"/>
+    <skos:definition xml:lang="en">A contractual measure in the DPIA action plan.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-ContractualMeasure</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Action plan: contractual measures</skos:note>
+    <skos:prefLabel xml:lang="en">Contractual Measure</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAPermitsDeployment">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAOutcomeStatus"/>
+    <skos:definition xml:lang="en">A FRIA outcome status indicating that the deployment of the AI system may proceed.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIAPermitsDeployment</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Permits Deployment</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#risk-AbnormalEvent">
+    <skos:broader rdf:resource="https://w3id.org/dpv/risk#Incident"/>
+    <skos:definition xml:lang="en">An event that departs from the normal operation of the processing.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>risk-AbnormalEvent</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV risk module</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Abnormal events</skos:note>
+    <skos:prefLabel xml:lang="en">Abnormal Event</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#risk-DataConfidentialityThreat">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#risk-DataThreat"/>
+    <skos:definition xml:lang="en">A threat to the confidentiality of data.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>risk-DataConfidentialityThreat</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV risk module</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Threat to data confidentiality</skos:note>
+    <skos:prefLabel xml:lang="en">Data Confidentiality Threat</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-AffectedEntity">
+    <skos:broader rdf:resource="https://w3id.org/dpv#Entity"/>
+    <skos:definition xml:lang="en">An entity, such as a natural person, group or organisation, that is affected by the impacts of processing or of the use of a technology.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-AffectedEntity</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:prefLabel xml:lang="en">Affected Entity</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAExempt">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityStatus"/>
+    <skos:definition xml:lang="en">A FRIA necessity status indicating that a FRIA is not required because an exemption applies, such as for high-risk AI systems intended to be used in the area listed in point 2 of Annex III.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIAExempt</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(1)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Exempt</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAUpdatePending">
+    <skos:broader>
+      <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAUpdateStatus">
+        <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#FRIA"/>
+        <skos:definition xml:lang="en">Status reflecting the deployers need to update the information in the FRIA if any elements listed in Art. 27(1) have changed or are no longer up to date.</skos:definition>
         <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">DPIA Not Required Process</skos:prefLabel>
-        <skos:notation>eu-gdpr-DPIANotRequiredProcess</skos:notation>
-        <skos:definition xml:lang="en">A personal data processing activity that does not require a DPIA according to the whitelists of processing activities published by Member State Data Protection Authorities.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAProcess"/>
+        <skos:notation>eu-aiact-FRIAUpdateStatus</skos:notation>
+        <skos:note xml:lang="en">Proposed for: DPV EU AI Act (eu-aiact)</skos:note>
+        <skos:note xml:lang="en">Source: AI Act Art. 27(2)</skos:note>
+        <skos:prefLabel xml:lang="en">FRIA Update Status</skos:prefLabel>
+      </skos:Concept>
+    </skos:broader>
+    <skos:definition xml:lang="en">Status reflecting a review is still pending and waiting to been carried out by the deployer if any elements listed in Art. 27(1) have changed or are no longer up to date.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIAUpdatePending</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(2)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Update Pending</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-ProcessingStage">
+    <skos:broader rdf:resource="https://w3id.org/dpv#ProcessingContext"/>
+    <skos:definition xml:lang="en">A stage of the processing lifecycle, such as collection or storage.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-ProcessingStage</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Functional sheet, processing stage</skos:note>
+    <skos:prefLabel xml:lang="en">Processing Stage</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-PersonsOfRacialMinorities">
+    <skos:broader rdf:resource="https://w3id.org/dpv#VulnerableHuman"/>
+    <skos:definition xml:lang="en">A group of natural persons who belong to a racial minority.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-PersonsOfRacialMinorities</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Persons of racial minorities</skos:note>
+    <skos:prefLabel xml:lang="en">Persons of Racial Minorities</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-ResidualRiskAssessment">
+    <skos:broader rdf:resource="https://w3id.org/dpv#RiskAssessment"/>
+    <skos:definition xml:lang="en">The assessment of the risks that remain after measures are applied.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-ResidualRiskAssessment</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Residual risk assessment (also FRIA: level after measures)</skos:note>
+    <skos:prefLabel xml:lang="en">Residual Risk Assessment</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAMarketSurveillanceAuthorityNotified">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotification"/>
+    <skos:definition xml:lang="en">Indication that the market surveillance authority has been notified of the results of the FRIA.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIAMarketSurveillanceAuthorityNotified</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(3)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Market Surveillance Authority Notified</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAProhibitsDeployment">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAOutcomeStatus"/>
+    <skos:definition xml:lang="en">A FRIA outcome status indicating that the AI system should not be deployed because of the identified impacts on fundamental rights.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIAProhibitsDeployment</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Prohibits Deployment</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-NotExempt">
+    <skos:broader>
+      <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAExemptions">
+        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityDetermination"/>
+        <skos:definition xml:lang="en">A determination of whether an exemption from the FRIA obligation applies to the deployment of the AI system.</skos:definition>
+        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+        <skos:notation>eu-aiact-FRIAExemptions</skos:notation>
+        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+        <skos:note xml:lang="en">Source: AI Act Art. 27(1)</skos:note>
+        <skos:prefLabel xml:lang="en">FRIA Exemptions</skos:prefLabel>
+      </skos:Concept>
+    </skos:broader>
+    <skos:definition xml:lang="en">A determination that no exemption from the FRIA obligation applies to the deployment of the AI system.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-NotExempt</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:prefLabel xml:lang="en">AI System Not Exempt</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-PersonsInVulnerableEconomicSituation">
+    <skos:broader rdf:resource="https://w3id.org/dpv#VulnerableHuman"/>
+    <skos:definition xml:lang="en">A group of natural persons in a vulnerable economic situation, such as poverty or financial precarity.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-PersonsInVulnerableEconomicSituation</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Persons in a vulnerable economic situation</skos:note>
+    <skos:prefLabel xml:lang="en">Persons in Vulnerable Economic Situation</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-EvaluationMechanism">
+    <skos:broader rdf:resource="https://w3id.org/dpv#GovernanceProcedures"/>
+    <skos:definition xml:lang="en">A mechanism for evaluating the system to detect risks to fundamental rights.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-EvaluationMechanism</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Evaluation mechanisms for detecting risks</skos:note>
+    <skos:prefLabel xml:lang="en">Evaluation Mechanism</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-PersonsInVulnerableSocialSituation">
+    <skos:broader rdf:resource="https://w3id.org/dpv#VulnerableHuman"/>
+    <skos:definition xml:lang="en">A group of natural persons in a vulnerable social situation, such as social exclusion or isolation.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-PersonsInVulnerableSocialSituation</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Persons in a vulnerable social situation</skos:note>
+    <skos:prefLabel xml:lang="en">Persons in Vulnerable Social Situation</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAIndicatesLowRisk">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIARiskStatus"/>
+    <skos:definition xml:lang="en">A FRIA risk status indicating a low risk to fundamental rights.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIAIndicatesLowRisk</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Indicates Low Risk</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ProcessDescription">
+    <skos:broader rdf:resource="https://w3id.org/dpv#Context"/>
+    <skos:definition xml:lang="en">A description of the deployer's processes in which the high-risk AI system will be used in line with its intended purpose.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-ProcessDescription</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(1)(a)</skos:note>
+    <skos:prefLabel xml:lang="en">Process Description</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-PersonsWithDisabilities">
+    <skos:broader rdf:resource="https://w3id.org/dpv#VulnerableHuman"/>
+    <skos:definition xml:lang="en">A group of natural persons with disabilities.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-PersonsWithDisabilities</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Persons with disabilities</skos:note>
+    <skos:prefLabel xml:lang="en">Persons With Disabilities</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ConsultationWithProvider">
+    <skos:broader rdf:resource="https://w3id.org/dpv#Consultation"/>
+    <skos:definition xml:lang="en">Consultation with the provider of the AI system, for example regarding the information provided under Article 13 or existing impact assessments.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-ConsultationWithProvider</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:prefLabel xml:lang="en">Consultation with Provider</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-InformationProvisionMeasure">
+    <skos:broader rdf:resource="https://w3id.org/dpv#TechnicalOrganisationalMeasure"/>
+    <skos:definition xml:lang="en">A measure for providing information to data subjects.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-InformationProvisionMeasure</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Information to be provided to data subjects</skos:note>
+    <skos:prefLabel xml:lang="en">Information Provision Measure</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-EDPBGuidance">
+    <skos:broader rdf:resource="https://w3id.org/dpv#Guideline"/>
+    <skos:definition xml:lang="en">Guidance issued by the European Data Protection Board on when a DPIA is required.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-EDPBGuidance</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Reasons for a DPIA (EDPB guidance)</skos:note>
+    <skos:prefLabel xml:lang="en">EDPB Guidance</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ComplaintMechanism">
+    <skos:broader rdf:resource="https://w3id.org/dpv#AIGovernance"/>
+    <skos:definition xml:lang="en">A complaint mechanism to be used by the deployer in the case of the materialisation of risks to fundamental rights.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-ComplaintMechanism</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(1)(f)</skos:note>
+    <skos:prefLabel xml:lang="en">Complaint Mechanism</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#risk-UnlawfulEvent">
+    <skos:broader rdf:resource="https://w3id.org/dpv/risk#Incident"/>
+    <skos:definition xml:lang="en">An event involving processing that is not lawful.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>risk-UnlawfulEvent</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV risk module</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Unlawful events</skos:note>
+    <skos:prefLabel xml:lang="en">Unlawful Event</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#risk-FundamentalRightsHarm">
+    <skos:broader rdf:resource="https://w3id.org/dpv/risk#Harm"/>
+    <skos:definition xml:lang="en">Harm to fundamental rights.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>risk-FundamentalRightsHarm</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV risk module</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Risk of harm to fundamental rights</skos:note>
+    <skos:prefLabel xml:lang="en">Fundamental Rights Harm</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-NonpredeterminedRiskChange">
+    <skos:broader>
+      <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-RiskChangeCategory">
+        <skos:broader rdf:resource="https://w3id.org/dpv#Context"/>
+        <skos:definition xml:lang="en">A categorisation of the change of risk associated with processing operations, requiring a DPIA review.</skos:definition>
+        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+        <skos:notation>eu-gdpr-RiskChangeCategory</skos:notation>
         <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
-        <skos:note xml:lang="en">Source: GDPR Art. 35(5); Member State DPA Not-Required Lists (AT, CZ, FR, HR, IT, LV, NL, ES)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#dpv-DPIAExemption -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-DPIAExemption">
+        <skos:note xml:lang="en">Source: GDPR Art. 35(11)</skos:note>
+        <skos:prefLabel xml:lang="en">Risk Change Category</skos:prefLabel>
+      </skos:Concept>
+    </skos:broader>
+    <skos:definition xml:lang="en">A change in risk that was not anticipated or accounted for and requires an immediate review of the original DPIA.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-gdpr-NonpredeterminedRiskChange</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
+    <skos:note xml:lang="en">Source: GDPR Art. 35(11)</skos:note>
+    <skos:prefLabel xml:lang="en">Non-predetermined Risk Change</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#ai-NaturalPersonCategorySubjects">
+    <skos:broader rdf:resource="https://w3id.org/dpv/ai#AI"/>
+    <skos:definition xml:lang="en">The categories of natural persons and groups likely to be affected by the use of an AI system in a specific context.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>ai-NaturalPersonCategorySubjects</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV AI extension (ai)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(1)(c)</skos:note>
+    <skos:prefLabel xml:lang="en">Natural Person Category Subjects</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-ProtectionOfCommercialInterest">
+    <skos:broader>
+      <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-CommercialBenefit">
+        <skos:broader rdf:resource="https://w3id.org/dpv#Purpose"/>
+        <skos:definition xml:lang="en">Purposes associated with obtaining or preserving a commercial benefit for an organisation.</skos:definition>
         <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">DPIA Exemption</skos:prefLabel>
-        <skos:notation>dpv-DPIAExemption</skos:notation>
-        <skos:definition xml:lang="en">The one condition under which specific processing is exempt from the obligation to carry out a DPIA as per GDPR Art. 35(10).</skos:definition>
+        <skos:notation>dpv-CommercialBenefit</skos:notation>
+        <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+        <skos:prefLabel xml:lang="en">Commercial Benefit</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">Proposed as the parent of dpv:ProtectionOfCommercialInterest.</skos:scopeNote>
+      </skos:Concept>
+    </skos:broader>
+    <skos:definition xml:lang="en">Processing carried out to protect the commercial interests of an organisation, such as trade secrets or business confidentiality.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-ProtectionOfCommercialInterest</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:prefLabel xml:lang="en">Protection Of Commercial Interest</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-PublicServiceProvidingPrivateEntityDeployer">
+    <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#AIDeployer"/>
+    <skos:definition xml:lang="en">A deployer that is a private entity providing public services.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-PublicServiceProvidingPrivateEntityDeployer</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(1)</skos:note>
+    <skos:prefLabel xml:lang="en">Public Service Providing Private Entity Deployer</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-PersonsOfBeliefGroups">
+    <skos:broader rdf:resource="https://w3id.org/dpv#VulnerableHuman"/>
+    <skos:definition xml:lang="en">A group of natural persons who belong to a belief group.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-PersonsOfBeliefGroups</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Persons belonging to belief groups</skos:note>
+    <skos:prefLabel xml:lang="en">Persons Belonging to Belief Groups</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-Exempt">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAExemptions"/>
+    <skos:definition xml:lang="en">A determination that the deployment of the AI system is exempt from the FRIA obligation.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-Exempt</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:prefLabel xml:lang="en">AI System Exempt</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-A46-Notification-Exemptions">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotification"/>
+    <skos:definition xml:lang="en">The exemption from the obligation to notify the market surveillance authority that applies in the cases referred to in AI Act Article 46(1).</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-A46-Notification-Exemptions</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(3), Art. 46(1)</skos:note>
+    <skos:prefLabel xml:lang="en">Art 46 Notification Exemptions</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIARequiredProcess">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAProcess"/>
+    <skos:definition xml:lang="en">A personal data processing activity that requires a DPIA according to GDPR Article 35.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-gdpr-DPIARequiredProcess</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
+    <skos:note xml:lang="en">Source: GDPR Art. 35</skos:note>
+    <skos:prefLabel xml:lang="en">DPIA Required Process</skos:prefLabel>
+    <skos:scopeNote xml:lang="en">The requirements for whether a DPIA is required for a specific process can be found in GDPR Art 35 and also in specific lists published by Member State Data Protection Authorities.</skos:scopeNote>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ReportingMechanism">
+    <skos:broader rdf:resource="https://w3id.org/dpv#GovernanceProcedures"/>
+    <skos:definition xml:lang="en">A mechanism for reporting detected risks to fundamental rights.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-ReportingMechanism</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Reporting mechanisms for detecting risks</skos:note>
+    <skos:prefLabel xml:lang="en">Reporting Mechanism</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#ai-AISubject">
+    <skos:broader rdf:resource="https://w3id.org/dpv/ai#AI"/>
+    <skos:definition xml:lang="en">A natural person or group of persons that is subject to, or affected by, the use of an AI system.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>ai-AISubject</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV AI extension (ai)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(1)(c)</skos:note>
+    <skos:prefLabel xml:lang="en">AI Subject</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-PublicLawGovernedDeployer">
+    <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#AIDeployer"/>
+    <skos:definition xml:lang="en">A deployer that is a body governed by public law.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-PublicLawGovernedDeployer</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(1)</skos:note>
+    <skos:prefLabel xml:lang="en">Public Law Governed Deployer</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-HumanOversightTraining">
+    <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#DeployerHumanOversightMeasure"/>
+    <skos:definition xml:lang="en">Training given to human overseers.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-HumanOversightTraining</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Human oversight training (text box)</skos:note>
+    <skos:prefLabel xml:lang="en">Human Oversight Training</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ResponseMechanism">
+    <skos:broader rdf:resource="https://w3id.org/dpv#GovernanceProcedures"/>
+    <skos:definition xml:lang="en">A mechanism for responding to risks to fundamental rights that have materialised.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-ResponseMechanism</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Response mechanisms for materialised risks</skos:note>
+    <skos:prefLabel xml:lang="en">Response Mechanism</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAReviewPending">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAReviewStatus"/>
+    <skos:definition xml:lang="en">Status reflecting a review is still pending and waiting to been carried out by the controller, where necessary, to assess whether processing is performed in accordance with the DPIA, at least when there is a change in the risk represented by the processing operations.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-gdpr-DPIAReviewPending</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU GDPR (eu-gdpr)</skos:note>
+    <skos:note xml:lang="en">Source: GDPR Art. 35(11)</skos:note>
+    <skos:prefLabel xml:lang="en">DPIA Review Pending</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-BusinessProcess">
+    <skos:broader rdf:resource="https://w3id.org/dpv#Process"/>
+    <skos:definition xml:lang="en">A business process in which the processing takes place.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-BusinessProcess</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Business processes</skos:note>
+    <skos:prefLabel xml:lang="en">Business Process</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-PersonsOfMinorityEthnicBackground">
+    <skos:broader rdf:resource="https://w3id.org/dpv#VulnerableHuman"/>
+    <skos:definition xml:lang="en">A group of natural persons of a minority ethnic background.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-PersonsOfMinorityEthnicBackground</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Persons of minority ethnic background</skos:note>
+    <skos:prefLabel xml:lang="en">Persons of Minority Ethnic Background</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotificationSent">
+    <skos:broader>
+      <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotificationStatus">
+        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotification"/>
+        <skos:definition xml:lang="en">A status associated with eu-aiact:FRIANotification (via dpv:hasStatus) that represents the state of the notification obligation and its fulfilment.</skos:definition>
+        <skos:editorialNote xml:lang="en">The other status concepts in this index descend from dpv:AuditStatus; the source table gives eu-aiact:FRIANotification (a process) as the parent here.</skos:editorialNote>
+        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+        <skos:notation>eu-aiact-FRIANotificationStatus</skos:notation>
+        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+        <skos:prefLabel xml:lang="en">FRIA Notification Status</skos:prefLabel>
+      </skos:Concept>
+    </skos:broader>
+    <skos:definition xml:lang="en">A FRIA notification status indicating that the FRIA notification has been sent to the relevant market surveillance authority.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIANotificationSent</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Notification Sent</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-PredeterminedRiskChange">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-RiskChangeCategory"/>
+    <skos:definition xml:lang="en">A change in risk that was anticipated and accounted for in the original DPIA and for which a review was in place/ scheduled for.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-gdpr-PredeterminedRiskChange</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
+    <skos:note xml:lang="en">Source: GDPR Art. 35(11)</skos:note>
+    <skos:prefLabel xml:lang="en">Predetermined Risk Change</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-GeneralPublic">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#dpv-HumanGroup"/>
+    <skos:definition xml:lang="en">Persons at large who may be affected by the system without being individually identified.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-GeneralPublic</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: The general public</skos:note>
+    <skos:prefLabel xml:lang="en">General Public</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotificationPending">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotificationStatus"/>
+    <skos:definition xml:lang="en">A FRIA notification status indicating that a notification has been identified as needed but has not been sent.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIANotificationPending</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Notification Pending</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAProcedure">
+    <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#FRIA"/>
+    <skos:definition xml:lang="en">A process extending eu-aiact:FRIA that represents the activity of carrying out the FRIA itself, including collection and documentation of all required inputs as per AI Act Article 27(1). Associated with a FRIA using dpv:hasAssessment.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIAProcedure</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(1)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Procedure</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ComplaintRedressInformation">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-RedressMechanism"/>
+    <skos:definition xml:lang="en">The step of informing complainants of the redress available to them.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-ComplaintRedressInformation</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Informing complainants of redress</skos:note>
+    <skos:prefLabel xml:lang="en">Complaint Redress Information</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#risk-DataAvailabilityThreat">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#risk-DataThreat"/>
+    <skos:definition xml:lang="en">A threat to the availability of data.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>risk-DataAvailabilityThreat</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV risk module</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Threat to data availability</skos:note>
+    <skos:prefLabel xml:lang="en">Data Availability Threat</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#risk-DeviationFromDefault">
+    <skos:broader rdf:resource="https://w3id.org/dpv/risk#TechnicalRiskConcept"/>
+    <skos:definition xml:lang="en">Processing that departs from its default configuration.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>risk-DeviationFromDefault</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV risk module</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Deviations from default</skos:note>
+    <skos:prefLabel xml:lang="en">Deviation From Default</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-AutomatedTool">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIATemplate"/>
+    <skos:definition xml:lang="en">An automated tool through which the FRIA questionnaire template may be provided and completed.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-AutomatedTool</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(5)</skos:note>
+    <skos:prefLabel xml:lang="en">Automated Tool</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAUpdateComplete">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAUpdateStatus"/>
+    <skos:definition xml:lang="en">Status reflecting a review has been carried out by the deployer if any elements listed in Art. 27(1) have changed or are no longer up to date.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIAUpdateComplete</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(2)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Update Complete</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-ProtectionOfPublicInterest">
+    <skos:broader rdf:resource="https://w3id.org/dpv#PublicBenefit"/>
+    <skos:definition xml:lang="en">Processing carried out to protect an interest of the public at large.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-ProtectionOfPublicInterest</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:prefLabel xml:lang="en">Protection Of Public Interest</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-ApprovedCodeOfConductCompliance">
+    <skos:broader rdf:resource="https://w3id.org/dpv#CodeOfConduct"/>
+    <skos:definition xml:lang="en">Compliance with an approved code of conduct, taken into account under GDPR Art. 35(8).</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-gdpr-ApprovedCodeOfConductCompliance</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Compliance with an approved code of conduct</skos:note>
+    <skos:prefLabel xml:lang="en">Approved Code of Conduct Compliance</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ComplaintReceiving">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-RedressMechanism"/>
+    <skos:definition xml:lang="en">The step of receiving complaints about risks to fundamental rights.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-ComplaintReceiving</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Receiving of complaints</skos:note>
+    <skos:prefLabel xml:lang="en">Complaint Receiving</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessity">
+    <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#FRIA"/>
+    <skos:definition xml:lang="en">Whether a FRIA is required for a given deployment of an AI system, as determined under AI Act Article 27(1).</skos:definition>
+    <skos:editorialNote xml:lang="en">Overlaps with eu-aiact:FRIANecessityAssessment, which has the same parent; confirm whether both are needed.</skos:editorialNote>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIANecessity</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: AI Act Art. 27(1)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Necessity</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#risk-DataProtectionHarm">
+    <skos:broader rdf:resource="https://w3id.org/dpv/risk#Harm"/>
+    <skos:definition xml:lang="en">Harm to the protection of personal data.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>risk-DataProtectionHarm</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV risk module</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Risk of harm to the protection of personal data</skos:note>
+    <skos:prefLabel xml:lang="en">Data Protection Harm</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ConsultationWithAffectedEntities">
+    <skos:broader rdf:resource="https://w3id.org/dpv#Consultation"/>
+    <skos:definition xml:lang="en">Consultation with the natural persons, groups or other entities likely to be affected by the use of the AI system, or with their representatives.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-ConsultationWithAffectedEntities</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:prefLabel xml:lang="en">Consultation with Affected Entities</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-DPIAExemptionA35">
+    <skos:broader>
+      <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-DPIAExemption">
         <skos:broader rdf:resource="https://w3id.org/dpv#DPIA"/>
+        <skos:definition xml:lang="en">The one condition under which specific processing is exempt from the obligation to carry out a DPIA as per GDPR Art. 35(10).</skos:definition>
+        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+        <skos:notation>dpv-DPIAExemption</skos:notation>
         <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
         <skos:note xml:lang="en">Source: GDPR Art. 35(10)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#dpv-DPIAExemptionA35 -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-DPIAExemptionA35">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">DPIA Exemption A35</skos:prefLabel>
-        <skos:notation>dpv-DPIAExemptionA35</skos:notation>
-        <skos:definition xml:lang="en">The specific DPIA exemption in Article 35 of the GDPR which states that if processing under Article 6(1)(c) or (e) is goverened by Union or MemberState law and a DPIA was already conducted as part o a general impact assesment, a further DPIA is not required unless the Member State considers one necessary before processing.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#dpv-DPIAExemption"/>
-        <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAReviewStatus -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAReviewStatus">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">DPIA Review Status</skos:prefLabel>
-        <skos:notation>eu-gdpr-DPIAReviewStatus</skos:notation>
-        <skos:definition xml:lang="en">Status reflecting whether a review has been carried out by the controller, where necessary, to assess whether processing is performed in accordance with the DPIA, at least when there is a change in the risk represented by the processing operations.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#AuditStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU GDPR (dpv)</skos:note>
-        <skos:note xml:lang="en">Source: GDPR Art. 35(11)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAReviewPending -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAReviewPending">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">DPIA Review Pending</skos:prefLabel>
-        <skos:notation>eu-gdpr-DPIAReviewPending</skos:notation>
-        <skos:definition xml:lang="en">Status reflecting a review is still pending and waiting to been carried out by the controller, where necessary, to assess whether processing is performed in accordance with the DPIA, at least when there is a change in the risk represented by the processing operations.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAReviewStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU GDPR (eu-gdpr)</skos:note>
-        <skos:note xml:lang="en">Source: GDPR Art. 35(11)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAReviewComplete -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAReviewComplete">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">DPIA Review Complete</skos:prefLabel>
-        <skos:notation>eu-gdpr-DPIAReviewComplete</skos:notation>
-        <skos:definition xml:lang="en">Status reflecting a review has been carried out by the controller, where necessary, to assess whether processing is performed in accordance with the DPIA, at least when there is a change in the risk represented by the processing operations.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAReviewStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU GDPR (eu-gdpr)</skos:note>
-        <skos:note xml:lang="en">Source: GDPR Art. 35(11)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-RiskChangeCategory -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-RiskChangeCategory">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Risk Change Category</skos:prefLabel>
-        <skos:notation>eu-gdpr-RiskChangeCategory</skos:notation>
-        <skos:definition xml:lang="en">A categorisation of the change of risk associated with processing operations, requiring a DPIA review.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#Context"/>
-        <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
-        <skos:note xml:lang="en">Source: GDPR Art. 35(11)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-PredeterminedRiskChange -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-PredeterminedRiskChange">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Predetermined Risk Change</skos:prefLabel>
-        <skos:notation>eu-gdpr-PredeterminedRiskChange</skos:notation>
-        <skos:definition xml:lang="en">A change in risk that was anticipated and accounted for in the original DPIA and for which a review was in place/ scheduled for.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-RiskChangeCategory"/>
-        <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
-        <skos:note xml:lang="en">Source: GDPR Art. 35(11)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-NonpredeterminedRiskChange -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-NonpredeterminedRiskChange">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Non-predetermined Risk Change</skos:prefLabel>
-        <skos:notation>eu-gdpr-NonpredeterminedRiskChange</skos:notation>
-        <skos:definition xml:lang="en">A change in risk that was not anticipated or accounted for and requires an immediate review of the original DPIA.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-RiskChangeCategory"/>
-        <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
-        <skos:note xml:lang="en">Source: GDPR Art. 35(11)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- 
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // Purpose and Affected Entity Concepts
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#dpv-DataSubjectGoodsOffer -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-DataSubjectGoodsOffer">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Data Subject Goods Offer</skos:prefLabel>
-        <skos:notation>dpv-DataSubjectGoodsOffer</skos:notation>
-        <skos:definition xml:lang="en">Processing related to the offering of goods to data subjects, irrespective of whether a payment is required.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#Purpose"/>
-        <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
-        <skos:note xml:lang="en">Source: GDPR Art. 3(2)(a)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#dpv-DataSubjectServicesOffer -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-DataSubjectServicesOffer">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Data Subject Services Offer</skos:prefLabel>
-        <skos:notation>dpv-DataSubjectServicesOffer</skos:notation>
-        <skos:definition xml:lang="en">Processing related to the offering of services to data subjects, irrespective of whether a payment is required.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#Purpose"/>
-        <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
-        <skos:note xml:lang="en">Source: GDPR Art. 3(2)(a)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#dpv-DataSubjectBehaviourMonitoring -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-DataSubjectBehaviourMonitoring">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Data Subject Behaviour Monitoring</skos:prefLabel>
-        <skos:notation>dpv-DataSubjectBehaviourMonitoring</skos:notation>
-        <skos:definition xml:lang="en">Processing related to the monitoring of the behaviour of data subjects, as far as that behaviour takes place within the Union.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#Purpose"/>
-        <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
-        <skos:note xml:lang="en">Source: GDPR Art. 3(2)(b)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#dpv-CommercialBenefit -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-CommercialBenefit">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Commercial Benefit</skos:prefLabel>
-        <skos:notation>dpv-CommercialBenefit</skos:notation>
-        <skos:definition xml:lang="en">Purposes associated with obtaining or preserving a commercial benefit for an organisation.</skos:definition>
-        <skos:scopeNote xml:lang="en">Proposed as the parent of dpv:ProtectionOfCommercialInterest.</skos:scopeNote>
-        <skos:broader rdf:resource="https://w3id.org/dpv#Purpose"/>
-        <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#dpv-ProtectionOfCommercialInterest -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-ProtectionOfCommercialInterest">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Protection Of Commercial Interest</skos:prefLabel>
-        <skos:notation>dpv-ProtectionOfCommercialInterest</skos:notation>
-        <skos:definition xml:lang="en">Processing carried out to protect the commercial interests of an organisation, such as trade secrets or business confidentiality.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#dpv-CommercialBenefit"/>
-        <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#dpv-ProtectionOfPublicInterest -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-ProtectionOfPublicInterest">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Protection Of Public Interest</skos:prefLabel>
-        <skos:notation>dpv-ProtectionOfPublicInterest</skos:notation>
-        <skos:definition xml:lang="en">Processing carried out to protect an interest of the public at large.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#PublicBenefit"/>
-        <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#dpv-ProtectionOfOperationalSecurity -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-ProtectionOfOperationalSecurity">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Protection Of Operational Security</skos:prefLabel>
-        <skos:notation>dpv-ProtectionOfOperationalSecurity</skos:notation>
-        <skos:definition xml:lang="en">Processing carried out to protect the security of an organisation's operations, systems or premises.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#Purpose"/>
-        <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#dpv-AffectedEntity -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-AffectedEntity">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Affected Entity</skos:prefLabel>
-        <skos:notation>dpv-AffectedEntity</skos:notation>
-        <skos:definition xml:lang="en">An entity, such as a natural person, group or organisation, that is affected by the impacts of processing or of the use of a technology.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#Entity"/>
-        <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- 
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // FRIA Process Concepts
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessity -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessity">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Necessity</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIANecessity</skos:notation>
-        <skos:definition xml:lang="en">Whether a FRIA is required for a given deployment of an AI system, as determined under AI Act Article 27(1).</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#FRIA"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(1)</skos:note>
-        <skos:editorialNote xml:lang="en">Overlaps with eu-aiact:FRIANecessityAssessment, which has the same parent; confirm whether both are needed.</skos:editorialNote>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityAssessment -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityAssessment">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Necessity Assessment</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIANecessityAssessment</skos:notation>
-        <skos:definition xml:lang="en">A process extending eu-aiact:FRIA that represents the step in which an organisation assesses whether it is necessary to conduct a FRIA, as required under AI Act Article 27(1). Associated with a FRIA using dpv:hasAssessment.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#FRIA"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(1)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAProcedure -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAProcedure">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Procedure</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIAProcedure</skos:notation>
-        <skos:definition xml:lang="en">A process extending eu-aiact:FRIA that represents the activity of carrying out the FRIA itself, including collection and documentation of all required inputs as per AI Act Article 27(1). Associated with a FRIA using dpv:hasAssessment.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#FRIA"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(1)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAOutcome -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAOutcome">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Outcome</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIAOutcome</skos:notation>
-        <skos:definition xml:lang="en">A process extending eu-aiact:FRIA that represents the step of determining the result of the FRIA procedure, specifically whether the use of the AI system produces an impact on fundamental rights, as stated in AI Act Article 27(1). Associated with a FRIA using dpv:hasAssessment.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#FRIA"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(1)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotification -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotification">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Notification</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIANotification</skos:notation>
-        <skos:definition xml:lang="en">The step of notifying the market surveillance authority of the results of the FRIA, including the submission of the filled-out template.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#FRIA"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(3)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAUpdateStatus -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAUpdateStatus">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Update Status</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIAUpdateStatus</skos:notation>
-        <skos:definition xml:lang="en">Status reflecting the deployers need to update the information in the FRIA if any elements listed in Art. 27(1) have changed or are no longer up to date.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#FRIA"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(2)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAUpdatePending -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAUpdatePending">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Update Pending</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIAUpdatePending</skos:notation>
-        <skos:definition xml:lang="en">Status reflecting a review is still pending and waiting to been carried out by the deployer if any elements listed in Art. 27(1) have changed or are no longer up to date.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAUpdateStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(2)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAUpdateComplete -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAUpdateComplete">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Update Complete</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIAUpdateComplete</skos:notation>
-        <skos:definition xml:lang="en">Status reflecting a review has been carried out by the deployer if any elements listed in Art. 27(1) have changed or are no longer up to date.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAUpdateStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(2)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ImpactAssessmentReuse -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ImpactAssessmentReuse">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Impact Assessment Reuse</skos:prefLabel>
-        <skos:notation>eu-aiact-ImpactAssessmentReuse</skos:notation>
-        <skos:definition xml:lang="en">The reuse of an existing and previously conducted impact assessment as input in a FRIA.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#FRIA"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(2)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ReuseOfExistingFRIA -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ReuseOfExistingFRIA">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Existing FRIA</skos:prefLabel>
-        <skos:notation>eu-aiact-ExistingFRIA</skos:notation>
-        <skos:definition xml:lang="en">A previously conducted FRIA, or an existing impact assessment carried out by the provider, on which a deployer may rely in similar cases.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ImpactAssessmentReuse"/>
-        <skos:related rdf:resource="https://w3id.org/dpv#hasReuseCompatibility"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(2)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ExistingDPIAInput -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ExistingDPIAInput">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Existing DPIA Input</skos:prefLabel>
-        <skos:notation>eu-aiact-ExistingDPIAInput</skos:notation>
-        <skos:definition xml:lang="en">A DPIA conducted under GDPR Article 35 through which some FRIA obligations are already met, and which can be used as input in a FRIA.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ImpactAssessmentReuse"/>
-        <skos:related rdf:resource="https://w3id.org/dpv#hasReuseCompatibility"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(4)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- 
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // FRIA Necessity Concepts
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityStatus -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityStatus">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Necessity Status</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIANecessityStatus</skos:notation>
-        <skos:definition xml:lang="en">A status associated with eu-aiact:FRIANecessityAssessment (via dpv:hasStatus) that represents the specific outcome of the necessity assessment process.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#AuditStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIARequired -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIARequired">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Required</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIARequired</skos:notation>
-        <skos:definition xml:lang="en">A FRIA necessity status indicating that the organisation is required to conduct a FRIA.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotRequired -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotRequired">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Not Required</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIANotRequired</skos:notation>
-        <skos:definition xml:lang="en">A FRIA necessity status indicating that the organisation is not required to conduct a FRIA.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAExempt -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAExempt">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Exempt</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIAExempt</skos:notation>
-        <skos:definition xml:lang="en">A FRIA necessity status indicating that a FRIA is not required because an exemption applies, such as for high-risk AI systems intended to be used in the area listed in point 2 of Annex III.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(1)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityDetermination -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityDetermination">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Necessity Determination</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIANecessityDetermination</skos:notation>
-        <skos:definition xml:lang="en">The basis on which the necessity of a FRIA is determined, such as the risk classification of the AI system or the applicability of an exemption.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAExemptions -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAExemptions">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Exemptions</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIAExemptions</skos:notation>
-        <skos:definition xml:lang="en">A determination of whether an exemption from the FRIA obligation applies to the deployment of the AI system.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityDetermination"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(1)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-Exempt -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-Exempt">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">AI System Exempt</skos:prefLabel>
-        <skos:notation>eu-aiact-Exempt</skos:notation>
-        <skos:definition xml:lang="en">A determination that the deployment of the AI system is exempt from the FRIA obligation.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAExemptions"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-NotExempt -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-NotExempt">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">AI System Not Exempt</skos:prefLabel>
-        <skos:notation>eu-aiact-NotExempt</skos:notation>
-        <skos:definition xml:lang="en">A determination that no exemption from the FRIA obligation applies to the deployment of the AI system.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAExemptions"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- 
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // FRIA Outcome, Consultation and Risk Concepts
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAOutcomeStatus -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAOutcomeStatus">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Outcome Status</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIAOutcomeStatus</skos:notation>
-        <skos:definition xml:lang="en">A status associated with eu-aiact:FRIAOutcome (via dpv:hasStatus) that represents the specific result determined at the conclusion of the FRIA procedure.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#AuditStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAPermitsDeployment -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAPermitsDeployment">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Permits Deployment</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIAPermitsDeployment</skos:notation>
-        <skos:definition xml:lang="en">A FRIA outcome status indicating that the deployment of the AI system may proceed.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAOutcomeStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAProhibitsDeployment -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAProhibitsDeployment">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Prohibits Deployment</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIAProhibitsDeployment</skos:notation>
-        <skos:definition xml:lang="en">A FRIA outcome status indicating that the AI system should not be deployed because of the identified impacts on fundamental rights.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAOutcomeStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIARequiresConsultation -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIARequiresConsultation">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Requires Consultation</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIARequiresConsultation</skos:notation>
-        <skos:definition xml:lang="en">A FRIA outcome status indicating that consultation is required before a decision on deployment can be taken.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAOutcomeStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ConsultationWithAffectedEntities -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ConsultationWithAffectedEntities">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Consultation with Affected Entities</skos:prefLabel>
-        <skos:notation>eu-aiact-ConsultationWithAffectedEntities</skos:notation>
-        <skos:definition xml:lang="en">Consultation with the natural persons, groups or other entities likely to be affected by the use of the AI system, or with their representatives.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#Consultation"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ConsultationWithProvider -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ConsultationWithProvider">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Consultation with Provider</skos:prefLabel>
-        <skos:notation>eu-aiact-ConsultationWithProvider</skos:notation>
-        <skos:definition xml:lang="en">Consultation with the provider of the AI system, for example regarding the information provided under Article 13 or existing impact assessments.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#Consultation"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ConsultationWithMarketSurveillanceAuthority -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ConsultationWithMarketSurveillanceAuthority">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Consultation with Market Surveillance Authority</skos:prefLabel>
-        <skos:notation>eu-aiact-ConsultationWithMarketSurveillanceAuthority</skos:notation>
-        <skos:definition xml:lang="en">Consultation with the market surveillance authority competent for the AI system.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#Consultation"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIARiskStatus -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIARiskStatus">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Risk Status</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIARiskStatus</skos:notation>
-        <skos:definition xml:lang="en">A status representing the level of risk to fundamental rights indicated by a FRIA.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#AuditStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAIndicatesHighRisk -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAIndicatesHighRisk">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Indicates High Risk</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIAIndicatesHighRisk</skos:notation>
-        <skos:definition xml:lang="en">A FRIA risk status indicating a high risk to fundamental rights.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIARiskStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAIndicatesLowRisk -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAIndicatesLowRisk">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Indicates Low Risk</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIAIndicatesLowRisk</skos:notation>
-        <skos:definition xml:lang="en">A FRIA risk status indicating a low risk to fundamental rights.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIARiskStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAIndicatesNoRisk -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAIndicatesNoRisk">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Indicates No Risk</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIAIndicatesNoRisk</skos:notation>
-        <skos:definition xml:lang="en">A FRIA risk status indicating no identified risk to fundamental rights.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIARiskStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- 
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // FRIA Notification Concepts
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotificationStatus -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotificationStatus">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Notification Status</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIANotificationStatus</skos:notation>
-        <skos:definition xml:lang="en">A status associated with eu-aiact:FRIANotification (via dpv:hasStatus) that represents the state of the notification obligation and its fulfilment.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotification"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:editorialNote xml:lang="en">The other status concepts in this index descend from dpv:AuditStatus; the source table gives eu-aiact:FRIANotification (a process) as the parent here.</skos:editorialNote>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotificationSent -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotificationSent">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Notification Sent</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIANotificationSent</skos:notation>
-        <skos:definition xml:lang="en">A FRIA notification status indicating that the FRIA notification has been sent to the relevant market surveillance authority.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotificationStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotificationPending -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotificationPending">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Notification Pending</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIANotificationPending</skos:notation>
-        <skos:definition xml:lang="en">A FRIA notification status indicating that a notification has been identified as needed but has not been sent.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotificationStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAMarketSurveillanceAuthorityNotified -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAMarketSurveillanceAuthorityNotified">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Market Surveillance Authority Notified</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIAMarketSurveillanceAuthorityNotified</skos:notation>
-        <skos:definition xml:lang="en">Indication that the market surveillance authority has been notified of the results of the FRIA.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotification"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(3)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAObligationtoNotify -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAObligationtoNotify">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Obligation to Notify</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIAObligationtoNotify</skos:notation>
-        <skos:definition xml:lang="en">The obligation of the deployer to notify the market surveillance authority of the results of the FRIA once it has been performed.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotification"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(3)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-A46-Notification-Exemptions -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-A46-Notification-Exemptions">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Art 46 Notification Exemptions</skos:prefLabel>
-        <skos:notation>eu-aiact-A46-Notification-Exemptions</skos:notation>
-        <skos:definition xml:lang="en">The exemption from the obligation to notify the market surveillance authority that applies in the cases referred to in AI Act Article 46(1).</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotification"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(3), Art. 46(1)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- 
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // Deployer and Deployment Context Concepts
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-PublicLawGovernedDeployer -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-PublicLawGovernedDeployer">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Public Law Governed Deployer</skos:prefLabel>
-        <skos:notation>eu-aiact-PublicLawGovernedDeployer</skos:notation>
-        <skos:definition xml:lang="en">A deployer that is a body governed by public law.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#AIDeployer"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(1)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-PublicServiceProvidingPrivateEntityDeployer -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-PublicServiceProvidingPrivateEntityDeployer">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Public Service Providing Private Entity Deployer</skos:prefLabel>
-        <skos:notation>eu-aiact-PublicServiceProvidingPrivateEntityDeployer</skos:notation>
-        <skos:definition xml:lang="en">A deployer that is a private entity providing public services.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#AIDeployer"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(1)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ProcessDescription -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ProcessDescription">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Process Description</skos:prefLabel>
-        <skos:notation>eu-aiact-ProcessDescription</skos:notation>
-        <skos:definition xml:lang="en">A description of the deployer's processes in which the high-risk AI system will be used in line with its intended purpose.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#Context"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(1)(a)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-PeriodOfUse -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-PeriodOfUse">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Period Of Use</skos:prefLabel>
-        <skos:notation>eu-aiact-PeriodOfUse</skos:notation>
-        <skos:definition xml:lang="en">The period of time within which the high-risk AI system is intended to be used.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#Technology"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(1)(b)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FrequencyOfUse -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FrequencyOfUse">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Frequency Of Use</skos:prefLabel>
-        <skos:notation>eu-aiact-FrequencyOfUse</skos:notation>
-        <skos:definition xml:lang="en">The frequency with which the high-risk AI system is intended to be used.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#Technology"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(1)(b)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#ai-AISubject -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#ai-AISubject">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">AI Subject</skos:prefLabel>
-        <skos:notation>ai-AISubject</skos:notation>
-        <skos:definition xml:lang="en">A natural person or group of persons that is subject to, or affected by, the use of an AI system.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv/ai#AI"/>
-        <skos:note xml:lang="en">Proposed for: DPV AI extension (ai)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(1)(c)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#ai-NaturalPersonCategorySubjects -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#ai-NaturalPersonCategorySubjects">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Natural Person Category Subjects</skos:prefLabel>
-        <skos:notation>ai-NaturalPersonCategorySubjects</skos:notation>
-        <skos:definition xml:lang="en">The categories of natural persons and groups likely to be affected by the use of an AI system in a specific context.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv/ai#AI"/>
-        <skos:note xml:lang="en">Proposed for: DPV AI extension (ai)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(1)(c)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-InternalGovernanceMeasures -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-InternalGovernanceMeasures">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Internal Governance Measures</skos:prefLabel>
-        <skos:notation>eu-aiact-InternalGovernanceMeasures</skos:notation>
-        <skos:definition xml:lang="en">Arrangements for internal governance to be taken by the deployer in the case of the materialisation of risks to fundamental rights.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#AIGovernance"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(1)(f)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ComplaintMechanism -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ComplaintMechanism">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Complaint Mechanism</skos:prefLabel>
-        <skos:notation>eu-aiact-ComplaintMechanism</skos:notation>
-        <skos:definition xml:lang="en">A complaint mechanism to be used by the deployer in the case of the materialisation of risks to fundamental rights.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#AIGovernance"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(1)(f)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- 
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // Fundamental Rights Concepts
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-rights-FundamentalRightsEngagement -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-rights-FundamentalRightsEngagement">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Fundamental Rights Engagement</skos:prefLabel>
-        <skos:notation>eu-rights-FundamentalRightsEngagement</skos:notation>
-        <skos:definition xml:lang="en">The rights that the specific use of an AI system engages with. E.g. in terms of impact, promotion, interference or limiting of fundamental rights.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv/rights/eu#EUFundamentalRightsImpact"/>
-        <skos:note xml:lang="en">Proposed for: eu-rights</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-rights-AffectedRight -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-rights-AffectedRight">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Affected Right</skos:prefLabel>
-        <skos:notation>eu-rights-AffectedRight</skos:notation>
-        <skos:definition xml:lang="en">A specific identified fundamental right that is affected by the use of an AI system.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv/rights/eu#EUFundamentalRightsImpact"/>
-        <skos:note xml:lang="en">Proposed for: eu-rights</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- 
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // FRIA Templates and Tools
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIATemplate -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIATemplate">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">FRIA Template</skos:prefLabel>
-        <skos:notation>eu-aiact-FRIATemplate</skos:notation>
-        <skos:definition xml:lang="en">The template for a questionnaire developed by the AI Office to facilitate deployers in complying with their FRIA obligations.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#FRIA"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(5)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-RightsQuestionnaire -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-RightsQuestionnaire">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Rights Questionnaire</skos:prefLabel>
-        <skos:notation>eu-aiact-RightsQuestionnaire</skos:notation>
-        <skos:definition xml:lang="en">A questionnaire through which a deployer documents its assessment of impacts on fundamental rights, based on the template provided by the AI Office.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIATemplate"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(5)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-AutomatedTool -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-AutomatedTool">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Automated Tool</skos:prefLabel>
-        <skos:notation>eu-aiact-AutomatedTool</skos:notation>
-        <skos:definition xml:lang="en">An automated tool through which the FRIA questionnaire template may be provided and completed.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIATemplate"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(5)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- 
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // Properties
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-hasRiskChangeCategory -->
-
-    <rdf:Property rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-hasRiskChangeCategory">
-        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">has risk change category</skos:prefLabel>
-        <skos:notation>eu-gdpr-hasRiskChangeCategory</skos:notation>
-        <skos:definition xml:lang="en">Indicates the category of change in risk associated with processing or with a DPIA.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#hasContext"/>
-        <skos:note xml:lang="en">Range: https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-RiskChangeCategory</skos:note>
-        <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
-        <skos:note xml:lang="en">Source: GDPR Art. 35(11)</skos:note>
-    </rdf:Property>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-hasChangeDescription -->
-
-    <rdf:Property rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-hasChangeDescription">
-        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">has change description</skos:prefLabel>
-        <skos:notation>eu-gdpr-hasChangeDescription</skos:notation>
-        <skos:definition xml:lang="en">Provides a description of a change in the processing or its risk that is relevant to a DPIA review.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#hasContext"/>
-        <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
-        <skos:note xml:lang="en">Source: GDPR Art. 35(11)</skos:note>
-    </rdf:Property>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#usesDocumentation -->
-
-    <rdf:Property rdf:about="https://tyttikatariina.github.io/IMPACTO/#usesDocumentation">
-        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">uses documentation</skos:prefLabel>
-        <skos:notation>usesDocumentation</skos:notation>
-        <skos:definition xml:lang="en">Indicates documentation used when carrying out an impact assessment, such as a previous DPIA from the provider or the AI Office FRIA template or tool.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#hasContext"/>
-        <skos:related rdf:resource="https://w3id.org/dpv/tech#hasDocumentation"/>
-        <skos:note xml:lang="en">Range: https://w3id.org/dpv/tech#Documentation</skos:note>
-        <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 26(9)</skos:note>
-    </rdf:Property>
+        <skos:prefLabel xml:lang="en">DPIA Exemption</skos:prefLabel>
+      </skos:Concept>
+    </skos:broader>
+    <skos:definition xml:lang="en">The specific DPIA exemption in Article 35 of the GDPR which states that if processing under Article 6(1)(c) or (e) is goverened by Union or MemberState law and a DPIA was already conducted as part o a general impact assesment, a further DPIA is not required unless the Member State considers one necessary before processing.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-DPIAExemptionA35</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:prefLabel xml:lang="en">DPIA Exemption A35</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ConsultationWithMarketSurveillanceAuthority">
+    <skos:broader rdf:resource="https://w3id.org/dpv#Consultation"/>
+    <skos:definition xml:lang="en">Consultation with the market surveillance authority competent for the AI system.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-ConsultationWithMarketSurveillanceAuthority</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:prefLabel xml:lang="en">Consultation with Market Surveillance Authority</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-Task">
+    <skos:broader rdf:resource="https://w3id.org/dpv#Process"/>
+    <skos:definition xml:lang="en">A task performed by the deployer when using the system, as a sub-step of a process.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-Task</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Tasks</skos:note>
+    <skos:prefLabel xml:lang="en">Task</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIARequired">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityStatus"/>
+    <skos:definition xml:lang="en">A FRIA necessity status indicating that the organisation is required to conduct a FRIA.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIARequired</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Required</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-HumanOversightCompetence">
+    <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/aiact#DeployerHumanOversightMeasure"/>
+    <skos:definition xml:lang="en">The competence that human overseers need to oversee the system.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-HumanOversightCompetence</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:note xml:lang="en">Source: FRIA template: Human oversight competence (text box)</skos:note>
+    <skos:prefLabel xml:lang="en">Human Oversight Competence</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-ControllerDataSubjectRelationship">
+    <skos:broader rdf:resource="https://w3id.org/dpv#ProcessingContext"/>
+    <skos:definition xml:lang="en">The relationship between the controller and the data subjects, such as customer or employee.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-ControllerDataSubjectRelationship</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: DPIA template: Status of the controller's relationship with data subjects</skos:note>
+    <skos:prefLabel xml:lang="en">Controller Data Subject Relationship</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-DataSubjectBehaviourMonitoring">
+    <skos:broader rdf:resource="https://w3id.org/dpv#Purpose"/>
+    <skos:definition xml:lang="en">Processing related to the monitoring of the behaviour of data subjects, as far as that behaviour takes place within the Union.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>dpv-DataSubjectBehaviourMonitoring</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+    <skos:note xml:lang="en">Source: GDPR Art. 3(2)(b)</skos:note>
+    <skos:prefLabel xml:lang="en">Data Subject Behaviour Monitoring</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAIndicatesNoRisk">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIARiskStatus"/>
+    <skos:definition xml:lang="en">A FRIA risk status indicating no identified risk to fundamental rights.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIAIndicatesNoRisk</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Indicates No Risk</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityDetermination">
+    <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityStatus"/>
+    <skos:definition xml:lang="en">The basis on which the necessity of a FRIA is determined, such as the risk classification of the AI system or the applicability of an exemption.</skos:definition>
+    <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+    <skos:notation>eu-aiact-FRIANecessityDetermination</skos:notation>
+    <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
+    <skos:prefLabel xml:lang="en">FRIA Necessity Determination</skos:prefLabel>
+  </skos:Concept>
+  <rdfs:Class rdf:about="http://www.w3.org/2004/02/skos/core#Concept"/>
+  <rdfs:Class rdf:about="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
 </rdf:RDF>
