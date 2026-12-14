@@ -1,0 +1,367 @@
+# EX5: teaching allocation and staff evaluation (fictional record)
+#
+# Structure follows the EDPB DPIA template (version 1.0) and the AI Office draft
+# FRIA template under AI Act Art. 27(5). The FRIA procedure node and the risk
+# node use the names in the EX5 listing in the paper.
+#
+# All organisations, people and addresses are fictional (example.org).
+
+@prefix ex:         <https://example.org/impacto-records#> .
+@prefix impacto:    <https://tyttikatariina.github.io/IMPACTO/#> .
+@prefix dpv:        <https://w3id.org/dpv#> .
+@prefix pd:         <https://w3id.org/dpv/pd#> .
+@prefix tech:       <https://w3id.org/dpv/tech#> .
+@prefix ai:         <https://w3id.org/dpv/ai#> .
+@prefix loc:        <https://w3id.org/dpv/loc#> .
+@prefix eu-gdpr:    <https://w3id.org/dpv/legal/eu/gdpr#> .
+@prefix eu-aiact:   <https://w3id.org/dpv/legal/eu/aiact#> .
+@prefix fi:         <https://w3id.org/dpv/legal/fi#> .
+@prefix dct:        <http://purl.org/dc/terms/> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+
+###############################################################################
+# Assessment, necessity and organisations
+###############################################################################
+
+ex:EX5 a dpv:ImpactAssessment ;
+    rdfs:label "EX5: teaching allocation and staff evaluation at a public university (fictional)"@en ;
+    dct:description "Helsinki Hills University uses an AI system to allocate teaching duties and to produce workload and performance indicators for staff. The DPIA is required because the processing evaluates staff and uses innovative analysis. The FRIA is required because the university is a body governed by public law, and the system is in Annex III point 4(b)."@en ;
+    dpv:hasProcess ex:EX5-Processing ;
+    dpv:hasAssessment ex:EX5-DPIANecessity, ex:EX5-FRIANecessity, ex:EX5-DPIA, ex:EX5-FRIAProcedure ;
+    dpv:hasResponsibleEntity ex:HelsinkiHillsUniversity .
+
+ex:EX5-DPIANecessity a eu-gdpr:DPIANecessityAssessment ;
+    dpv:hasStatus eu-gdpr:DPIARequired ;
+    dpv:hasJustification fi:C14a, fi:C37a, eu-gdpr:C9 ;
+    dpv:hasJurisdiction loc:FI ;
+    dpv:hasResponsibleEntity ex:HelsinkiHillsUniversity .
+
+ex:EX5-FRIANecessity a impacto:eu-aiact-FRIANecessityAssessment ;
+    dpv:hasStatus impacto:eu-aiact-FRIARequired ;
+    dpv:hasJustification eu-aiact:HighRiskAISystem-AnnexIII-4-b ;
+    dpv:hasJurisdiction loc:EU, loc:FI ;
+    dpv:hasResponsibleEntity ex:HelsinkiHillsUniversity .
+
+ex:HelsinkiHillsUniversity a dpv:Organisation, eu-aiact:AIDeployer, impacto:eu-aiact-PublicLawGovernedDeployer ;
+    rdfs:label "Helsinki Hills University (fictional), Finland, body governed by public law"@en .
+
+ex:EduAI a dpv:Organisation ;
+    rdfs:label "EduAI Oy (fictional), provider and processor under an Art. 28 agreement"@en .
+
+ex:EX5-Processing a dpv:Process ;
+    rdfs:label "Teaching allocation and staff workload analytics"@en ;
+    dpv:hasProcessingScale dpv:LargeScaleProcessing ;
+    dpv:hasProcessing eu-gdpr:Profiling, dpv:Analyse ;
+    dpv:hasPurpose dpv:HumanResourceManagement .
+
+ex:EX5-System a ai:AISystem ;
+    rdfs:label "TALLY workload model v2 (fictional)"@en ;
+    dct:creator ex:EduAI ;
+    tech:hasDeployer ex:HelsinkiHillsUniversity ;
+    dpv:hasPurpose dpv:HumanResourceManagement .
+
+###############################################################################
+# DPIA (EDPB template, sections 0 to 6)
+###############################################################################
+
+ex:EX5-DPIA a impacto:eu-gdpr-DPIAProcess, impacto:eu-aiact-ExistingDPIAInput ;
+    # 0.3 Name of the processing
+    rdfs:label "DPIA: TALLY teaching allocation and staff workload analytics (EX5)"@en ;
+    # 0.1 Controller
+    dpv:hasDataController ex:HelsinkiHillsUniversity ;
+    dpv:hasResponsibleEntity ex:HelsinkiHillsUniversity ;
+    # 0.2 Processors
+    dpv:hasDataProcessor ex:EduAI ;
+    # 0.4 Planning
+    dct:available "2027-08-01"^^xsd:date ;
+    # 0.5 DPIA technical sheet
+    dpv:hasJustification fi:C14a, fi:C37a, eu-gdpr:C9 ;
+    dct:issued "2026-12-11"^^xsd:date ;
+    dct:modified "2026-12-11"^^xsd:date ;
+    dct:dateAccepted "2026-12-13"^^xsd:date ;
+    dct:accessRights "Restricted to the university; summary available to staff representatives"@en ;
+    dct:hasPart ex:EX5-DPIA-0, ex:EX5-DPIA-1, ex:EX5-DPIA-2, ex:EX5-DPIA-3,
+                ex:EX5-DPIA-4, ex:EX5-DPIA-5, ex:EX5-DPIA-6 .
+
+ex:EX5-DPIA-0 a impacto:dpv-VersionLog ;
+    rdfs:label "0.5 Version log"@en ;
+    dct:description "v1.0 (2026-09-15): initial draft. v1.1 (2026-10-20): disability and gender parity testing added. v2.0 (2026-12-11): absence data excluded from the model; residual risk R1 re-rated after staff representative consultation."@en .
+
+ex:EX5-DPIA-0-team a impacto:dpv-DPIATeam ;
+    rdfs:label "0.5 Team involved in the DPIA"@en ;
+    dct:description "Data Protection Officer (advice and sign-off); Vice-Rector for Academic Affairs (owner); Head of HR Analytics; Information Security Officer; staff representative (consulted); EduAI Oy engineers (input only)."@en .
+
+ex:EX5-DPIA-0-scope a impacto:eu-gdpr-DPIAScope ;
+    rdfs:label "0.5 Scope of this DPIA"@en ;
+    dct:description "In scope: teaching allocation for all academic staff and the workload indicators used in the annual staff review. Out of scope: research grant decisions and student admissions, which have separate assessments."@en .
+
+ex:EX5-DPIA-0-expiry a impacto:eu-gdpr-DPIAExpirationCondition ;
+    rdfs:label "0.4 Expiration condition"@en ;
+    dct:description "The DPIA is reviewed at the end of the first academic year (2027-2028), and earlier if the model, the features or the staff agreement changes."@en .
+
+ex:EX5-DPIA-1 a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "1 Systematic description of the processing"@en ;
+    dpv:hasPersonalData pd:Professional, pd:Behavioural, pd:MedicalHealth, dpv:SpecialCategoryPersonalData ;
+    dpv:hasPurpose dpv:HumanResourceManagement ;
+    dct:description "1.1.a Processed personal data: contract type, position and FTE; teaching history and course load; research output records; anonymised student feedback ratings on teaching (behavioural data about staff). Special category data: voluntary equality monitoring answers on disability (health data), used only for aggregated fairness testing with consent. Absence and sick-leave data are excluded from the system (measure M3). 1.1.b Purposes: allocating teaching duties fairly, and producing workload indicators for the annual staff review. 1.1.c Secondary use: none. The aggregated fairness test results are kept for audit. 1.1.d Nature: automated allocation proposals and indicators, with human decisions. Scope: about 450 academic staff. Context: employees in a public body; the staff relationship is a dependent one, so the power imbalance is a risk. No cross-border processing; no transfer outside the EEA."@en .
+
+ex:EX5-DPIA-1-functional a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "1.2 and 1.3 Functional description and means of processing"@en ;
+    dct:description "1.2 Phases: collection (HR system and student feedback export); use (monthly allocation proposal and indicators); storage (2-year rolling window); sharing (indicators to department heads only); deletion (automated at the end of the window). 1.3 Means: the model is hosted by EduAI Oy in an EU region; access is by the HR Analytics team through the university's single sign-on; decisions are recorded by the department head."@en .
+
+ex:EX5-DPIA-1-codes a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "1.4 Compliance with approved codes of conduct"@en ;
+    dct:description "No approved code of conduct applies. Compliance is not required."@en .
+
+ex:EX5-DPIA-2 a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "2 Analysis of the processing"@en ;
+    dpv:hasLegalBasis eu-gdpr:A6-1-b ;
+    dct:description "2.1.a Legal basis: Art. 6(1)(b), the staff employment contract, for allocation and workload indicators. The controller is also considering Art. 6(1)(e), a task in the public interest; this is to be confirmed by the university's legal office. 2.1.b Reasons to lift the prohibition for disability data: Art. 9(2)(a), explicit consent, for voluntary equality monitoring. Consent is not a condition of employment, and staff may refuse without consequence. The data are used only for aggregated parity testing (M4). 2.2 Minimisation: absence and sick-leave data are excluded (M3). Retention: rolling 2-year window. Data quality: teaching loads are checked by department heads before each allocation round."@en ;
+    dct:hasPart ex:EX5-M1, ex:EX5-M2, ex:EX5-M3, ex:EX5-M4, ex:EX5-M5, ex:EX5-M6, ex:EX5-M7 .
+
+ex:EX5-DPIA-3 a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "3 Necessity and proportionality"@en ;
+    dct:description "3.1 Impacts: unequal workload for staff with caring duties or disabilities; evaluation decisions that staff cannot understand; disclosure of performance data. 3.2 Necessity: allocating teaching fairly needs a consistent view of current loads. Manual allocation was considered; it is kept as the decision route, but the model supplies the comparison that manual allocation lacks. 3.3 Proportionality: the benefit (fairer, more transparent allocation) is set against the impacts, which the measures reduce, mainly by excluding health data and by keeping humans in the decision."@en .
+
+ex:EX5-DPIA-4 a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "4 Risk assessment and management"@en ;
+    dct:description "4.1.b Method: likelihood and severity on Low, Medium and High, with the combined level from a 3 by 3 matrix. 4.1.c Inherent risk: risks R1 to R4 below. 4.2 Action plan: measures M1 to M7. 4.2.b Residual risk: R1 Medium (workload disparity remains for some staff), R2 Low, R3 Low, R4 Low. 4.2.c Plan: parity test each semester; first review at the end of the first academic year; staff representative review each year."@en ;
+    dct:hasPart ex:EX5-R1, ex:EX5-R2, ex:EX5-R3, ex:EX5-R4 .
+
+ex:EX5-R1 a impacto:risk-FundamentalRightsHarm ;
+    rdfs:label "R1 Unequal workload allocation for staff with caring duties or disabilities"@en ;
+    dct:description "Threat: the allocation model systematically gives more load to some groups. Impact: unequal working conditions and possible detriment in the annual review."@en ;
+    dpv:hasLikelihood "Medium" ;
+    dpv:hasSeverity "High" ;
+    dpv:hasRiskLevel "High" ;
+    dpv:hasResidualRisk "Medium" ;
+    dpv:isMitigatedByMeasure ex:EX5-M4, ex:EX5-M5, ex:EX5-M6 .
+
+ex:EX5-R2 a impacto:risk-Malfunction ;
+    rdfs:label "R2 Model misreads teaching load"@en ;
+    dct:description "Threat: course load is counted wrongly, for example for joint modules. Impact: an incorrect workload indicator in the annual review."@en ;
+    dpv:hasLikelihood "Medium" ;
+    dpv:hasSeverity "Medium" ;
+    dpv:hasRiskLevel "Medium" ;
+    dpv:hasResidualRisk "Low" ;
+    dpv:isMitigatedByMeasure ex:EX5-M2 .
+
+ex:EX5-R3 a impacto:risk-DataConfidentialityThreat ;
+    rdfs:label "R3 Unauthorised access to performance and feedback data"@en ;
+    dct:description "Threat: access to individual indicators or student feedback by people without a need to know. Impact: loss of confidentiality and reputational harm to staff."@en ;
+    dpv:hasLikelihood "Low" ;
+    dpv:hasSeverity "High" ;
+    dpv:hasRiskLevel "Medium" ;
+    dpv:hasResidualRisk "Low" ;
+    dpv:isMitigatedByMeasure ex:EX5-M1 .
+
+ex:EX5-R4 a impacto:risk-DeviationFromDesign ;
+    rdfs:label "R4 Scores used in contract or disciplinary decisions beyond their purpose"@en ;
+    dct:description "Threat: the indicators are used for promotion, contract renewal or discipline, which the design does not allow. Impact: decisions made on indicators that were not designed for them."@en ;
+    dpv:hasLikelihood "Medium" ;
+    dpv:hasSeverity "High" ;
+    dpv:hasRiskLevel "High" ;
+    dpv:hasResidualRisk "Low" ;
+    dpv:isMitigatedByMeasure ex:EX5-M5 .
+
+ex:EX5-M1 a dpv:TechnicalOrganisationalMeasure ;
+    rdfs:label "M1 Access restriction and logging"@en ;
+    dct:description "Indicators are visible only to the staff member, their head of department and HR Analytics. All access is logged and reviewed each term."@en ;
+    dpv:hasStatus "Implemented" .
+
+ex:EX5-M2 a dpv:TechnicalOrganisationalMeasure ;
+    rdfs:label "M2 Teaching load check before each round"@en ;
+    dct:description "Department heads check each allocation proposal against the course records before it is used."@en ;
+    dpv:hasStatus "Implemented" .
+
+ex:EX5-M3 a dpv:TechnicalOrganisationalMeasure ;
+    rdfs:label "M3 Exclusion of absence and health data"@en ;
+    dct:description "Sick leave, absence and health data are removed from the model features. Disability data is held separately and not available to the model."@en ;
+    dpv:hasStatus "Implemented" .
+
+ex:EX5-M4 a dpv:OrganisationalMeasure ;
+    rdfs:label "M4 Parity testing each semester"@en ;
+    dct:description "Allocated load is compared across gender and disability groups (aggregated, using consented data) each semester. A gap beyond the threshold in the model documentation triggers a review of the allocation."@en ;
+    dpv:hasStatus "Implemented" .
+
+ex:EX5-M5 a dpv:LegalMeasure ;
+    rdfs:label "M5 Purpose limitation in the works agreement"@en ;
+    dct:description "A works agreement with the staff representative council limits the use of indicators to allocation and the annual review. Use in contract, promotion or disciplinary decisions is prohibited and is reviewed each year."@en ;
+    dpv:hasStatus "Partially implemented" .
+
+ex:EX5-M6 a dpv:OrganisationalMeasure ;
+    rdfs:label "M6 Human decision on all employment consequences"@en ;
+    dct:description "No employment decision is made by the system. Department heads make all allocation and review decisions after considering the indicators and the staff member's own account."@en ;
+    dpv:hasStatus "Implemented" .
+
+ex:EX5-M7 a impacto:dpv-InformationProvisionMeasure ;
+    rdfs:label "M7 Information and training for staff and managers"@en ;
+    dct:description "Staff receive a notice on the indicators and their use. Managers complete training on the model's limits and on AI literacy (Art. 4 AI Act)."@en ;
+    dpv:hasStatus "Planned" .
+
+ex:EX5-DPIA-5 a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "5 Involvement of interested parties"@en ;
+    dct:description "5.1 DPO advice: the DPO required parity testing and the exclusion of absence data before any use (both adopted in v2.0). 5.2 Data subjects: the staff representative council reviewed the draft and asked for a works agreement, which is now measure M5. The council's conditions are reflected in the decision."@en ;
+    dct:hasPart ex:EX5-DPO-advice, ex:EX5-StaffViews .
+
+ex:EX5-DPO-advice a dpv:ConsultationWithDPO ;
+    rdfs:label "DPO advice"@en ;
+    dct:description "Parity testing and exclusion of absence data are release conditions. The DPO accepts the residual risk R1 only with a yearly review by the staff representative council."@en .
+
+ex:EX5-StaffViews a dpv:ConsultationWithDataSubjectRepresentative ;
+    rdfs:label "Staff representative council"@en ;
+    dct:description "The council asked for a binding works agreement (M5), a right to see the indicators used, and a review each year. All three requests are accepted."@en .
+
+ex:EX5-DPIA-6 a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "6 Conclusion and decision"@en ;
+    dpv:hasStatus eu-gdpr:DPIAOutcomeRisksMitigated ;
+    dct:description "CONDITIONALLY APPROVED. The processing may proceed only after the conditions below are met. Condition 1: the works agreement (M5) is signed before the first allocation round. Condition 2: the first parity test (M4) is passed before use. Condition 3: the DPIA is reviewed at the end of the first academic year with the staff representative council. The residual risk R1 is Medium and is accepted on these conditions."@en .
+
+###############################################################################
+# FRIA (AI Office draft template, sections 1 to 7 and summary)
+###############################################################################
+
+ex:EX5-FRIAProcedure a impacto:eu-aiact-FRIAProcedure ;
+    rdfs:label "FRIA: TALLY teaching allocation and staff workload analytics (EX5)"@en ;
+    dpv:hasProcess ex:EX5-Processing ;
+    dpv:hasRisk ex:EX5-Harm ;
+    impacto:tech-usesDocumentation ex:EduAIInstructions ;
+    dct:hasPart ex:EX5-FRIA-S1, ex:EX5-FRIA-S2, ex:EX5-FRIA-S3, ex:EX5-FRIA-S4,
+                ex:EX5-FRIA-S5, ex:EX5-FRIA-S6, ex:EX5-FRIA-S7, ex:EX5-FRIA-Summary,
+                ex:EX5-FRIA-Outcome, ex:EX5-FRIA-Notification .
+
+ex:EX5-FRIA-S1 a impacto:eu-aiact-FRIANecessity ;
+    rdfs:label "Section 1 General information"@en ;
+    dct:description "Name of body: Helsinki Hills University. Type of body: body governed by public law. Responsible person: Vice-Rector for Academic Affairs, academic-affairs@northernlakes.example. EU database identification number: to be entered after registration under Art. 49(3). Registration number of the deployer: pending. Area of use: Annex III point 4(b), employment, workers' management and access to self-employment. First deployment for this purpose: yes. Reliance on earlier assessments: the provider's technical documentation; the university's own DPIA (EX5-DPIA) is used as input. Update of an earlier FRIA: no. Stakeholders consulted: the staff representative council, the DPO, the provider, and disability and equality advisers at the university."@en ;
+    impacto:tech-usesDocumentation ex:EduAIInstructions ;
+    dpv:hasContext impacto:eu-aiact-FirstUse ;
+    dpv:hasAssessment ex:EX5-DPIA ;
+    dpv:hasConsultation ex:EX5-ConsultationAffected, ex:EX5-StaffViews, ex:EX5-DPO-advice, ex:EX5-ConsultationProvider .
+
+ex:EX5-FRIA-S2 a impacto:eu-aiact-ProcessDescription ;
+    rdfs:label "Section 2 Context of use"@en ;
+    dct:description "2.1 Intended purpose (from the provider's instructions for use): proposing teaching allocations and providing workload indicators to support the allocation decision and the annual staff review. The system's output is a proposal and an indicator set. A department head decides. The use is in line with the intended purpose. 2.2 Period and frequency: indefinite use, reviewed each academic year; allocation proposals are generated once a month during the allocation period and indicators are updated each term."@en ;
+    dpv:hasDuration "Indefinite, reviewed each academic year" ;
+    dpv:hasFrequency "Monthly during allocation periods; indicators each term" ;
+    dpv:hasDeployer ex:HelsinkiHillsUniversity .
+
+ex:EX5-FRIA-S3 a impacto:ai-NaturalPersonCategorySubjects ;
+    rdfs:label "Section 3 Likely affected persons or groups"@en ;
+    dct:description "Academic staff (ai-AISubject). Women: because caring duties affect workload and allocation, and the model could increase their load. Persons with disabilities: because reduced capacity or accommodations could be read as lower load or as higher load. Students are not directly affected."@en ;
+    dpv:hasDataSubject impacto:ai-AISubject, impacto:dpv-Women, impacto:dpv-PersonsWithDisabilities .
+
+ex:EX5-FRIA-S4 a impacto:eu-aiact-FRIANecessity ;
+    rdfs:label "Section 4 Fundamental rights impact and risks of harm"@en ;
+    dct:references ex:EX5-DPIA ;
+    dct:description "4.1 Data protection: the DPIA (EX5-DPIA) was conducted. The main personal data risks are R3 (unauthorised access) and R4 (use beyond purpose). Before measures: Likelihood Low, Severity High. Measures: M1, M5, M6. After measures: Low. 4.2 Other fundamental rights: see Risk#1 and Risk#2 below."@en .
+
+ex:EX5-Harm a impacto:risk-FundamentalRightsHarm ;
+    rdfs:label "Risk#1 and Risk#2: unequal allocation and decisions staff cannot contest"@en ;
+    dct:description "Risk#1: unequal workload for staff with caring duties or disabilities. Likelihood before measures: Medium. Severity: High. Measures: M4 (parity testing), M6 (human decisions), M3 (absence and health data excluded). Level after measures: Medium, because workload disparity may remain for some staff. Risk#2: indicators are used for decisions beyond their purpose, and staff cannot understand them. Likelihood before measures: Medium. Severity: Medium. Measures: M5 (works agreement), M7 (information and training). Level after measures: Low."@en ;
+    dpv:hasImpactOn ex:EX5-Staff ;
+    dpv:hasImpact ex:EX5-Right-Equality, ex:EX5-Right-WorkersRights, ex:EX5-Right-AcademicFreedom, ex:EX5-Right-GoodAdministration ;
+    dpv:hasLikelihood "Medium" ;
+    dpv:hasSeverity "High" ;
+    dpv:hasResidualRisk "Medium" .
+
+ex:EX5-Staff a impacto:ai-AISubject ;
+    rdfs:label "Academic staff of Helsinki Hills University"@en ;
+    dpv:hasSubjectGroup impacto:dpv-Women, impacto:dpv-PersonsWithDisabilities .
+
+ex:EX5-Right-Equality a impacto:eu-rights-AffectedRight ;
+    rdfs:label "Equality and non-discrimination (Charter Art. 21)"@en .
+
+ex:EX5-Right-WorkersRights a impacto:eu-rights-WorkersRights ;
+    rdfs:label "Workers' rights (Charter Arts. 27 to 32)"@en .
+
+ex:EX5-Right-AcademicFreedom a impacto:eu-rights-AffectedRight ;
+    rdfs:label "Academic freedom"@en ;
+    dct:description "Academic freedom is affected because allocation can shape which courses staff teach."@en .
+
+ex:EX5-Right-GoodAdministration a impacto:eu-rights-AffectedRight ;
+    rdfs:label "Right to good administration (Charter Art. 41)"@en .
+
+ex:EX5-FRIA-S5 a impacto:eu-aiact-InternalGovernanceMeasures ;
+    rdfs:label "Section 5 Human oversight"@en ;
+    dct:description "5.1 Measures: a department head reviews every allocation proposal (M2 and M6). Oversight is carried out by department heads, who report to the Vice-Rector. They may override, disregard or reverse any proposal and record a reason. 5.2 Competence, training and authority: department heads complete training on the model's limits and parity testing (impacto:eu-aiact-HumanOversightTraining); they have authority to override (impacto:eu-aiact-HumanOversightAuthority); HR Analytics provides support (impacto:eu-aiact-HumanOversightSupport)."@en ;
+    dpv:hasMeasure ex:EX5-OversightCompetence, ex:EX5-OversightTraining, ex:EX5-OversightAuthority, ex:EX5-OversightSupport .
+
+ex:EX5-OversightCompetence a impacto:eu-aiact-HumanOversightCompetence ;
+    rdfs:label "Department head competence"@en ;
+    dct:description "Department heads are appointed as overseers because they know the course and staffing context."@en .
+
+ex:EX5-OversightTraining a impacto:eu-aiact-HumanOversightTraining ;
+    rdfs:label "Oversight training"@en ;
+    dct:description "Training on the model's limits, parity testing and AI literacy (Art. 4 AI Act), before the first allocation round."@en .
+
+ex:EX5-OversightAuthority a impacto:eu-aiact-HumanOversightAuthority ;
+    rdfs:label "Override authority"@en ;
+    dct:description "Department heads may override or reverse any proposal and must record a reason. Overrides are reviewed each term by HR Analytics."@en .
+
+ex:EX5-OversightSupport a impacto:eu-aiact-HumanOversightSupport ;
+    rdfs:label "Support for oversight"@en ;
+    dct:description "HR Analytics answers questions within two working days and maintains the model documentation."@en .
+
+ex:EX5-FRIA-S6 a impacto:eu-aiact-MonitoringMechanism ;
+    rdfs:label "Section 6 Measures if risks materialise"@en ;
+    dct:description "6.1 Monitoring and response: semester parity testing (M4); a gap beyond the threshold suspends the use of the indicator for allocation until the cause is fixed; incidents are reported to the provider under Art. 26(5). 6.2 Complaints and redress: staff can complain to HR, which processes the complaint within 30 working days; the complaint is reviewed by a person who was not involved in the original decision. Complainants are told the outcome and their right to refer to the university's grievance committee."@en ;
+    dpv:hasMeasure ex:EX5-MonitoringMechanism, ex:EX5-ReportingMechanism, ex:EX5-ResponseMechanism, ex:EX5-ComplaintReceiving, ex:EX5-ComplaintProcessing, ex:EX5-ComplaintRedressInformation, ex:EX5-RedressMechanism .
+
+ex:EX5-MonitoringMechanism a impacto:eu-aiact-MonitoringMechanism ;
+    rdfs:label "Semester parity monitoring"@en ;
+    dct:description "Parity testing each semester (M4)."@en .
+
+ex:EX5-ReportingMechanism a impacto:eu-aiact-ReportingMechanism ;
+    rdfs:label "Incident reporting"@en ;
+    dct:description "Incidents are reported to the provider and to the Vice-Rector within 5 working days."@en .
+
+ex:EX5-ResponseMechanism a impacto:eu-aiact-ResponseMechanism ;
+    rdfs:label "Suspension of indicator use"@en ;
+    dct:description "The indicator is removed from allocation until the cause is fixed and parity is re-tested."@en .
+
+ex:EX5-ComplaintReceiving a impacto:eu-aiact-ComplaintReceiving ;
+    rdfs:label "Receiving complaints"@en ;
+    dct:description "Complaints are received by HR through a form, email or in person."@en .
+
+ex:EX5-ComplaintProcessing a impacto:eu-aiact-ComplaintProcessing ;
+    rdfs:label "Processing complaints"@en ;
+    dct:description "A reviewer who was not involved in the decision reviews the complaint within 30 working days."@en .
+
+ex:EX5-ComplaintRedressInformation a impacto:eu-aiact-ComplaintRedressInformation ;
+    rdfs:label "Informing complainants"@en ;
+    dct:description "The outcome is sent in writing, with the right to refer the matter to the grievance committee."@en .
+
+ex:EX5-RedressMechanism a impacto:eu-aiact-RedressMechanism ;
+    rdfs:label "Redress"@en ;
+    dct:description "Redress is a corrected allocation or review, and the removal of any indicator from the staff file."@en .
+
+ex:EX5-FRIA-S7 a impacto:eu-aiact-FRIAOutcome ;
+    rdfs:label "Section 7 Overall conclusion"@en ;
+    dct:description "7.1 Synthesis: the main fundamental rights risks are unequal workload for staff with caring duties or disabilities (Risk#1), and decisions based on indicators beyond their purpose (Risk#2). After M4, M5 and M6, Risk#2 is Low; Risk#1 remains Medium, and the overall FRIA risk level is Medium. The use is accepted on the conditions in the DPIA. Date of submission: to be entered on notification. Name and function: Vice-Rector for Academic Affairs."@en ;
+    dpv:hasStatus impacto:eu-aiact-FRIAPermitsDeployment .
+
+ex:EX5-FRIA-Summary a impacto:eu-aiact-FRIAProcedure ;
+    rdfs:label "Public summary of the FRIA findings (EU database, Art. 49(3))"@en ;
+    dct:description "About the AI system: an AI system used in Annex III point 4(b) to propose teaching allocations and staff workload indicators at a public university. Affected groups: academic staff, including women and staff with disabilities. Fundamental rights and risks: equality and non-discrimination, workers' rights, academic freedom and good administration. The main residual risk is workload disparity for some staff (Medium), mitigated by parity testing, human decisions and a works agreement. Human oversight: department heads review and can override every proposal. Measures in case of risk: semester parity monitoring, suspension of the indicator, and complaints to HR with a grievance route. Overall conclusion: use permitted under the conditions in the DPIA, with a yearly review."@en .
+
+ex:EX5-FRIA-Outcome a impacto:eu-aiact-FRIAOutcome ;
+    rdfs:label "FRIA outcome"@en ;
+    dpv:hasStatus impacto:eu-aiact-FRIAPermitsDeployment ;
+    dct:description "Deployment may proceed under the conditions in the DPIA (conditions 1 to 3)."@en .
+
+ex:EX5-FRIA-Notification a impacto:eu-aiact-FRIANotification ;
+    rdfs:label "Notification to the market surveillance authority and EU database registration"@en ;
+    dpv:hasStatus impacto:eu-aiact-FRIANotificationPending ;
+    dct:description "Notification under Art. 27(3) with the filled-out template is pending. The summary above is to be registered under Art. 49(3) once the EU database identifier is issued."@en .
+
+ex:EX5-ConsultationAffected a impacto:eu-aiact-ConsultationWithAffectedEntities ;
+    rdfs:label "Consultation with affected staff"@en ;
+    dct:description "Staff representatives reviewed the draft FRIA and the works agreement. Their input is reflected in measures M5 and M7."@en .
+
+ex:EX5-ConsultationProvider a impacto:eu-aiact-ConsultationWithProvider ;
+    rdfs:label "Consultation with EduAI Oy"@en ;
+    dct:description "The provider supplied the instructions for use, the parity test specification and the model documentation. It confirmed that the output is a proposal and that a human decision is required."@en .
+
+ex:EduAIInstructions a tech:Documentation ;
+    rdfs:label "EduAI instructions for use, TALLY v2 (fictional)"@en .
