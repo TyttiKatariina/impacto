@@ -1,0 +1,375 @@
+# EX4: retail creditworthiness scoring (fictional record)
+#
+# Structure follows:
+#   - EDPB DPIA template (version 1.0, adopted 10 March 2026), sections 0 to 6
+#   - AI Office draft FRIA template under AI Act Art. 27(5), sections 1 to 7 and
+#     the public summary (the summary is marked not applicable for this deployer)
+#
+# All organisations, people and addresses are fictional (example.org).
+
+@prefix ex:         <https://example.org/impacto-records#> .
+@prefix impacto:    <https://tyttikatariina.github.io/IMPACTO/#> .
+@prefix dpv:        <https://w3id.org/dpv#> .
+@prefix pd:         <https://w3id.org/dpv/pd#> .
+@prefix tech:       <https://w3id.org/dpv/tech#> .
+@prefix ai:         <https://w3id.org/dpv/ai#> .
+@prefix risk:       <https://w3id.org/dpv/risk#> .
+@prefix loc:        <https://w3id.org/dpv/loc#> .
+@prefix eu-gdpr:    <https://w3id.org/dpv/legal/eu/gdpr#> .
+@prefix eu-aiact:   <https://w3id.org/dpv/legal/eu/aiact#> .
+@prefix sector-finance: <https://w3id.org/dpv/sector/finance#> .
+@prefix ie:         <https://w3id.org/dpv/legal/ie#> .
+@prefix dct:        <http://purl.org/dc/terms/> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+
+###############################################################################
+# Assessment, necessity and organisations
+###############################################################################
+
+ex:EX4 a dpv:ImpactAssessment ;
+    rdfs:label "EX4: creditworthiness scoring of retail loan applicants (fictional)"@en ;
+    dct:description "Nordic Bank plc uses an AI system to score retail loan applicants. The DPIA is required under GDPR Art. 35. The FRIA is required under AI Act Art. 27 because creditworthiness evaluation is in Annex III point 5(b)."@en ;
+    dpv:hasProcess ex:EX4-Processing ;
+    dpv:hasAssessment ex:EX4-DPIANecessity, ex:EX4-FRIANecessity, ex:EX4-DPIA, ex:EX4-FRIAProcedure ;
+    dpv:hasResponsibleEntity ex:NordicBank .
+
+ex:EX4-DPIANecessity a eu-gdpr:DPIANecessityAssessment ;
+    dpv:hasStatus eu-gdpr:DPIARequired ;
+    dpv:hasJustification eu-gdpr:C7, eu-gdpr:C8a, ie:C14a ;
+    dpv:hasJurisdiction loc:IE ;
+    dpv:hasResponsibleEntity ex:NordicBank .
+
+ex:EX4-FRIANecessity a impacto:eu-aiact-FRIANecessityAssessment ;
+    dpv:hasStatus impacto:eu-aiact-FRIARequired ;
+    dpv:hasJustification eu-aiact:HighRiskAISystem-AnnexIII-5-b ;
+    dpv:hasJurisdiction loc:EU, loc:IE ;
+    dpv:hasResponsibleEntity ex:NordicBank .
+
+ex:NordicBank a dpv:Organisation, eu-aiact:AIDeployer ;
+    rdfs:label "Nordic Bank plc (fictional), Dublin, controller and deployer"@en .
+
+ex:CloudHost a dpv:Organisation ;
+    rdfs:label "CloudHost Ltd (fictional), hosting processor under an Art. 28 agreement"@en .
+
+ex:ModelWorks a dpv:Organisation ;
+    rdfs:label "ModelWorks Ltd (fictional), provider of the scoring model"@en .
+
+ex:EX4-Processing a dpv:Process ;
+    rdfs:label "Retail loan creditworthiness scoring"@en ;
+    dpv:hasProcessingScale dpv:LargeScaleProcessing ;
+    dpv:hasProcessing eu-gdpr:Profiling, dpv:Analyse ;
+    dpv:hasPurpose sector-finance:CreditChecking .
+
+ex:EX4-System a ai:AISystem ;
+    rdfs:label "HarbourScore v3.1 (fictional)"@en ;
+    dct:creator ex:ModelWorks ;
+    tech:hasDeployer ex:NordicBank ;
+    dpv:hasPurpose sector-finance:CreditChecking .
+
+###############################################################################
+# DPIA (EDPB template, sections 0 to 6)
+###############################################################################
+
+ex:EX4-DPIA a impacto:eu-gdpr-DPIAProcess, impacto:eu-aiact-ExistingDPIAInput ;
+    # Section 0.3 Name of the processing
+    rdfs:label "DPIA: retail creditworthiness scoring (EX4)"@en ;
+    # Section 0.1 Controller
+    dpv:hasDataController ex:NordicBank ;
+    dpv:hasResponsibleEntity ex:NordicBank ;
+    # Section 0.2 Processors
+    dpv:hasDataProcessor ex:CloudHost ;
+    # Section 0.4 Planning
+    dct:available "2027-03-01"^^xsd:date ;
+    # Section 0.5 DPIA technical sheet
+    dpv:hasJustification eu-gdpr:C7, eu-gdpr:C8a, ie:C14a ;
+    dct:issued "2026-12-10"^^xsd:date ;
+    dct:dateAccepted "2026-12-12"^^xsd:date ;
+    dct:modified "2026-12-10"^^xsd:date ;
+    dct:accessRights "Restricted to Nordic Bank; not published or shared externally"@en ;
+    dct:hasPart ex:EX4-DPIA-0, ex:EX4-DPIA-1, ex:EX4-DPIA-2, ex:EX4-DPIA-3,
+                ex:EX4-DPIA-4, ex:EX4-DPIA-5, ex:EX4-DPIA-6 .
+
+ex:EX4-DPIA-0 a impacto:dpv-VersionLog ;
+    rdfs:label "0.5 Version log"@en ;
+    dct:description "v1.0 (2026-10-01): initial draft. v1.1 (2026-11-05): proxy testing results added. v1.2 (2026-12-10): residual risks updated after measures M2 and M6 were verified."@en .
+
+ex:EX4-DPIA-0-team a impacto:dpv-DPIATeam ;
+    rdfs:label "0.5 Team involved in the DPIA"@en ;
+    dct:description "Data Protection Officer (advice and sign-off); Head of Credit Risk Modelling (owner of the processing); Information Security Officer (measures M1 and M5); external fairness reviewer (proxy analysis); provider engineer (model documentation, input only)."@en .
+
+ex:EX4-DPIA-0-scope a impacto:eu-gdpr-DPIAScope ;
+    rdfs:label "0.5 Scope of this DPIA"@en ;
+    dct:description "In scope: consumer loan applications (personal loans and credit cards) in Ireland, from application to decision, and the retention of the record. Out of scope: business lending and fraud detection, which has a separate DPIA (FRD-1)."@en .
+
+ex:EX4-DPIA-0-expiry a impacto:eu-gdpr-DPIAExpirationCondition ;
+    rdfs:label "0.4 Expiration condition"@en ;
+    dct:description "No end date, because the processing is continuous. The DPIA is reassessed after 12 months, or earlier if the model version, input variables or the outcome of fairness testing changes."@en .
+
+ex:EX4-DPIA-1 a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "1 Systematic description of the processing"@en ;
+    dpv:hasPersonalData pd:Financial, pd:Income, pd:Professional, pd:CreditScore, pd:Transactional ;
+    dpv:hasPurpose sector-finance:CreditChecking ;
+    dct:description "1.1.a Processed personal data: identity and address; household and employment details; declared income; credit bureau score and arrears; repayment history and transactions with the bank. No special category data is processed. 1.1.b Purpose: assessing the applicant's ability to repay before a credit decision. 1.1.c Secondary use: the score and outcome are retained for model monitoring and fairness testing. This is compatible because it serves the same credit decision and uses no new data subjects. 1.1.d Nature: automated scoring with a human review route for adverse decisions. Scope: about 120,000 applications a year in Ireland. Context: prospective customers applying online. No cross-border processing; no transfer outside the EEA. Credit bureau checks are a recipient, not a transfer."@en .
+
+ex:EX4-DPIA-1-functional a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "1.2 and 1.3 Functional description and means of processing"@en ;
+    dct:description "1.2 Phases: collection (online application form); use (bureau query, scoring, decision); storage (6 years after account closure; rejected applications 2 years); sharing (bureau reporting of the account after approval); deletion (automated at end of retention). 1.3 Means: scoring service hosted by CloudHost in an EU region, accessed through an internal API; decisions recorded in the loan origination system; access through role-based accounts and logged."@en .
+
+ex:EX4-DPIA-1-codes a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "1.4 Compliance with approved codes of conduct"@en ;
+    dct:description "No approved GDPR code of conduct applies. Compliance is neither required nor used."@en .
+
+ex:EX4-DPIA-2 a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "2 Analysis of the processing"@en ;
+    dpv:hasLegalBasis eu-gdpr:A6-1-b, eu-gdpr:A6-1-c ;
+    dct:description "2.1.a Legal basis. Art. 6(1)(b): steps taken at the applicant's request before a contract is entered into. Art. 6(1)(c): the creditworthiness assessment required by Directive (EU) 2023/2225 (the second Consumer Credit Directive), applicable from 20 November 2026. Legitimate interests are not relied on. 2.1.b Reasons to lift the prohibition on special categories: not applicable, because no special category data is processed. 2.2 Minimisation: postcode-level variables were removed (measure M6). Retention as in 1.2. Data quality: missing income is flagged rather than imputed; the model must reach the documented discrimination-free thresholds in measure M2 before release."@en ;
+    dct:hasPart ex:EX4-M1, ex:EX4-M2, ex:EX4-M3, ex:EX4-M4, ex:EX4-M5, ex:EX4-M6, ex:EX4-M7 .
+
+ex:EX4-DPIA-3 a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "3 Necessity and proportionality"@en ;
+    dct:description "3.1 Impacts: refusal of credit on the basis of unreliable or discriminatory inputs; disclosure of financial data; decisions that applicants cannot understand or contest. 3.2 Necessity: a credit decision needs an assessment of repayment ability. Manual underwriting was considered and kept as the review route, but automated scoring is more consistent and less dependent on individual judgement. 3.3 Proportionality: faster and more consistent decisions and fewer variables benefit applicants, and the measures reduce the impacts listed in 3.1 to a level that the benefit justifies."@en .
+
+ex:EX4-DPIA-4 a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "4 Risk assessment and management"@en ;
+    dct:description "4.1.b Method: likelihood and severity on Low, Medium and High, with the combined level taken from a 3 by 3 matrix. 4.1.c Inherent risk: see risks R1 to R4. 4.2 Action plan: measures M1 to M7 (section 2.2 and 4.2.a). 4.2.b Residual risk: all four risks are Low after measures. 4.2.c Plan: fairness re-test every six months; drift monitoring monthly; first review at 12 months."@en ;
+    dct:hasPart ex:EX4-R1, ex:EX4-R2, ex:EX4-R3, ex:EX4-R4 .
+
+ex:EX4-R1 a impacto:risk-DataConfidentialityThreat ;
+    rdfs:label "R1 Unauthorised access to applicant data"@en ;
+    dct:description "Threat: access to bureau and income data by a person without a need to know. Impact: identity theft and financial loss to applicants."@en ;
+    dpv:hasLikelihood "Medium" ;
+    dpv:hasSeverity "High" ;
+    dpv:hasRiskLevel "High" ;
+    dpv:hasResidualRisk "Low" ;
+    dpv:isMitigatedByMeasure ex:EX4-M1, ex:EX4-M5 .
+
+ex:EX4-R2 a impacto:risk-Malfunction ;
+    rdfs:label "R2 Model malfunction or drift producing incorrect scores"@en ;
+    dct:description "Threat: the model degrades as applicant profiles change, so applicants are refused or approved on incorrect scores. Impact: wrongful refusal and inaccurate credit records (Art. 5(1)(d) accuracy)."@en ;
+    dpv:hasLikelihood "Medium" ;
+    dpv:hasSeverity "Medium" ;
+    dpv:hasRiskLevel "Medium" ;
+    dpv:hasResidualRisk "Low" ;
+    dpv:isMitigatedByMeasure ex:EX4-M4 .
+
+ex:EX4-R3 a impacto:risk-FundamentalRightsHarm ;
+    rdfs:label "R3 Indirect discrimination through proxy variables"@en ;
+    dct:description "Threat: variables such as employment type or postcode act as proxies for protected characteristics, so some groups are refused more often. Impact: unequal access to credit, affecting equality and non-discrimination and the protection of personal data."@en ;
+    dpv:hasLikelihood "Medium" ;
+    dpv:hasSeverity "High" ;
+    dpv:hasRiskLevel "High" ;
+    dpv:hasResidualRisk "Low" ;
+    dpv:isMitigatedByMeasure ex:EX4-M2, ex:EX4-M3, ex:EX4-M6 .
+
+ex:EX4-R4 a impacto:risk-UnlawfulEvent ;
+    rdfs:label "R4 Score shared beyond its purpose"@en ;
+    dct:description "Threat: the score or the decision is shared with a third party that has no lawful purpose for it. Impact: loss of confidentiality and unexpected processing for applicants."@en ;
+    dpv:hasLikelihood "Low" ;
+    dpv:hasSeverity "High" ;
+    dpv:hasRiskLevel "Medium" ;
+    dpv:hasResidualRisk "Low" ;
+    dpv:isMitigatedByMeasure ex:EX4-M5 .
+
+ex:EX4-M1 a dpv:TechnicalOrganisationalMeasure ;
+    rdfs:label "M1 Encryption, role-based access and logging"@en ;
+    dct:description "Encryption at rest and in transit. Role-based access with quarterly review. All access to applicant data is logged and reviewed."@en ;
+    dpv:hasStatus "Implemented" .
+
+ex:EX4-M2 a dpv:TechnicalOrganisationalMeasure ;
+    rdfs:label "M2 Pre-release fairness testing with proxy analysis"@en ;
+    dct:description "Before each release, approval rates and error rates are compared across protected groups, and proxy variables are tested. The release threshold is set in the model documentation and is re-tested every six months."@en ;
+    dpv:hasStatus "Implemented" .
+
+ex:EX4-M3 a dpv:OrganisationalMeasure ;
+    rdfs:label "M3 Human review of adverse decisions and right to contest"@en ;
+    dct:description "Adverse decisions are reviewed by a credit analyst on request, and every applicant may contest a decision. Analysts can override a score with a recorded reason. Art. 22 safeguards are applied."@en ;
+    dpv:hasStatus "Implemented" .
+
+ex:EX4-M4 a dpv:TechnicalOrganisationalMeasure ;
+    rdfs:label "M4 Monthly drift monitoring"@en ;
+    dct:description "Input distributions and score distributions are compared with the validation set each month. A drop in accuracy beyond the threshold in the model documentation triggers suspension and retraining."@en ;
+    dpv:hasStatus "Implemented" .
+
+ex:EX4-M5 a dpv:LegalMeasure ;
+    rdfs:label "M5 Purpose limitation and data-sharing agreements"@en ;
+    dct:description "Data sharing with the credit bureau is covered by agreements that limit use to the credit decision. No sharing of scores with third parties outside these agreements."@en ;
+    dpv:hasStatus "Implemented" .
+
+ex:EX4-M6 a dpv:TechnicalOrganisationalMeasure ;
+    rdfs:label "M6 Removal of postcode-level variables"@en ;
+    dct:description "Postcode-level variables were removed from the model because they act as proxies for protected characteristics and are not needed for the repayment assessment."@en ;
+    dpv:hasStatus "Implemented" .
+
+ex:EX4-M7 a impacto:dpv-InformationProvisionMeasure ;
+    rdfs:label "M7 Information to applicants about automated scoring"@en ;
+    dct:description "The application states that a score is used, the main factors in general terms, and how to request a human review (Art. 13 and 14 GDPR, Art. 22)."@en ;
+    dpv:hasStatus "Implemented" .
+
+ex:EX4-DPIA-5 a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "5 Involvement of interested parties"@en ;
+    dct:description "5.1 DPO advice: the DPO advised that fairness testing must be a release condition (M2). This advice was adopted. 5.2 Data subjects: a consumer panel of five members, convened by the bank, reviewed the applicant notice and the review route. Their suggestions led to the wording in M7."@en ;
+    dpv:hasPart ex:EX4-DPO-advice, ex:EX4-DataSubjectViews .
+
+ex:EX4-DPO-advice a dpv:ConsultationWithDPO ;
+    rdfs:label "DPO advice"@en ;
+    dct:description "Fairness testing is a release condition. The residual risks are acceptable provided M2 and M6 are verified before each release."@en .
+
+ex:EX4-DataSubjectViews a dpv:ConsultationWithDataSubjectRepresentative ;
+    rdfs:label "Consumer panel"@en ;
+    dct:description "Consumer panel of five members. They asked for a clear route to a human review and for the factors used to be explained, both now part of M3 and M7."@en .
+
+ex:EX4-DPIA-6 a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "6 Conclusion and decision"@en ;
+    dpv:hasStatus eu-gdpr:DPIAOutcomeRisksAcceptable ;
+    dct:description "APPROVED. The processing may proceed. Residual risks are Low after measures M1 to M7. No national law was identified that requires prior consultation or authorisation (Art. 36(5) GDPR)."@en .
+
+###############################################################################
+# FRIA (AI Office draft template, sections 1 to 7 and summary)
+###############################################################################
+
+ex:EX4-FRIAProcedure a impacto:eu-aiact-FRIAProcedure ;
+    rdfs:label "FRIA: retail creditworthiness scoring (EX4)"@en ;
+    dpv:hasProcess ex:EX4-Processing ;
+    dpv:hasRisk ex:EX4-FRIA-Risk1, ex:EX4-FRIA-Risk2 ;
+    impacto:tech-usesDocumentation ex:ProviderInstructions, ex:ProviderImpactAssessment ;
+    dct:hasPart ex:EX4-FRIA-S1, ex:EX4-FRIA-S2, ex:EX4-FRIA-S3, ex:EX4-FRIA-S4,
+                ex:EX4-FRIA-S5, ex:EX4-FRIA-S6, ex:EX4-FRIA-S7, ex:EX4-FRIA-Summary,
+                ex:EX4-FRIA-Outcome, ex:EX4-FRIA-Notification .
+
+ex:EX4-FRIA-S1 a impacto:eu-aiact-FRIANecessity ;
+    rdfs:label "Section 1 General information"@en ;
+    dct:description "Name of organisation: Nordic Bank plc. Type of body: credit deployer (private entity, not a body governed by public law). Responsible person: Head of Credit Risk, credit-risk@harbour.example. EU database identification number: not applicable (private deployer; no registration under Art. 49(3)). Area of use: Annex III point 5(b), evaluation of creditworthiness. First deployment for this purpose: yes. Reliance on earlier assessments: yes, the provider's technical documentation and impact assessment, for a similar case; the bank's own DPIA is used as input (see EX4-DPIA). Update of an earlier FRIA: no. Stakeholders consulted: the provider; the consumer panel; the DPO."@en ;
+    impacto:tech-usesDocumentation ex:ProviderInstructions ;
+    dpv:hasContext impacto:eu-aiact-FirstUse ;
+    dpv:hasAssessment ex:EX4-DPIA ;
+    dct:description "Responsible person" ;
+    dpv:hasConsultation ex:EX4-ConsultationProvider, ex:EX4-DataSubjectViews, ex:EX4-DPO-advice .
+
+ex:EX4-FRIA-S2 a impacto:eu-aiact-ProcessDescription ;
+    rdfs:label "Section 2 Context of use"@en ;
+    dct:description "2.1 Intended purpose (from the provider's instructions for use): scoring applicants for consumer credit. The system produces a score and a reason code list. The score is one input to the credit analyst's decision, and automated declines are reviewed on request (M3). The use is in line with the intended purpose. 2.2 Period and frequency: intended for indefinite use, reviewed annually; used for every application, about 120,000 a year."@en ;
+    dpv:hasDuration "Indefinite, reviewed annually" ;
+    dpv:hasFrequency "Each application; about 120,000 a year" .
+
+ex:EX4-FRIA-S3 a impacto:ai-NaturalPersonCategorySubjects ;
+    rdfs:label "Section 3 Likely affected persons or groups"@en ;
+    dct:description "Applicants for consumer credit (ai-AISubject). Vulnerable economic situation (dpv-PersonsInVulnerableEconomicSituation): applicants with low or irregular income. Women: because some income and employment variables differ by gender and may act as proxies (R3)."@en ;
+    dpv:hasDataSubject impacto:ai-AISubject, impacto:dpv-PersonsInVulnerableEconomicSituation, impacto:dpv-Women .
+
+ex:EX4-FRIA-S4 a impacto:eu-aiact-FRIANecessity ;
+    rdfs:label "Section 4 Fundamental rights impact and risks of harm"@en ;
+    dct:references ex:EX4-DPIA ;
+    dct:description "4.1 Data protection: the DPIA (EX4-DPIA) was conducted. The risks to personal data are R1 (unauthorised access), R2 (model drift) and R4 (sharing beyond purpose), see sections 4 and 4.2 of the DPIA. Level of risk before measures: Likelihood Medium, Severity High. Preventive and mitigating measures: M1, M2, M4, M5, M6. Level of risk after measures: Low. 4.2 Other fundamental rights: see Risk#1 and Risk#2 below."@en .
+
+ex:EX4-FRIA-Risk1 a impacto:risk-FundamentalRightsHarm ;
+    rdfs:label "Risk#1: indirect discrimination in credit decisions"@en ;
+    dct:description "Groups concerned: applicants with low or irregular income; women (proxy effects). Likelihood before measures: Medium. Severity: High. Measures: M2 (fairness testing with proxy analysis) and M6 (removal of postcode variables). Level after measures: Low."@en ;
+    dpv:hasImpact ex:EX4-Right-NonDiscrimination, ex:EX4-Right-DataProtection ;
+    dpv:hasLikelihood "Medium" ;
+    dpv:hasSeverity "High" ;
+    dpv:hasResidualRisk "Low" .
+
+ex:EX4-FRIA-Risk2 a impacto:risk-DataProtectionHarm ;
+    rdfs:label "Risk#2: adverse decisions that applicants cannot understand or contest"@en ;
+    dct:description "Groups concerned: all applicants. Likelihood before measures: Medium. Severity: Medium. Measures: M3 (human review and right to contest) and M7 (information on automated scoring). Level after measures: Low."@en ;
+    dpv:hasImpact ex:EX4-Right-GoodAdministration, ex:EX4-Right-EffectiveRemedy ;
+    dpv:hasLikelihood "Medium" ;
+    dpv:hasSeverity "Medium" ;
+    dpv:hasResidualRisk "Low" .
+
+ex:EX4-Right-NonDiscrimination a impacto:eu-rights-AffectedRight ;
+    rdfs:label "Equality and non-discrimination (Charter Art. 21)"@en .
+
+ex:EX4-Right-DataProtection a impacto:eu-rights-AffectedRight ;
+    rdfs:label "Right to the protection of personal data (Charter Art. 8)"@en .
+
+ex:EX4-Right-GoodAdministration a impacto:eu-rights-AffectedRight ;
+    rdfs:label "Right to good administration (Charter Art. 41)"@en .
+
+ex:EX4-Right-EffectiveRemedy a impacto:eu-rights-AffectedRight ;
+    rdfs:label "Right to an effective remedy (Charter Art. 47)"@en .
+
+ex:EX4-FRIA-S5 a impacto:eu-aiact-InternalGovernanceMeasures ;
+    rdfs:label "Section 5 Human oversight"@en ;
+    dct:description "5.1 Measures: M3 (analysts review adverse decisions on request and can override a score with a recorded reason); the provider's instruction to treat the score as one input is followed. Oversight is carried out by credit analysts in the consumer lending team, who report to the Head of Credit Risk. Analysts may override, disregard or reverse the score. 5.2 Competence, training and authority: all analysts complete training on the model's limits and on fairness (impacto:eu-aiact-HumanOversightCompetence and impacto:eu-aiact-HumanOversightTraining); they have written authority to override (impacto:eu-aiact-HumanOversightAuthority); a model desk and the Head of Credit Risk provide support (impacto:eu-aiact-HumanOversightSupport)."@en ;
+    dpv:hasMeasure ex:EX4-OversightCompetence, ex:EX4-OversightTraining, ex:EX4-OversightAuthority, ex:EX4-OversightSupport .
+
+ex:EX4-OversightCompetence a impacto:eu-aiact-HumanOversightCompetence ;
+    rdfs:label "Analyst competence"@en ;
+    dct:description "Analysts are qualified in consumer credit and must pass the credit scoring assessment before they can review decisions."@en .
+
+ex:EX4-OversightTraining a impacto:eu-aiact-HumanOversightTraining ;
+    rdfs:label "Analyst training"@en ;
+    dct:description "Annual training on the model's limits, proxy effects and AI literacy (Art. 4 AI Act)."@en .
+
+ex:EX4-OversightAuthority a impacto:eu-aiact-HumanOversightAuthority ;
+    rdfs:label "Override authority"@en ;
+    dct:description "Analysts may override or reverse a score by recording a reason code in the loan system. Overrides are sampled monthly."@en .
+
+ex:EX4-OversightSupport a impacto:eu-aiact-HumanOversightSupport ;
+    rdfs:label "Support for oversight"@en ;
+    dct:description "A model desk answers questions on scores within one working day. Instructions for use from the provider are kept in the credit policy library."@en .
+
+ex:EX4-FRIA-S6 a impacto:eu-aiact-MonitoringMechanism ;
+    rdfs:label "Section 6 Measures if risks materialise"@en ;
+    dct:description "6.1 Monitoring and response: monthly drift monitoring (M4); suspension of automated decisions and a switch to manual underwriting if accuracy falls below the threshold; reporting of serious incidents to the provider under Art. 26(5). 6.2 Complaints and redress: complaints are received by the customer complaints team and processed within 20 working days. Complainants are told of the outcome and of the right to refer the matter to the Financial Services and Pensions Ombudsman."@en ;
+    dpv:hasMeasure ex:EX4-MonitoringMechanism, ex:EX4-ReportingMechanism, ex:EX4-ResponseMechanism, ex:EX4-ComplaintReceiving, ex:EX4-ComplaintProcessing, ex:EX4-ComplaintRedressInformation, ex:EX4-RedressMechanism .
+
+ex:EX4-MonitoringMechanism a impacto:eu-aiact-MonitoringMechanism ;
+    rdfs:label "Drift monitoring"@en ;
+    dct:description "Monthly drift monitoring (M4)."@en .
+
+ex:EX4-ReportingMechanism a impacto:eu-aiact-ReportingMechanism ;
+    rdfs:label "Incident reporting"@en ;
+    dct:description "Incidents are reported to the model desk and to the provider within 5 working days (Art. 26(5) AI Act)."@en .
+
+ex:EX4-ResponseMechanism a impacto:eu-aiact-ResponseMechanism ;
+    rdfs:label "Suspension and manual fallback"@en ;
+    dct:description "Automated scoring is suspended and applications go to manual underwriting until the cause is fixed."@en .
+
+ex:EX4-ComplaintReceiving a impacto:eu-aiact-ComplaintReceiving ;
+    rdfs:label "Receiving complaints"@en ;
+    dct:description "Complaints are received through the customer complaints channel, phone, email or branch."@en .
+
+ex:EX4-ComplaintProcessing a impacto:eu-aiact-ComplaintProcessing ;
+    rdfs:label "Processing complaints"@en ;
+    dct:description "A reviewer who did not make the original decision reviews the complaint within 20 working days."@en .
+
+ex:EX4-ComplaintRedressInformation a impacto:eu-aiact-ComplaintRedressInformation ;
+    rdfs:label "Informing complainants"@en ;
+    dct:description "The outcome is sent in writing, with the right to refer the matter to the Financial Services and Pensions Ombudsman."@en .
+
+ex:EX4-RedressMechanism a impacto:eu-aiact-RedressMechanism ;
+    rdfs:label "Redress"@en ;
+    dct:description "Redress is a corrected decision and, where a loss arose, compensation under the bank's complaints policy."@en .
+
+ex:EX4-FRIA-S7 a impacto:eu-aiact-FRIAOutcome ;
+    rdfs:label "Section 7 Overall conclusion"@en ;
+    dct:description "7.1 Synthesis: the fundamental rights risks are discrimination through proxy variables (Risk#1) and unexplained decisions (Risk#2). After M2, M3, M6 and M7, both are Low. The overall FRIA risk level is Low. Date of submission: 2026-12-14. Name and function: Head of Credit Risk."@en ;
+    dpv:hasStatus impacto:eu-aiact-FRIAIndicatesLowRisk .
+
+ex:EX4-FRIA-Summary a impacto:eu-aiact-FRIAProcedure ;
+    rdfs:label "Public summary of the FRIA findings"@en ;
+    dct:description "Not applicable. This FRIA was made by a private deployer that does not register under Art. 49(3), so the public summary is not filled in."@en .
+
+ex:EX4-FRIA-Outcome a impacto:eu-aiact-FRIAOutcome ;
+    rdfs:label "FRIA outcome"@en ;
+    dpv:hasStatus impacto:eu-aiact-FRIAPermitsDeployment ;
+    dct:description "Deployment may proceed. Residual risks are Low after the measures in sections 4 to 6."@en .
+
+ex:EX4-FRIA-Notification a impacto:eu-aiact-FRIANotification ;
+    rdfs:label "Notification to the market surveillance authority"@en ;
+    dpv:hasStatus impacto:eu-aiact-FRIANotificationPending ;
+    dct:description "Notification under Art. 27(3) with the filled-out template is pending. No Art. 46(1) exemption applies."@en .
+
+ex:EX4-ConsultationProvider a impacto:eu-aiact-ConsultationWithProvider ;
+    rdfs:label "Consultation with ModelWorks Ltd"@en ;
+    dct:description "The provider supplied instructions for use, validation data and the model card. It confirmed the intended purpose and the human oversight measures."@en .
+
+ex:ProviderInstructions a tech:Documentation ;
+    rdfs:label "ModelWorks instructions for use, HarbourScore v3.1 (fictional)"@en .
+
+ex:ProviderImpactAssessment a impacto:eu-aiact-ReuseOfExistingFRIA ;
+    rdfs:label "ModelWorks impact assessment for consumer credit use (fictional)"@en ;
+    dct:description "Provider's impact assessment for a comparable consumer credit deployment. Reused for the risk categories in section 4 and tested against the bank's own context."@en .
