@@ -1,0 +1,384 @@
+# EX2: retrospective facial search of CCTV footage by a public transport authority (fictional record)
+#
+# Structure follows:
+#   - EDPB DPIA template (version 1.0, adopted 10 March 2026), sections 0 to 6
+#   - AI Office draft FRIA template under AI Act Art. 27(5), sections 1 to 7 and
+#     the public summary (registration under Art. 49(3) applies to biometrics)
+#
+# The processing is retrospective: footage is searched after recording, and
+# real-time remote biometric identification is excluded. All organisations,
+# people and addresses are fictional (example.org).
+
+@prefix ex:         <https://example.org/impacto-records#> .
+@prefix impacto:    <https://tyttikatariina.github.io/IMPACTO/#> .
+@prefix dpv:        <https://w3id.org/dpv#> .
+@prefix pd:         <https://w3id.org/dpv/pd#> .
+@prefix tech:       <https://w3id.org/dpv/tech#> .
+@prefix ai:         <https://w3id.org/dpv/ai#> .
+@prefix loc:        <https://w3id.org/dpv/loc#> .
+@prefix eu-gdpr:    <https://w3id.org/dpv/legal/eu/gdpr#> .
+@prefix eu-aiact:   <https://w3id.org/dpv/legal/eu/aiact#> .
+@prefix ie:         <https://w3id.org/dpv/legal/ie#> .
+@prefix dct:        <http://purl.org/dc/terms/> .
+@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+
+###############################################################################
+# Assessment, necessity and organisations
+###############################################################################
+
+ex:EX2 a dpv:ImpactAssessment ;
+    rdfs:label "EX2: retrospective facial search of CCTV footage by a public transport authority (fictional)"@en ;
+    dct:description "Lakeshore Transport Authority searches recorded CCTV footage across its network for the face of a named person involved in a reported safety incident. The DPIA is required because the processing uses biometric data to identify a person on a large scale and systematically monitors publicly accessible areas. The FRIA is required because the authority is a body governed by public law and the system is in Annex III point 1(a)."@en ;
+    dpv:hasProcess ex:EX2-Processing ;
+    dpv:hasAssessment ex:EX2-DPIANecessity, ex:EX2-FRIANecessity, ex:EX2-DPIA, ex:EX2-FRIAProcedure ;
+    dpv:hasResponsibleEntity ex:TransportAuthority .
+
+ex:EX2-DPIANecessity a eu-gdpr:DPIANecessityAssessment ;
+    dpv:hasStatus eu-gdpr:DPIARequired ;
+    dpv:hasJustification eu-gdpr:C1, eu-gdpr:C5, ie:C11 ;
+    dpv:hasJurisdiction loc:IE ;
+    dpv:hasResponsibleEntity ex:TransportAuthority .
+
+ex:EX2-FRIANecessity a impacto:eu-aiact-FRIANecessityAssessment ;
+    dpv:hasStatus impacto:eu-aiact-FRIARequired ;
+    dpv:hasJustification eu-aiact:HighRiskAISystem-AnnexIII-1-a ;
+    dpv:hasJurisdiction loc:EU, loc:IE ;
+    dpv:hasResponsibleEntity ex:TransportAuthority .
+
+ex:TransportAuthority a dpv:Organisation, eu-aiact:AIDeployer, impacto:eu-aiact-PublicLawGovernedDeployer ;
+    rdfs:label "Lakeshore Transport Authority (fictional), Ireland, body governed by public law"@en .
+
+ex:VisionTrack a dpv:Organisation ;
+    rdfs:label "VisionTrack Ltd (fictional), provider of the search system"@en .
+
+ex:SecureVault a dpv:Organisation ;
+    rdfs:label "SecureVault Hosting Ltd (fictional), hosting processor under an Art. 28 agreement"@en .
+
+ex:EX2-Processing a dpv:Process ;
+    rdfs:label "Retrospective facial search of recorded CCTV footage"@en ;
+    dpv:hasProcessingScale dpv:LargeScaleProcessing ;
+    dpv:hasProcessing dpv:Analyse, dpv:Identification ;
+    dpv:hasPurpose dpv:Identification .
+
+ex:EX2-System a ai:AISystem ;
+    rdfs:label "LakeSearch v2.4 (fictional), retrospective face search"@en ;
+    dct:creator ex:VisionTrack ;
+    tech:hasDeployer ex:TransportAuthority ;
+    dpv:hasPurpose dpv:Identification .
+
+###############################################################################
+# DPIA (EDPB template, sections 0 to 6)
+###############################################################################
+
+ex:EX2-DPIA a impacto:eu-gdpr-DPIAProcess, impacto:eu-aiact-ExistingDPIAInput ;
+    # 0.3 Name of the processing
+    rdfs:label "DPIA: retrospective facial search of CCTV footage (EX2)"@en ;
+    # 0.1 Controller
+    dpv:hasDataController ex:TransportAuthority ;
+    dpv:hasResponsibleEntity ex:TransportAuthority ;
+    # 0.2 Processors
+    dpv:hasDataProcessor ex:SecureVault ;
+    # 0.4 Planning
+    dct:available "2027-02-01"^^xsd:date ;
+    # 0.5 DPIA technical sheet
+    dpv:hasJustification eu-gdpr:C1, eu-gdpr:C5, ie:C11 ;
+    dct:issued "2026-12-08"^^xsd:date ;
+    dct:modified "2026-12-12"^^xsd:date ;
+    dct:accessRights "Restricted to the authority and the supervisory authority on request; not published"@en ;
+    dct:hasPart ex:EX2-DPIA-0, ex:EX2-DPIA-1, ex:EX2-DPIA-2, ex:EX2-DPIA-3,
+                ex:EX2-DPIA-4, ex:EX2-DPIA-5, ex:EX2-DPIA-6 .
+
+ex:EX2-DPIA-0 a impacto:dpv-VersionLog ;
+    rdfs:label "0.5 Version log"@en ;
+    dct:description "v0.9 (2026-10-05): initial draft for the transport operations board. v1.0 (2026-11-12): necessity alternatives added; retention reduced from 90 to 30 days. v1.1 (2026-12-12): residual risk R1 re-rated after accuracy testing; consultation with the supervisory authority recorded in section 6."@en .
+
+ex:EX2-DPIA-0-team a impacto:dpv-DPIATeam ;
+    rdfs:label "0.5 Team involved in the DPIA"@en ;
+    dct:description "Data Protection Officer (advice and sign-off); Director of Operations (owner of the processing); Head of Security (measures M1 and M2); Head of Accessibility (input on disability impacts); external accuracy reviewer (bias testing); VisionTrack engineers (model documentation, input only)."@en .
+
+ex:EX2-DPIA-0-scope a impacto:eu-gdpr-DPIAScope ;
+    rdfs:label "0.5 Scope of this DPIA"@en ;
+    dct:description "In scope: retrospective search of footage recorded on the authority's vehicles and stations, for a named person involved in a reported safety incident, under the internal incident procedure. Out of scope: real-time matching, watch lists, and any request from a law enforcement body, which would need a separate legal assessment and is not supported by this system."@en .
+
+ex:EX2-DPIA-0-expiry a impacto:eu-gdpr-DPIAExpirationCondition ;
+    rdfs:label "0.4 Expiration condition"@en ;
+    dct:description "No end date. The DPIA is reviewed every 12 months, and earlier if the model version, the search threshold, the retention period or the authorised users change."@en .
+
+ex:EX2-DPIA-1 a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "1 Systematic description of the processing"@en ;
+    dpv:hasPersonalData dpv:SpecialCategoryPersonalData, pd:Biometric, tech:ImageContent, tech:VideoContent ;
+    dpv:hasPurpose dpv:Identification ;
+    dct:description "1.1.a Processed personal data: CCTV video frames from vehicles and stations; facial templates derived from those frames for the duration of a search; time and location of recording; the incident reference and the name of the person sought, taken from the incident file. Special category data: facial templates are biometric data used to uniquely identify a person (Art. 9(1) GDPR). Data subjects: all passengers and staff who appear in the footage, including children. 1.1.b Purpose: locating footage of a named person involved in a reported safety incident, so that the incident can be investigated and the person's account recorded. 1.1.c Secondary use: none. Footage used in a search is not used to train or improve the model, and no search result is used for any other purpose. 1.1.d Nature: a search compares a template from an identified image of the sought person against templates from recorded frames and produces candidate matches, which a trained officer reviews. Scope: about 1,200 cameras; about 15 to 25 searches a month. Context: public transport, where passengers have no realistic alternative and children travel alone. No cross-border processing; no transfer outside the EEA."@en .
+
+ex:EX2-DPIA-1-functional a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "1.2 and 1.3 Functional description and means of processing"@en ;
+    dct:description "1.2 Phases: collection (existing CCTV recording, retained 30 days); use (written request, template extraction, candidate matching, officer review, incident file update); storage (search outputs kept with the incident file under the authority's retention rules, and templates deleted at the end of each search); sharing (none, except the incident file given to the person's own representative under subject access rules); deletion (templates deleted when the search closes; footage deleted at 30 days unless held in an incident file). 1.3 Means: the search tool is hosted by SecureVault Hosting in an EU region and accessed through the authority's network; access is through named accounts with two-person authorisation, and all searches are logged."@en .
+
+ex:EX2-DPIA-1-codes a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "1.4 Compliance with approved codes of conduct"@en ;
+    dct:description "No approved code of conduct applies. Compliance is not required."@en .
+
+ex:EX2-DPIA-2 a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "2 Analysis of the processing"@en ;
+    dpv:hasLegalBasis eu-gdpr:A6-1-e ;
+    dct:description "2.1.a Legal basis: Art. 6(1)(e), a task in the public interest carried out under the authority's statutory duty to operate a safe network. Legitimate interests (Art. 6(1)(f)) are not relied on, because the authority is a public body. 2.1.b Reasons to lift the prohibition on biometric processing: Art. 9(2)(g), substantial public interest, on the basis of the national provision identified by the legal office. This is to be confirmed before the system is used; the national provision is not yet identified in this record. 2.2 Minimisation: searches are limited to footage from the incident time window and location. Facial templates are deleted at the close of each search. Retention: footage 30 days; search outputs as part of the incident file. Data quality: a candidate match is accepted only where the score is above the threshold in the model documentation and a trained officer confirms it visually."@en ;
+    dct:hasPart ex:EX2-M1, ex:EX2-M2, ex:EX2-M3, ex:EX2-M4, ex:EX2-M5, ex:EX2-M6, ex:EX2-M7 .
+
+ex:EX2-DPIA-3 a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "3 Necessity and proportionality"@en ;
+    dct:description "3.1 Impacts: a person wrongly identified in footage and treated as involved in an incident; a passenger's movements disclosed to staff who have no need to know; function creep towards monitoring; chilling effects on the use of public transport; particular impact on children and on people whose appearance the system matches less accurately. 3.2 Necessity: the incident file already holds ticket validation, vehicle timetables, witness statements and vehicle location data. The authority considered each of these. Ticket and timetable data identify the trip but not who was on it. Witness statements are incomplete. Facial search is the only means of finding footage of an unidentified or uncooperative person, so it is considered necessary for that narrow case. It is used only when the other evidence has been exhausted, which is recorded in the search request. 3.3 Proportionality: the benefit is a faster and more accurate account of safety incidents, which protects passengers and staff. The impacts are substantial, because the processing is biometric, retrospective and affects everyone on camera. The measures reduce the impacts by limiting use to named incidents, requiring two-person authorisation, requiring human confirmation and deleting templates. The residual impact on accuracy remains high, which is why the processing is referred to the supervisory authority (section 6)."@en .
+
+ex:EX2-DPIA-4 a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "4 Risk assessment and management"@en ;
+    dct:description "4.1.b Method: likelihood and severity on Low, Medium and High, with the combined level from a 3 by 3 matrix. Any risk with High severity and a residual level of High requires consultation under Art. 36 GDPR. 4.1.c Inherent risk: risks R1 to R4 below. 4.2 Action plan: measures M1 to M7. 4.2.b Residual risk: R1 High (misidentification remains likely enough to cause serious harm), R2 Medium, R3 Medium, R4 Low. 4.2.c Plan: accuracy and bias testing before each model release and quarterly; search log audit monthly; first review at 12 months, or earlier if the supervisory authority requires changes."@en ;
+    dct:hasPart ex:EX2-R1, ex:EX2-R2, ex:EX2-R3, ex:EX2-R4 .
+
+ex:EX2-R1 a impacto:risk-FundamentalRightsHarm ;
+    rdfs:label "R1 Wrongful identification of a person in footage"@en ;
+    dct:description "Threat: the system produces a false match, and an officer confirms it under time pressure, so a person is wrongly treated as involved in an incident. Impact: wrongful suspicion, possible detriment in dealings with the authority, interference with private life and the presumption of innocence."@en ;
+    dpv:hasLikelihood "Medium" ;
+    dpv:hasSeverity "High" ;
+    dpv:hasRiskLevel "High" ;
+    dpv:hasResidualRisk "High" ;
+    dpv:isMitigatedByMeasure ex:EX2-M4, ex:EX2-M5 .
+
+ex:EX2-R2 a impacto:risk-DeviationFromDesign ;
+    rdfs:label "R2 Use beyond named safety incidents (function creep)"@en ;
+    dct:description "Threat: the search is used for other purposes, such as fare enforcement, staff discipline or requests from other bodies, which the design does not allow. Impact: monitoring of passengers and staff without a lawful basis, and a chilling effect on public transport use."@en ;
+    dpv:hasLikelihood "Medium" ;
+    dpv:hasSeverity "High" ;
+    dpv:hasRiskLevel "High" ;
+    dpv:hasResidualRisk "Medium" ;
+    dpv:isMitigatedByMeasure ex:EX2-M2, ex:EX2-M6 .
+
+ex:EX2-R3 a impacto:risk-FundamentalRightsHarm ;
+    rdfs:label "R3 Unequal accuracy across ethnic, age and disability groups"@en ;
+    dct:description "Threat: match accuracy is lower for some groups, so they are wrongly matched more often. Impact: unequal exposure to wrongful identification, affecting equality and non-discrimination, and children whose appearance changes quickly."@en ;
+    dpv:hasLikelihood "Medium" ;
+    dpv:hasSeverity "High" ;
+    dpv:hasRiskLevel "High" ;
+    dpv:hasResidualRisk "Medium" ;
+    dpv:isMitigatedByMeasure ex:EX2-M5 .
+
+ex:EX2-R4 a impacto:risk-DataConfidentialityThreat ;
+    rdfs:label "R4 Unauthorised access to footage and facial templates"@en ;
+    dct:description "Threat: footage or templates are accessed or copied by someone without authorisation. Impact: loss of confidentiality and of control over biometric data, which cannot be changed if disclosed."@en ;
+    dpv:hasLikelihood "Low" ;
+    dpv:hasSeverity "High" ;
+    dpv:hasRiskLevel "Medium" ;
+    dpv:hasResidualRisk "Low" ;
+    dpv:isMitigatedByMeasure ex:EX2-M1, ex:EX2-M3 .
+
+ex:EX2-M1 a dpv:TechnicalOrganisationalMeasure ;
+    rdfs:label "M1 Encryption, named accounts and access logging"@en ;
+    dct:description "Encryption of footage and templates at rest and in transit. Named accounts only. Every search, view and export is logged and reviewed monthly by the Head of Security."@en ;
+    dpv:hasStatus "Implemented" .
+
+ex:EX2-M2 a dpv:LegalMeasure ;
+    rdfs:label "M2 Written request and two-person authorisation"@en ;
+    dct:description "A search needs a written incident reference, a record that other evidence was exhausted, and authorisation by two officers, one of whom is not on the incident team. The system refuses a search without these fields."@en ;
+    dpv:hasStatus "Implemented" .
+
+ex:EX2-M3 a dpv:TechnicalOrganisationalMeasure ;
+    rdfs:label "M3 Retrospective only, 30-day window and template deletion"@en ;
+    dct:description "The system cannot run on live video. Footage is deleted at 30 days unless it is held in an incident file. Facial templates are deleted when each search closes, and the deletion is logged."@en ;
+    dpv:hasStatus "Implemented" .
+
+ex:EX2-M4 a dpv:OrganisationalMeasure ;
+    rdfs:label "M4 Human confirmation of every candidate match, and no action on a match alone"@en ;
+    dct:description "An officer compares each candidate with the footage before it is used. A match alone cannot be recorded as identification in an incident file or used in any decision about a person."@en ;
+    dpv:hasStatus "Partially implemented" .
+
+ex:EX2-M5 a dpv:TechnicalOrganisationalMeasure ;
+    rdfs:label "M5 Accuracy and bias testing before release and quarterly"@en ;
+    dct:description "Match accuracy is tested across ethnic, age, gender and disability groups using an independent dataset. A release is blocked if the gap in false match rates between groups exceeds the threshold in the model documentation. The threshold is not yet validated for children."@en ;
+    dpv:hasStatus "Partially implemented" .
+
+ex:EX2-M6 a dpv:LegalMeasure ;
+    rdfs:label "M6 Purpose limitation and no sharing with law enforcement through this system"@en ;
+    dct:description "The system is not connected to any watch list. Requests from law enforcement or other bodies are referred to the DPO and need a separate legal assessment. Use for fare enforcement or staff discipline is prohibited by written policy."@en ;
+    dpv:hasStatus "Implemented" .
+
+ex:EX2-M7 a impacto:dpv-InformationProvisionMeasure ;
+    rdfs:label "M7 Notice to passengers and subject access handling"@en ;
+    dct:description "Signage on vehicles and stations states that footage is recorded and may be searched for incident investigation. Passengers can request access to footage of themselves, and the request process is published."@en ;
+    dpv:hasStatus "Planned" .
+
+ex:EX2-DPIA-5 a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "5 Involvement of interested parties"@en ;
+    dct:description "5.1 DPO advice: the DPO advised that the system should not go live without accuracy testing for each group, a two-person authorisation rule and an Art. 36 consultation, because R1 is high. All three are adopted. 5.2 Data subjects: a passenger panel, including a parent of a child and a disability advocate, reviewed the signage and the request process. Their comments led to M7 and to the children's safeguards noted in section 4."@en ;
+    dct:hasPart ex:EX2-DPO-advice, ex:EX2-PassengerViews .
+
+ex:EX2-DPO-advice a dpv:ConsultationWithDPO ;
+    rdfs:label "DPO advice"@en ;
+    dct:description "Accuracy and bias testing, two-person authorisation and consultation with the supervisory authority are release conditions. The DPO does not consider the residual risk R1 acceptable without that consultation."@en .
+
+ex:EX2-PassengerViews a dpv:ConsultationWithDataSubjectRepresentative ;
+    rdfs:label "Passenger panel"@en ;
+    dct:description "Panel of seven passengers, including a parent and a disability advocate. They asked for clear signage, a simple request process and a ban on use for fares. The first two are in M7 and M6."@en .
+
+ex:EX2-DPIA-6 a impacto:eu-gdpr-DPIAProcess ;
+    rdfs:label "6 Conclusion and decision"@en ;
+    dpv:hasStatus eu-gdpr:DPIAOutcomeDPAConsultation ;
+    dct:description "CONSULTATION: the processing will be consulted with the supervisory authority under Art. 36 GDPR before it is used. The residual risk R1 remains High, and the controller cannot reduce it to an acceptable level with the measures available. The processing does not go live until the consultation is complete and the conditions in the supervisory authority's response are met. The processing is not abandoned, because the incident benefit is recognised."@en .
+
+###############################################################################
+# FRIA (AI Office draft template, sections 1 to 7 and summary)
+###############################################################################
+
+ex:EX2-FRIAProcedure a impacto:eu-aiact-FRIAProcedure ;
+    rdfs:label "FRIA: retrospective facial search of CCTV footage (EX2)"@en ;
+    dpv:hasProcess ex:EX2-Processing ;
+    dpv:hasRisk ex:EX2-Harm ;
+    impacto:tech-usesDocumentation ex:VisionTrackInstructions ;
+    dct:hasPart ex:EX2-FRIA-S1, ex:EX2-FRIA-S2, ex:EX2-FRIA-S3, ex:EX2-FRIA-S4,
+                ex:EX2-FRIA-S5, ex:EX2-FRIA-S6, ex:EX2-FRIA-S7, ex:EX2-FRIA-Summary,
+                ex:EX2-FRIA-Outcome, ex:EX2-FRIA-Notification .
+
+ex:EX2-FRIA-S1 a impacto:eu-aiact-FRIANecessity ;
+    rdfs:label "Section 1 General information"@en ;
+    dct:description "Name of body: Lakeshore Transport Authority. Type of body: body governed by public law. Responsible person: Director of Operations, operations@lakeshore.example. EU database identification number: to be entered after registration under Art. 49(3). Registration number of the deployer: pending. Area of use: Annex III point 1(a), biometrics (remote biometric identification, used retrospectively). First deployment for this purpose: yes. Reliance on earlier assessments: the provider's technical documentation for a similar retrospective use; the authority's own DPIA (EX2-DPIA) is used as input. Update of an earlier FRIA: no. Stakeholders consulted: the passenger panel, the DPO, the provider, and the disability advocate network."@en ;
+    impacto:tech-usesDocumentation ex:VisionTrackInstructions ;
+    dpv:hasContext impacto:eu-aiact-FirstUse ;
+    dpv:hasAssessment ex:EX2-DPIA ;
+    dpv:hasConsultation ex:EX2-ConsultationAffected, ex:EX2-PassengerViews, ex:EX2-DPO-advice, ex:EX2-ConsultationProvider .
+
+ex:EX2-FRIA-S2 a impacto:eu-aiact-ProcessDescription ;
+    rdfs:label "Section 2 Context of use"@en ;
+    dct:description "2.1 Intended purpose (from the provider's instructions for use): searching recorded footage for a person's face, to find footage of a person of interest in an incident. The output is a set of candidate matches with scores. An officer confirms or rejects each candidate, and the output is not used to make decisions about a person without that confirmation (M4). The use is in line with the intended purpose; the authority does not use the system for real-time matching or for watch lists, which the provider's instructions exclude. 2.2 Period and frequency: indefinite use, reviewed every 12 months; about 15 to 25 searches a month, each over a window of at most 60 minutes at a single location."@en ;
+    dpv:hasDuration "Indefinite, reviewed every 12 months" ;
+    dpv:hasFrequency "15 to 25 searches a month, each over a window of at most 60 minutes" ;
+    dpv:hasDeployer ex:TransportAuthority .
+
+ex:EX2-FRIA-S3 a impacto:ai-NaturalPersonCategorySubjects ;
+    rdfs:label "Section 3 Likely affected persons or groups"@en ;
+    dct:description "General public (dpv-GeneralPublic): all passengers and staff who appear in searched footage, who may be affected without being identified. Children (dpv:Child): children travelling alone or in groups, whose appearance changes more quickly and who are less able to contest a decision. Persons of racial minority background (dpv-PersonsOfRacialMinorities): because accuracy can differ between groups (R3). Persons with disabilities (dpv-PersonsWithDisabilities): because some disabilities affect appearance or movement and may lead to different match results. Staff are affected as AI subjects where their footage is searched."@en ;
+    dpv:hasDataSubject impacto:dpv-GeneralPublic, dpv:Child, impacto:dpv-PersonsOfRacialMinorities, impacto:dpv-PersonsWithDisabilities, impacto:ai-AISubject .
+
+ex:EX2-FRIA-S4 a impacto:eu-aiact-FRIANecessity ;
+    rdfs:label "Section 4 Fundamental rights impact and risks of harm"@en ;
+    dct:references ex:EX2-DPIA ;
+    dct:description "4.1 Data protection: the DPIA (EX2-DPIA) was conducted and refers the processing to the supervisory authority under Art. 36 GDPR. The main personal data risks are R1 (wrongful identification), R2 (function creep), R3 (unequal accuracy) and R4 (unauthorised access). Before measures: R1 Medium likelihood, High severity; after measures: R1 remains High, so consultation is required. Preventive and mitigating measures: M1 to M6. Level of risk after measures: High for R1, Medium for R2 and R3, Low for R4. 4.2 Other fundamental rights: see Risk#1 and Risk#2 below."@en .
+
+ex:EX2-Harm a impacto:risk-FundamentalRightsHarm ;
+    rdfs:label "Risk#1 and Risk#2: wrongful identification and use beyond incidents"@en ;
+    dct:description "Risk#1: a person is wrongly identified in footage and treated as involved in an incident, affecting the presumption of innocence and right of defence, private life and good administration. Groups concerned: all persons in footage, with children and persons of racial minority background most exposed. Likelihood before measures: Medium. Severity: High. Measures: M4 (human confirmation), M5 (accuracy and bias testing), M2 (two-person authorisation). Level after measures: High, because the match accuracy cannot be made sufficient for every group in this release. Risk#2: the search is used beyond named safety incidents, affecting privacy, the protection of personal data and freedom of movement. Likelihood before measures: Medium. Severity: High. Measures: M2 and M6 (purpose limitation and no watch lists). Level after measures: Medium."@en ;
+    dpv:hasImpactOn ex:EX2-Staff, ex:EX2-Passengers ;
+    dpv:hasImpact ex:EX2-Right-Privacy, ex:EX2-Right-DataProtection, ex:EX2-Right-Equality, ex:EX2-Right-Presumption, ex:EX2-Right-GoodAdministration, ex:EX2-Right-EffectiveRemedy, ex:EX2-Right-FreedomOfMovement ;
+    dpv:hasLikelihood "Medium" ;
+    dpv:hasSeverity "High" ;
+    dpv:hasResidualRisk "High" .
+
+ex:EX2-Passengers a impacto:dpv-GeneralPublic ;
+    rdfs:label "Passengers appearing in footage"@en ;
+    dpv:hasSubjectGroup dpv:Child, impacto:dpv-PersonsOfRacialMinorities, impacto:dpv-PersonsWithDisabilities .
+
+ex:EX2-Staff a impacto:ai-AISubject ;
+    rdfs:label "Staff appearing in footage"@en .
+
+ex:EX2-Right-Privacy a impacto:eu-rights-AffectedRight ;
+    rdfs:label "Respect for private and family life (Charter Art. 7)"@en .
+
+ex:EX2-Right-DataProtection a impacto:eu-rights-AffectedRight ;
+    rdfs:label "Right to the protection of personal data (Charter Art. 8)"@en .
+
+ex:EX2-Right-Equality a impacto:eu-rights-AffectedRight ;
+    rdfs:label "Equality and non-discrimination (Charter Art. 21)"@en .
+
+ex:EX2-Right-Presumption a impacto:eu-rights-AffectedRight ;
+    rdfs:label "Presumption of innocence and right of defence (Charter Art. 48)"@en .
+
+ex:EX2-Right-GoodAdministration a impacto:eu-rights-AffectedRight ;
+    rdfs:label "Right to good administration (Charter Art. 41)"@en .
+
+ex:EX2-Right-EffectiveRemedy a impacto:eu-rights-AffectedRight ;
+    rdfs:label "Right to an effective remedy (Charter Art. 47)"@en .
+
+ex:EX2-Right-FreedomOfMovement a impacto:eu-rights-AffectedRight ;
+    rdfs:label "Freedom of movement and residence (Charter Art. 45)"@en ;
+    dct:description "Affected because the risk of being searched for, and the chilling effect of retrospective search, may discourage use of public transport."@en .
+
+ex:EX2-FRIA-S5 a impacto:eu-aiact-InternalGovernanceMeasures ;
+    rdfs:label "Section 5 Human oversight"@en ;
+    dct:description "5.1 Measures: an officer confirms or rejects every candidate match against the footage (M4); a second officer authorises each search (M2). Oversight is carried out by trained security officers, who report to the Head of Security. Officers may reject any candidate, stop a search, and record a reason. Any candidate may be disregarded without consequence. 5.2 Competence, training and authority: officers complete training on the system's limits, error rates and bias, and on AI literacy (Art. 4 AI Act) before first use (impacto:eu-aiact-HumanOversightTraining, impacto:eu-aiact-HumanOversightCompetence); they have written authority to stop a search (impacto:eu-aiact-HumanOversightAuthority); the Head of Security and the DPO provide support (impacto:eu-aiact-HumanOversightSupport)."@en ;
+    dpv:hasMeasure ex:EX2-OversightCompetence, ex:EX2-OversightTraining, ex:EX2-OversightAuthority, ex:EX2-OversightSupport .
+
+ex:EX2-OversightCompetence a impacto:eu-aiact-HumanOversightCompetence ;
+    rdfs:label "Officer competence"@en ;
+    dct:description "Officers are security staff with at least two years' experience of incident investigation. Second authorising officers must not be on the incident team."@en .
+
+ex:EX2-OversightTraining a impacto:eu-aiact-HumanOversightTraining ;
+    rdfs:label "Officer training"@en ;
+    dct:description "Training on error rates, the limits of facial matching across groups, the presumption of innocence and AI literacy, completed before first use and refreshed each year."@en .
+
+ex:EX2-OversightAuthority a impacto:eu-aiact-HumanOversightAuthority ;
+    rdfs:label "Authority to stop a search"@en ;
+    dct:description "Any officer may stop a search or reject a candidate by recording a reason. Stopped searches are reviewed by the Head of Security each month."@en .
+
+ex:EX2-OversightSupport a impacto:eu-aiact-HumanOversightSupport ;
+    rdfs:label "Support for oversight"@en ;
+    dct:description "The DPO is available for advice on every search that involves a child or a disputed match. The provider's instructions for use are kept in the operations library."@en .
+
+ex:EX2-FRIA-S6 a impacto:eu-aiact-MonitoringMechanism ;
+    rdfs:label "Section 6 Measures if risks materialise"@en ;
+    dct:description "6.1 Monitoring and response: monthly search log audit (M1); quarterly accuracy and bias testing (M5). A false identification confirmed by a complaint or audit leads to suspension of the system until the cause is fixed, and the affected person's records are corrected. Serious incidents are reported to the provider under Art. 26(5) AI Act and to the supervisory authority. 6.2 Complaints and redress: complaints are received by the customer complaints team and by the DPO. A person who was not involved in the search reviews each complaint within 30 working days. Complainants are told the outcome, their right of access to footage of themselves, and their right to refer the matter to the supervisory authority."@en ;
+    dpv:hasMeasure ex:EX2-MonitoringMechanism, ex:EX2-ReportingMechanism, ex:EX2-ResponseMechanism, ex:EX2-ComplaintReceiving, ex:EX2-ComplaintProcessing, ex:EX2-ComplaintRedressInformation, ex:EX2-RedressMechanism .
+
+ex:EX2-MonitoringMechanism a impacto:eu-aiact-MonitoringMechanism ;
+    rdfs:label "Search log audit and accuracy testing"@en ;
+    dct:description "Monthly audit of the search log (M1) and quarterly accuracy and bias testing (M5)."@en .
+
+ex:EX2-ReportingMechanism a impacto:eu-aiact-ReportingMechanism ;
+    rdfs:label "Incident reporting"@en ;
+    dct:description "Suspected wrongful identifications are reported to the Head of Security, the DPO and the provider within 2 working days, and to the supervisory authority where required."@en .
+
+ex:EX2-ResponseMechanism a impacto:eu-aiact-ResponseMechanism ;
+    rdfs:label "Suspension and correction"@en ;
+    dct:description "The system is suspended for all searches until the cause is fixed and accuracy is re-tested. Records relating to a wrongly identified person are corrected or removed."@en .
+
+ex:EX2-ComplaintReceiving a impacto:eu-aiact-ComplaintReceiving ;
+    rdfs:label "Receiving complaints"@en ;
+    dct:description "Complaints are received through the customer channel, the DPO's email, a form on vehicles, or in person at a station."@en .
+
+ex:EX2-ComplaintProcessing a impacto:eu-aiact-ComplaintProcessing ;
+    rdfs:label "Processing complaints"@en ;
+    dct:description "A reviewer not involved in the search checks the footage, the candidate scores, the officer's confirmation and the authorisation record within 30 working days."@en .
+
+ex:EX2-ComplaintRedressInformation a impacto:eu-aiact-ComplaintRedressInformation ;
+    rdfs:label "Informing complainants"@en ;
+    dct:description "The outcome is sent in writing, with the right of access to footage and the right to refer the matter to the supervisory authority."@en .
+
+ex:EX2-RedressMechanism a impacto:eu-aiact-RedressMechanism ;
+    rdfs:label "Redress"@en ;
+    dct:description "Redress is correction of the incident file and removal of any unfounded record, an apology where a wrongful identification occurred, and compensation under the authority's complaints policy where a loss arose."@en .
+
+ex:EX2-FRIA-S7 a impacto:eu-aiact-FRIAOutcome ;
+    rdfs:label "Section 7 Overall conclusion"@en ;
+    dct:description "7.1 Synthesis: the main fundamental rights risks are wrongful identification (Risk#1), which remains High after measures because accuracy cannot yet be shown to be sufficient for every group, and use beyond named safety incidents (Risk#2), which is Medium after measures. The overall FRIA risk level is High. The use is referred to the supervisory authority and may not go live until the consultation is complete. Date of submission: to be entered on notification. Name and function: Director of Operations."@en ;
+    dpv:hasStatus impacto:eu-aiact-FRIAIndicatesHighRisk .
+
+ex:EX2-FRIA-Summary a impacto:eu-aiact-FRIAProcedure ;
+    rdfs:label "Public summary of the FRIA findings (EU database, Art. 49(3))"@en ;
+    dct:description "About the AI system: an AI system in Annex III point 1(a) used by a public transport authority to search recorded CCTV footage for the face of a person involved in a reported safety incident. The search is retrospective and is not used for real-time matching. Affected groups: passengers and staff in footage, including children, persons of racial minority background and persons with disabilities. Fundamental rights and risks: privacy, data protection, equality and non-discrimination, the presumption of innocence, good administration, effective remedy and freedom of movement. The main residual risk is wrongful identification, which remains High because accuracy cannot yet be shown to be sufficient for every group; the processing is referred to the supervisory authority. Human oversight: each candidate match is confirmed by an officer and each search is authorised by a second officer. Measures in case of risk: monthly log audit, quarterly bias testing, suspension of the system and correction of records, and a complaints process with a route to the supervisory authority. Overall conclusion: use is not yet permitted; it is subject to supervisory authority consultation."@en .
+
+ex:EX2-FRIA-Outcome a impacto:eu-aiact-FRIAOutcome ;
+    rdfs:label "FRIA outcome"@en ;
+    dpv:hasStatus impacto:eu-aiact-FRIARequiresConsultation ;
+    dct:description "Consultation is required before a decision on deployment. The system is not deployed for any search until the supervisory authority has responded and its conditions are met."@en .
+
+ex:EX2-FRIA-Notification a impacto:eu-aiact-FRIANotification ;
+    rdfs:label "Notification to the market surveillance authority and EU database registration"@en ;
+    dpv:hasStatus impacto:eu-aiact-FRIANotificationPending ;
+    dct:description "Notification under Art. 27(3) with the filled-out template is pending. The public summary is to be registered under Art. 49(3) once the EU database identifier is issued. No Art. 46(1) exemption applies."@en .
+
+ex:EX2-ConsultationAffected a impacto:eu-aiact-ConsultationWithAffectedEntities ;
+    rdfs:label "Consultation with the passenger panel and the disability advocate network"@en ;
+    dct:description "The passenger panel reviewed the signage and the request process. The disability advocate network reviewed the risks to persons with disabilities. Their input is reflected in M6, M7 and Risk#1."@en .
+
+ex:EX2-ConsultationProvider a impacto:eu-aiact-ConsultationWithProvider ;
+    rdfs:label "Consultation with VisionTrack Ltd"@en ;
+    dct:description "The provider supplied the instructions for use, the accuracy report and the bias testing specification. It confirmed that the system is not for real-time or watch-list use and that candidate matches require human confirmation. It did not provide accuracy figures for children, which is a condition in the DPIA."@en .
+
+ex:VisionTrackInstructions a tech:Documentation ;
+    rdfs:label "VisionTrack instructions for use, LakeSearch v2.4 (fictional)"@en .
