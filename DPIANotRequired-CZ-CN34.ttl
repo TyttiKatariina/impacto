@@ -1,0 +1,50 @@
+# SHACL shape for IMPACTO condition ex:DPIANotRequired-CZ-CN34
+# IMPACTO, https://github.com/tyttikatariina/IMPACTO
+# Each shape translates one IMPACTO condition individual and FAILS when a processing record meets the
+# condition (AIRO convention): a violation means "this condition applies to this record". The shapes
+# target ex:ProcessingRecord. A not-required shape has severity sh:Info (a candidate DPIA exemption).
+
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix dpv:     <https://w3id.org/dpv#> .
+@prefix loc:     <https://w3id.org/dpv/loc#> .
+@prefix tech:    <https://w3id.org/dpv/tech#> .
+@prefix hapt:    <https://tyttikatariina.github.io/HAPT/#> .
+@prefix dct:     <http://purl.org/dc/terms/> .
+@prefix eu-gdpr: <https://w3id.org/dpv/legal/eu/gdpr#> .
+@prefix at:      <https://w3id.org/dpv/legal/at#> .
+@prefix cz:      <https://w3id.org/dpv/legal/cz#> .
+@prefix ex:      <https://example.org/impacto-shapes#> .
+
+#<https://example.org/impacto-shapes#>
+#    dct:conformsTo <https://www.w3.org/TR/shacl> ;
+#    dct:description "SHACL shapes for determining whether a DPIA is required, from the IMPACTO conditions." ;
+#    dct:license <https://creativecommons.org/licenses/by/4.0> ;
+#    dct:creator "Tytti Rintamäki" ;
+#    dct:modified "2026-12-16"^^xsd:date ;
+#    dct:source "GDPR Art. 35; DPIA required and not-required lists of the EU/EEA supervisory authorities"@en .
+
+# Listing 6. Czech not-required condition cz:CN34
+ex:DPIANotRequired-CZ-CN34 a sh:NodeShape ;
+    sh:targetClass ex:ProcessingRecord ;
+    dct:source cz:CN34 ;
+    sh:severity sh:Info ;
+    sh:message "Candidate DPIA exemption: Czech Art. 35(5) list, customer processing (cz:CN34)"@en ;
+    sh:not [
+        a sh:NodeShape ;
+        sh:property [ sh:path dpv:hasJurisdiction ; sh:hasValue loc:CZ ] ;
+        sh:property [ sh:path dpv:hasHumanSubject ; sh:hasValue dpv:Customer ] ;
+        sh:property [ sh:path dpv:hasLocation ; sh:hasValue hapt:dpv-MemberStateTerritory ] ;
+        sh:property [ sh:path hapt:dpv-isExpressedInLanguage ; sh:hasValue hapt:dpv-NationalLanguage ] ;
+        sh:property [
+            sh:path dpv:hasPurpose ; sh:minCount 1 ;
+            sh:in ( dpv:ServiceProvision hapt:dpv-Sales hapt:dpv-CompetitionOrganisation hapt:dpv-NewsletterDistribution )
+        ] ;
+        sh:property [
+            sh:path dpv:hasPersonalData ;
+            sh:not [ sh:in ( dpv:SpecialCategoryPersonalData ) ]
+        ] ;
+        sh:property [
+            sh:path dpv:hasContext ;
+            sh:not [ sh:in ( dpv:EvaluationOfIndividuals dpv:ScoringOfIndividuals hapt:dpv-SystematicMonitoring ) ]
+        ]
+    ] .

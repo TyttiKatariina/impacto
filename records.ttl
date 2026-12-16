@@ -1,0 +1,27 @@
+# Processing records for the condition shapes (paper, Section 6.5, Listing 7).
+
+@prefix dpv:     <https://w3id.org/dpv#> .
+@prefix loc:     <https://w3id.org/dpv/loc#> .
+@prefix tech:    <https://w3id.org/dpv/tech#> .
+@prefix hapt:    <https://tyttikatariina.github.io/HAPT/#> .
+@prefix ex:      <https://example.org/impacto-shapes#> .
+
+# Large-scale processing of special category data in Ireland
+ex:EX2-Processing a ex:ProcessingRecord, dpv:Process ;
+    dpv:hasJurisdiction loc:IE ;
+    dpv:hasProcessingScale dpv:LargeScaleProcessing ;
+    dpv:hasPersonalData dpv:SpecialCategoryPersonalData .
+
+# Austrian image monitoring
+ex:AT-CCTV-Processing a ex:ProcessingRecord, dpv:Process ;
+    dpv:hasJurisdiction loc:AT ;
+    dpv:hasPurpose hapt:dpv-Monitoring ;
+    dpv:hasData tech:ImageContent .
+
+# Czech customer-service processing
+ex:CZ-Shop-Processing a ex:ProcessingRecord, dpv:Process ;
+    dpv:hasJurisdiction loc:CZ ;
+    dpv:hasHumanSubject dpv:Customer ;
+    dpv:hasLocation hapt:dpv-MemberStateTerritory ;
+    dpv:hasPurpose dpv:ServiceProvision ;
+    hapt:dpv-isExpressedInLanguage hapt:dpv-NationalLanguage .

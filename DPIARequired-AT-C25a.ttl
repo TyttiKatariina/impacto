@@ -1,0 +1,37 @@
+# SHACL shape for IMPACTO condition ex:DPIARequired-AT-C25a
+# IMPACTO, https://github.com/tyttikatariina/IMPACTO
+# Each shape translates one IMPACTO condition individual and FAILS when a processing record meets the
+# condition (AIRO convention): a violation means "this condition applies to this record". The shapes
+# target ex:ProcessingRecord. A not-required shape has severity sh:Info (a candidate DPIA exemption).
+
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix dpv:     <https://w3id.org/dpv#> .
+@prefix loc:     <https://w3id.org/dpv/loc#> .
+@prefix tech:    <https://w3id.org/dpv/tech#> .
+@prefix hapt:    <https://tyttikatariina.github.io/HAPT/#> .
+@prefix dct:     <http://purl.org/dc/terms/> .
+@prefix eu-gdpr: <https://w3id.org/dpv/legal/eu/gdpr#> .
+@prefix at:      <https://w3id.org/dpv/legal/at#> .
+@prefix cz:      <https://w3id.org/dpv/legal/cz#> .
+@prefix ex:      <https://example.org/impacto-shapes#> .
+
+#<https://example.org/impacto-shapes#>
+#    dct:conformsTo <https://www.w3.org/TR/shacl> ;
+#    dct:description "SHACL shapes for determining whether a DPIA is required, from the IMPACTO conditions." ;
+#    dct:license <https://creativecommons.org/licenses/by/4.0> ;
+#    dct:creator "Tytti Rintamäki" ;
+#    dct:modified "2026-12-16"^^xsd:date ;
+#    dct:source "GDPR Art. 35; DPIA required and not-required lists of the EU/EEA supervisory authorities"@en .
+
+# Listing 5. Required Austrian condition at:C25a
+ex:DPIARequired-AT-C25a a sh:NodeShape ;
+    sh:targetClass ex:ProcessingRecord ;
+    dct:source at:C25a ;
+    sh:severity sh:Violation ;
+    sh:message "DPIA required under the Austrian DPA list: monitoring of data subjects by image processing (at:C25a)"@en ;
+    sh:not [
+        a sh:NodeShape ;
+        sh:property [ sh:path dpv:hasJurisdiction ; sh:hasValue loc:AT ] ;
+        sh:property [ sh:path dpv:hasPurpose ; sh:hasValue hapt:dpv-Monitoring ] ;
+        sh:property [ sh:path dpv:hasData ; sh:hasValue tech:ImageContent ]
+    ] .

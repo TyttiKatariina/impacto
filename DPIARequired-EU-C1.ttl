@@ -1,0 +1,36 @@
+# SHACL shape for IMPACTO condition ex:DPIARequired-EU-C1
+# IMPACTO, https://github.com/tyttikatariina/IMPACTO
+# Each shape translates one IMPACTO condition individual and FAILS when a processing record meets the
+# condition (AIRO convention): a violation means "this condition applies to this record". The shapes
+# target ex:ProcessingRecord. A not-required shape has severity sh:Info (a candidate DPIA exemption).
+
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix dpv:     <https://w3id.org/dpv#> .
+@prefix loc:     <https://w3id.org/dpv/loc#> .
+@prefix tech:    <https://w3id.org/dpv/tech#> .
+@prefix hapt:    <https://tyttikatariina.github.io/HAPT/#> .
+@prefix dct:     <http://purl.org/dc/terms/> .
+@prefix eu-gdpr: <https://w3id.org/dpv/legal/eu/gdpr#> .
+@prefix at:      <https://w3id.org/dpv/legal/at#> .
+@prefix cz:      <https://w3id.org/dpv/legal/cz#> .
+@prefix ex:      <https://example.org/impacto-shapes#> .
+
+#<https://example.org/impacto-shapes#>
+#    dct:conformsTo <https://www.w3.org/TR/shacl> ;
+#    dct:description "SHACL shapes for determining whether a DPIA is required, from the IMPACTO conditions." ;
+#    dct:license <https://creativecommons.org/licenses/by/4.0> ;
+#    dct:creator "Tytti Rintamäki" ;
+#    dct:modified "2026-12-16"^^xsd:date ;
+#    dct:source "GDPR Art. 35; DPIA required and not-required lists of the EU/EEA supervisory authorities"@en .
+
+# Listing 4. Required GDPR condition eu-gdpr:C1 (Art. 35(3)(b))
+ex:DPIARequired-EU-C1 a sh:NodeShape ;
+    sh:targetClass ex:ProcessingRecord ;
+    dct:source eu-gdpr:C1 ;
+    sh:severity sh:Violation ;
+    sh:message "DPIA required: GDPR Art. 35(3)(b), large-scale processing of special category data (eu-gdpr:C1)"@en ;
+    sh:not [
+        a sh:NodeShape ;
+        sh:property [ sh:path dpv:hasProcessingScale ; sh:hasValue dpv:LargeScaleProcessing ] ;
+        sh:property [ sh:path dpv:hasPersonalData ; sh:hasValue dpv:SpecialCategoryPersonalData ]
+    ] .
