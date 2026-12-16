@@ -129,7 +129,7 @@
   <section id="sparql">
     <h2>SPARQL queries and results</h2>
     <p>Every query runs over <code>impacto.rdf</code>, <code>impacto-proposed-concepts.ttl</code>, <code>example.ttl</code>,
-      <code>DPIARequiredConditions.ttl</code>, <code>DPIANotRequiredConditions.ttl</code> and the DPV 2.3 modules, with Apache Jena ARQ.
+      <code>DPIARequiredConditions.ttl</code>, <code>DPIANotRequiredConditions.ttl</code> and the DPV  modules, with Apache Jena ARQ.
       The same results are obtained with <code>impacto.rdf</code> alone. A question is answered when its query returns rows.</p>
     <section id="cq1">
       <h3>CQ1: When is a DPIA required?</h3>
@@ -141,7 +141,7 @@
 # conditions, which have none, are also returned. One row per condition; jurisdictions and
 # sources are joined with spaces.
 # Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
-#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+#       + DPIANotRequiredConditions.ttl + DPV  (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
 
 PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
@@ -178,7 +178,7 @@ ORDER BY ?condition
 # The provisional exemption entries eu-gdpr:CN2, eu-gdpr:CN3, es:CN59 and es:CN60 are left out,
 # because DPIA exemptions are future work (paper, Section 8).
 # Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
-#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+#       + DPIANotRequiredConditions.ttl + DPV  (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
 
 PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
@@ -219,7 +219,7 @@ ORDER BY ?condition
 # documentation, expiry, the process described, responsible entity, jurisdiction, assessments,
 # the step after it). Risks and measures are left to CQ4 and CQ5.
 # Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
-#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+#       + DPIANotRequiredConditions.ttl + DPV  (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
 
 PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
@@ -252,7 +252,7 @@ ORDER BY ?procedure ?property ?value
 # Group: CQG1 DPIA
 # The risks of each DPIA procedure, with their type, level, risk sources and consequences.
 # Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
-#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+#       + DPIANotRequiredConditions.ttl + DPV  (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
 
 PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
@@ -284,7 +284,7 @@ ORDER BY ?procedure ?risk
 # The measures of each DPIA procedure, with their kind, type, implementation status and the risks
 # they mitigate.
 # Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
-#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+#       + DPIANotRequiredConditions.ttl + DPV  (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
 
 PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
@@ -316,7 +316,7 @@ ORDER BY ?procedure ?measure
 # The eu-gdpr:DPIAOutcome of each impact assessment, its outcome status, the procedure it follows
 # and the residual risk level recorded by that procedure.
 # Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
-#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+#       + DPIANotRequiredConditions.ttl + DPV  (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
 
 PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
@@ -349,7 +349,7 @@ ORDER BY ?impactAssessment
 # condition has (labels, definitions, sources and jurisdiction aside). A condition with no
 # jurisdiction is a GDPR or EDPB condition and is reported as loc:EU.
 # Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
-#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+#       + DPIANotRequiredConditions.ttl + DPV  (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
 
 PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
@@ -395,7 +395,7 @@ ORDER BY ?process ?jurisdiction
 # Pattern of Listing 9: the impact assessment, its process and the Annex III justification of a
 # FRIA necessity assessment with the status impacto:eu-aiact-FRIARequired.
 # Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
-#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+#       + DPIANotRequiredConditions.ttl + DPV  (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
 
 PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
@@ -428,7 +428,7 @@ ORDER BY ?impactAssessment
 # The same pattern for a FRIA necessity assessment with the status impacto:eu-aiact-FRIANotRequired
 # or impacto:eu-aiact-FRIAExempt (Section 5.1 of the paper). The justification is OPTIONAL.
 # Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
-#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+#       + DPIANotRequiredConditions.ttl + DPV  (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
 
 PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
@@ -463,7 +463,7 @@ ORDER BY ?impactAssessment
 # (tasks, period and frequency of use, affected groups, documentation, jurisdiction, the step
 # after it). Harms and measures are left to CQ11 and CQ12.
 # Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
-#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+#       + DPIANotRequiredConditions.ttl + DPV  (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
 
 PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
@@ -496,7 +496,7 @@ ORDER BY ?procedure ?property ?value
 # The harms recorded by each FRIA procedure, the fundamental right each affects, its risk level and
 # the groups affected, with the FRIA risk status of the outcome that follows the procedure.
 # Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
-#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+#       + DPIANotRequiredConditions.ttl + DPV  (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
 
 PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
@@ -530,7 +530,7 @@ ORDER BY ?procedure ?harm
 # The measures of each FRIA procedure (human oversight, internal governance, complaint and redress),
 # with their type and their parts.
 # Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
-#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+#       + DPIANotRequiredConditions.ttl + DPV  (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
 
 PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
@@ -560,7 +560,7 @@ ORDER BY ?procedure ?measure
 # The impacto:eu-aiact-FRIAOutcome of each impact assessment: its outcome status (permits or prohibits
 # deployment, or requires consultation) and its FRIA risk status.
 # Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
-#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+#       + DPIANotRequiredConditions.ttl + DPV  (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
 
 PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
@@ -592,7 +592,7 @@ ORDER BY ?impactAssessment
 # The impacto:eu-aiact-FRIANotification of each impact assessment, who received it, the recipient&#x27;s
 # type, the notification status (sent or pending), and the outcome it reports.
 # Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
-#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+#       + DPIANotRequiredConditions.ttl + DPV  (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
 
 PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
