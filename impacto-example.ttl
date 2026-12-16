@@ -1,0 +1,119 @@
+@prefix : <https://tyttikatariina.github.io/IMPACTO/simple-example> .
+@prefix ex: <https://tyttikatariina.github.io/IMPACTO/simple-example#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dpv: <https://w3id.org/dpv#> .
+@prefix risk: <https://w3id.org/dpv/risk#> .
+@prefix loc: <https://w3id.org/dpv/loc#> .
+@prefix eu-gdpr: <https://w3id.org/dpv/legal/eu/gdpr#> .
+@prefix eu-aiact: <https://w3id.org/dpv/legal/eu/aiact#> .
+@prefix eu-rights: <https://w3id.org/dpv/rights/eu#> .
+@prefix impacto: <https://tyttikatariina.github.io/IMPACTO/#> .
+@base <https://tyttikatariina.github.io/IMPACTO/simple-example> .
+
+<https://tyttikatariina.github.io/IMPACTO/simple-example> rdfs:label "IMPACTO simple example"@en .
+
+#################################################################
+#    Properties
+#################################################################
+
+dpv:hasProcess rdf:type rdf:Property .
+dpv:hasAssessment rdf:type rdf:Property .
+dpv:hasStatus rdf:type rdf:Property .
+dpv:hasJustification rdf:type rdf:Property .
+dpv:hasJurisdiction rdf:type rdf:Property .
+dpv:hasContext rdf:type rdf:Property .
+dpv:hasRisk rdf:type rdf:Property .
+dpv:hasTechnicalMeasure rdf:type rdf:Property .
+dpv:hasImpact rdf:type rdf:Property .
+dpv:hasImpactOn rdf:type rdf:Property .
+dpv:hasOrganisationalMeasure rdf:type rdf:Property .
+dpv:hasRecipient rdf:type rdf:Property .
+dpv:isBefore rdf:type rdf:Property .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+dpv:ImpactAssessment rdf:type rdfs:Class .
+dpv:Process rdf:type rdfs:Class .
+eu-gdpr:DPIANecessityAssessment rdf:type rdfs:Class .
+eu-gdpr:DPIAProcedure rdf:type rdfs:Class .
+eu-gdpr:DPIAOutcome rdf:type rdfs:Class .
+impacto:eu-gdpr-DPIARequiredProcess rdf:type rdfs:Class .
+impacto:eu-aiact-FRIANecessityAssessment rdf:type rdfs:Class .
+impacto:eu-aiact-FRIAProcedure rdf:type rdfs:Class .
+impacto:eu-aiact-FRIAOutcome rdf:type rdfs:Class .
+impacto:eu-aiact-FRIANotification rdf:type rdfs:Class .
+impacto:risk-DataConfidentialityThreat rdf:type rdfs:Class .
+impacto:risk-FundamentalRightsHarm rdf:type rdfs:Class .
+impacto:dpv-CybersecurityMeasure rdf:type rdfs:Class .
+impacto:eu-aiact-HumanOversightAuthority rdf:type rdfs:Class .
+eu-aiact:MarketSurveillanceAuthority rdf:type rdfs:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  the process (CQ1, CQ7, CQ8)
+ex:credit_scoring rdf:type impacto:eu-gdpr-DPIARequiredProcess ;
+                  dpv:hasContext dpv:InnovativeUseofNewTechnologies ;
+                  dpv:hasJurisdiction loc:IE .
+
+###  DPIA: necessity (CQ1), procedure (CQ3), risk (CQ4), measure (CQ5), outcome (CQ6)
+ex:dpia_necessity rdf:type eu-gdpr:DPIANecessityAssessment ;
+                  dpv:hasStatus eu-gdpr:DPIARequired ;
+                  dpv:hasJustification eu-gdpr:C9 ;
+                  dpv:isBefore ex:dpia_procedure .
+
+ex:dpia_procedure rdf:type eu-gdpr:DPIAProcedure ;
+                  dpv:hasRisk ex:disclosure_of_financial_data ;
+                  dpv:hasTechnicalMeasure ex:encryption ;
+                  dpv:isBefore ex:dpia_outcome .
+
+ex:disclosure_of_financial_data rdf:type impacto:risk-DataConfidentialityThreat .
+
+ex:encryption rdf:type impacto:dpv-CybersecurityMeasure .
+
+ex:dpia_outcome rdf:type eu-gdpr:DPIAOutcome ;
+                dpv:hasStatus eu-gdpr:DPIAOutcomeRisksMitigated .
+
+###  FRIA: necessity (CQ8), procedure (CQ10), harm (CQ11), measure (CQ12), outcome (CQ13), notification (CQ14)
+ex:fria_necessity rdf:type impacto:eu-aiact-FRIANecessityAssessment ;
+                  dpv:hasStatus impacto:eu-aiact-FRIARequired ;
+                  dpv:hasJustification eu-aiact:HighRiskAISystem-AnnexIII-5-b ;
+                  dpv:isBefore ex:fria_procedure .
+
+ex:fria_procedure rdf:type impacto:eu-aiact-FRIAProcedure ;
+                  dpv:hasImpact ex:discrimination ;
+                  dpv:hasOrganisationalMeasure ex:loan_officer_override ;
+                  dpv:isBefore ex:fria_outcome .
+
+ex:discrimination rdf:type impacto:risk-FundamentalRightsHarm ;
+                  dpv:hasImpactOn eu-rights:A21-NonDiscrimination .
+
+ex:loan_officer_override rdf:type impacto:eu-aiact-HumanOversightAuthority .
+
+ex:fria_outcome rdf:type impacto:eu-aiact-FRIAOutcome ;
+                dpv:hasStatus impacto:eu-aiact-FRIAIndicatesHighRisk ,
+                              impacto:eu-aiact-FRIAPermitsDeployment ;
+                dpv:isBefore ex:fria_notification .
+
+ex:fria_notification rdf:type impacto:eu-aiact-FRIANotification ;
+                     dpv:hasRecipient ex:market_surveillance_authority ;
+                     dpv:hasStatus impacto:eu-aiact-FRIANotificationSent .
+
+ex:market_surveillance_authority rdf:type eu-aiact:MarketSurveillanceAuthority .
+
+###  the central individual: one impact assessment linking the process and every step
+ex:credit_scoring_impact_assessment rdf:type dpv:ImpactAssessment ;
+                                    dpv:hasProcess ex:credit_scoring ;
+                                    dpv:hasAssessment ex:dpia_necessity ,
+                                                      ex:dpia_procedure ,
+                                                      ex:dpia_outcome ,
+                                                      ex:fria_necessity ,
+                                                      ex:fria_procedure ,
+                                                      ex:fria_outcome ,
+                                                      ex:fria_notification .
