@@ -1,0 +1,157 @@
+# IMPACTO competency question queries (CQ1-CQ14)
+# One query per competency question. Data: impacto.rdf, DPIARequiredConditions.ttl,
+# DPIANotRequiredConditions.ttl, example.ttl and the DPV 2.3 modules.
+# Fuller versions, with all their columns, are in evaluation/sparql/cq01.rq ... cq14.rq.
+
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX dct:      <http://purl.org/dc/terms/>
+PREFIX dpv:      <https://w3id.org/dpv#>
+PREFIX risk:     <https://w3id.org/dpv/risk#>
+PREFIX loc:      <https://w3id.org/dpv/loc#>
+PREFIX eu-gdpr:  <https://w3id.org/dpv/legal/eu/gdpr#>
+PREFIX eu-aiact: <https://w3id.org/dpv/legal/eu/aiact#>
+PREFIX impacto:  <https://tyttikatariina.github.io/IMPACTO/#>
+
+
+#################################################################
+#    CQG1 Data Protection Impact Assessment (GDPR Art. 35)
+#################################################################
+
+# CQ1. When is a DPIA required?
+SELECT ?condition ?definition ?source ?jurisdiction
+	WHERE { ?condition a impacto:eu-gdpr-DPIARequiredProcess ;
+	                   dct:source ?source .
+	        FILTER NOT EXISTS { ?anyAssessment dpv:hasProcess ?condition }
+	        OPTIONAL { ?condition skos:definition ?definition }
+	        OPTIONAL { ?condition dpv:hasJurisdiction ?jurisdiction } }
+
+
+# CQ2. When is a DPIA not required?
+SELECT ?condition ?definition ?source ?jurisdiction ?exclusion
+	WHERE { ?condition a impacto:eu-gdpr-DPIANotRequiredProcess ;
+	                   skos:definition ?definition ;
+	                   dct:source ?source ;
+	                   dpv:hasJurisdiction ?jurisdiction .
+	        OPTIONAL { ?condition dpv:isNotApplicableFor ?exclusion } }
+
+
+# CQ3. How is the procedure of conducting a DPIA represented?
+SELECT ?impactAssessment ?necessity ?procedure ?outcome ?scope ?responsibleEntity
+	WHERE { ?impactAssessment dpv:hasAssessment ?procedure .
+	        ?procedure a eu-gdpr:DPIAProcedure .
+	        OPTIONAL { ?necessity dpv:isBefore ?procedure }
+	        OPTIONAL { ?procedure dpv:isBefore ?outcome }
+	        OPTIONAL { ?procedure dpv:hasScope ?scope }
+	        OPTIONAL { ?procedure dpv:hasResponsibleEntity ?responsibleEntity } }
+
+
+# CQ4. What risks were identified in a DPIA?
+SELECT ?procedure ?risk ?riskLevel ?riskSource ?consequence
+	WHERE { ?procedure a eu-gdpr:DPIAProcedure ;
+	                   dpv:hasRisk ?risk .
+	        OPTIONAL { ?risk dpv:hasRiskLevel ?riskLevel }
+	        OPTIONAL { ?risk risk:hasRiskSource ?riskSource }
+	        OPTIONAL { ?risk dpv:hasConsequence ?consequence } }
+
+
+# CQ5. What risk mitigation measures were implemented in a DPIA?
+SELECT ?procedure ?measure ?status ?risk
+	WHERE { ?procedure a eu-gdpr:DPIAProcedure ;
+	                   dpv:hasTechnicalMeasure|dpv:hasOrganisationalMeasure|dpv:hasLegalMeasure ?measure .
+	        OPTIONAL { ?measure dpv:hasStatus ?status }
+	        OPTIONAL { ?risk dpv:isMitigatedByMeasure ?measure } }
+
+
+# CQ6. What are the outcomes of a DPIA?
+SELECT ?impactAssessment ?outcome ?status
+	WHERE { ?impactAssessment dpv:hasAssessment ?outcome .
+	        ?outcome a eu-gdpr:DPIAOutcome ;
+	                 dpv:hasStatus ?status . }
+
+
+# CQ7. In which jurisdictions does this process require a DPIA?
+# A process meets a condition when it has every value the condition has (definition, source and
+# jurisdiction aside). GDPR and EDPB conditions have no jurisdiction and apply in the whole EU.
+SELECT DISTINCT ?process ?jurisdiction ?condition
+	WHERE { ?impactAssessment dpv:hasProcess ?process .
+	        ?process a impacto:eu-gdpr-DPIARequiredProcess .
+	        ?condition a impacto:eu-gdpr-DPIARequiredProcess ;
+	                   ?p ?o .
+	        FILTER NOT EXISTS { ?anyAssessment dpv:hasProcess ?condition }
+	        FILTER (?p NOT IN (rdf:type, skos:definition, dct:source, dct:identifier, dpv:hasJurisdiction))
+	        FILTER NOT EXISTS { ?condition ?p2 ?o2 .
+	                            FILTER (?p2 NOT IN (rdf:type, skos:definition, dct:source, dct:identifier, dpv:hasJurisdiction))
+	                            FILTER NOT EXISTS { ?process ?p2 ?o2 } }
+	        OPTIONAL { ?condition dpv:hasJurisdiction ?conditionJurisdiction }
+	        BIND (COALESCE(?conditionJurisdiction, loc:EU) AS ?jurisdiction) }
+
+
+#################################################################
+#    CQG2 Fundamental Rights Impact Assessment (AI Act Art. 27)
+#################################################################
+
+# CQ8. How is a process that requires a FRIA represented?
+SELECT ?impactAssessment ?process ?justification
+	WHERE { ?impactAssessment a dpv:ImpactAssessment ;
+	                          dpv:hasProcess ?process ;
+	                          dpv:hasAssessment ?necessity .
+	        ?necessity a impacto:eu-aiact-FRIANecessityAssessment ;
+	                   dpv:hasStatus impacto:eu-aiact-FRIARequired ;
+	                   dpv:hasJustification ?justification . }
+
+
+# CQ9. How is a process that does not require a FRIA represented?
+SELECT ?impactAssessment ?process ?status ?justification
+	WHERE { ?impactAssessment a dpv:ImpactAssessment ;
+	                          dpv:hasProcess ?process ;
+	                          dpv:hasAssessment ?necessity .
+	        ?necessity a impacto:eu-aiact-FRIANecessityAssessment ;
+	                   dpv:hasStatus ?status .
+	        FILTER (?status IN (impacto:eu-aiact-FRIANotRequired, impacto:eu-aiact-FRIAExempt))
+	        OPTIONAL { ?necessity dpv:hasJustification ?justification } }
+
+
+# CQ10. How is the procedure of conducting a FRIA represented?
+SELECT ?impactAssessment ?necessity ?procedure ?outcome ?task ?affectedGroup
+	WHERE { ?impactAssessment dpv:hasAssessment ?procedure .
+	        ?procedure a impacto:eu-aiact-FRIAProcedure .
+	        OPTIONAL { ?necessity dpv:isBefore ?procedure }
+	        OPTIONAL { ?procedure dpv:isBefore ?outcome }
+	        OPTIONAL { ?procedure dpv:hasContext ?task . ?task a impacto:eu-aiact-Task }
+	        OPTIONAL { ?procedure dpv:hasHumanSubject ?affectedGroup } }
+
+
+# CQ11. What risks were identified in a FRIA?
+SELECT ?procedure ?harm ?right ?riskLevel ?riskStatus
+	WHERE { ?procedure a impacto:eu-aiact-FRIAProcedure ;
+	                   dpv:hasImpact ?harm .
+	        OPTIONAL { ?harm dpv:hasImpactOn ?right }
+	        OPTIONAL { ?harm dpv:hasRiskLevel ?riskLevel }
+	        OPTIONAL { ?procedure dpv:isBefore ?outcome .
+	                   ?outcome a impacto:eu-aiact-FRIAOutcome ;
+	                            dpv:hasStatus ?riskStatus .
+	                   ?riskStatus skos:broader impacto:eu-aiact-FRIARiskStatus } }
+
+
+# CQ12. What risk mitigation measures were implemented in a FRIA?
+SELECT ?procedure ?measure ?measureType
+	WHERE { ?procedure a impacto:eu-aiact-FRIAProcedure ;
+	                   dpv:hasOrganisationalMeasure ?measure .
+	        ?measure a ?measureType . }
+
+
+# CQ13. What are the outcomes of a FRIA?
+SELECT ?impactAssessment ?outcome ?status
+	WHERE { ?impactAssessment dpv:hasAssessment ?outcome .
+	        ?outcome a impacto:eu-aiact-FRIAOutcome ;
+	                 dpv:hasStatus ?status . }
+
+
+# CQ14. Who has been notified of the outcomes of a FRIA?
+SELECT ?impactAssessment ?notification ?recipient ?status
+	WHERE { ?impactAssessment dpv:hasAssessment ?notification .
+	        ?notification a impacto:eu-aiact-FRIANotification ;
+	                      dpv:hasRecipient ?recipient ;
+	                      dpv:hasStatus ?status . }
