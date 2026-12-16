@@ -12,7 +12,7 @@
       latestVersion: "https://tyttikatariina.github.io/IMPACTO/competency-questions.html",
       shortName: "IMPACTO-CQ",
       title: "IMPACTO Competency Questions and Evaluation",
-      subtitle: "Requirements, worked examples, SPARQL queries and SHACL shapes for IMPACTO version 1.0",
+      subtitle: "The 14 competency questions, their SPARQL queries and the SHACL condition shapes",
       edDraftURI: "https://tyttikatariina.github.io/IMPACTO/competency-questions.html",
       github: { repoURL: "https://github.com/tyttikatariina/IMPACTO", branch: "main" },
       editors: [{ "name": "Tytti Rintamäki", "company": "ADAPT Centre, Dublin City University" }],
@@ -52,12 +52,12 @@
     <p>This page sets out the requirements of <a href="https://tyttikatariina.github.io/IMPACTO/">IMPACTO</a> as an Ontology Requirements
       Specification Document (ORSD) and the 14 competency questions that IMPACTO must answer about the Data Protection Impact Assessment (DPIA)
       under the <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR</a> and the Fundamental Rights Impact Assessment (FRIA) under the <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">EU AI Act</a>.
-      It evaluates IMPACTO against those questions using three worked deployments, a SPARQL query for each question,
-      and SHACL shapes that check both the ontology and assessment records built with it.</p>
+      Each question is answered by a SPARQL query over IMPACTO, the condition files and the worked examples. The DPIA conditions are
+      also translated into SHACL shapes that check processing records.</p>
   </section>
 
   <section id="sotd">
-    <p>This document accompanies IMPACTO version 1.0. All the files referred to here are in the
+    <p>This document accompanies IMPACTO and was updated on 16 December 2026 for the 14 competency questions (CQG1 DPIA, CQG2 FRIA). All the files referred to here are in the
       <a href="https://github.com/tyttikatariina/IMPACTO">IMPACTO GitHub repository</a>.</p>
   </section>
 
@@ -83,320 +83,291 @@
     </table>
   </section>
 
+
   <section id="cqs">
-    <h2>Competency Questions</h2>
-    <p>The competency questions are the functional requirements of IMPACTO. Each is derived from a provision of the GDPR or the AI Act.
-      The table lists the concepts and relations that answer each question; for every question except CQ4 and CQ10, these are exactly the terms its SPARQL query checks.
-      Concepts in the <code>impacto:</code> namespace are defined in
-      <a href="https://tyttikatariina.github.io/IMPACTO/">IMPACTO</a>; all others are reused from <a href="https://w3id.org/dpv">DPV</a> and its extensions (NFR1).</p>
+    <h2>Competency questions</h2>
     <table>
-      <thead><tr><th style="width:6%">ID</th><th style="width:22%">Competency question</th><th style="width:14%">Law</th><th>Concepts</th><th style="width:22%">Relations</th></tr></thead>
+      <thead><tr><th>Id</th><th>Competency question</th><th>Query</th><th>Rows</th><th>Answered</th></tr></thead>
       <tbody>
-<tr class="group"><td colspan="5">CQG1: Data Protection Impact Assessment (GDPR)</td></tr>
-<tr><td><a href="#cq1">CQ1</a></td><td>How is a process that requires a DPIA represented?</td><td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR Art. 35(1), 35(3), 35(4)</a></td><td><a href="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAProcess"><code>impacto:eu-gdpr-DPIAProcess</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIARequiredProcess"><code>impacto:eu-gdpr-DPIARequiredProcess</code></a>, <a href="https://w3id.org/dpv/legal/eu/gdpr#DPIANecessityAssessment"><code>eu-gdpr:DPIANecessityAssessment</code></a>, <a href="https://w3id.org/dpv/legal/eu/gdpr#DPIARequired"><code>eu-gdpr:DPIARequired</code></a></td><td><a href="https://w3id.org/dpv#hasProcess"><code>dpv:hasProcess</code></a>, <a href="https://w3id.org/dpv#hasAssessment"><code>dpv:hasAssessment</code></a>, <a href="https://w3id.org/dpv#hasStatus"><code>dpv:hasStatus</code></a>, <a href="https://w3id.org/dpv#hasJustification"><code>dpv:hasJustification</code></a></td></tr>
-<tr><td><a href="#cq2">CQ2</a></td><td>What are the roles associated with a DPIA?</td><td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR Art. 35(1), 35(2)</a></td><td><a href="https://w3id.org/dpv#DataController"><code>dpv:DataController</code></a>, <a href="https://w3id.org/dpv#DataProtectionOfficer"><code>dpv:DataProtectionOfficer</code></a>, <a href="https://w3id.org/dpv#ConsultationWithDPO"><code>dpv:ConsultationWithDPO</code></a></td><td><a href="https://w3id.org/dpv#hasResponsibleEntity"><code>dpv:hasResponsibleEntity</code></a>, <a href="https://w3id.org/dpv#hasDataController"><code>dpv:hasDataController</code></a>, <a href="https://w3id.org/dpv#hasDataProtectionOfficer"><code>dpv:hasDataProtectionOfficer</code></a>, <a href="https://w3id.org/dpv#hasOrganisationalMeasure"><code>dpv:hasOrganisationalMeasure</code></a></td></tr>
-<tr><td><a href="#cq3">CQ3</a></td><td>How is a process that does not require a DPIA represented?</td><td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR Art. 35(5), 35(10)</a></td><td><a href="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIANotRequiredProcess"><code>impacto:eu-gdpr-DPIANotRequiredProcess</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#dpv-DPIAExemption"><code>impacto:dpv-DPIAExemption</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#dpv-DPIAExemptionA35"><code>impacto:dpv-DPIAExemptionA35</code></a>, <a href="https://w3id.org/dpv/legal/eu/gdpr#DPIANecessityAssessment"><code>eu-gdpr:DPIANecessityAssessment</code></a>, <a href="https://w3id.org/dpv/legal/eu/gdpr#DPIANotRequired"><code>eu-gdpr:DPIANotRequired</code></a></td><td><a href="https://w3id.org/dpv#hasProcess"><code>dpv:hasProcess</code></a>, <a href="https://w3id.org/dpv#hasAssessment"><code>dpv:hasAssessment</code></a>, <a href="https://w3id.org/dpv#hasStatus"><code>dpv:hasStatus</code></a>, <a href="https://w3id.org/dpv#hasJustification"><code>dpv:hasJustification</code></a></td></tr>
-<tr><td><a href="#cq4">CQ4</a></td><td>In which jurisdictions does this process always require a DPIA?</td><td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR Art. 3, 35(4), 35(5)</a></td><td><a href="https://w3id.org/dpv#Jurisdiction"><code>dpv:Jurisdiction</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIARequiredProcess"><code>impacto:eu-gdpr-DPIARequiredProcess</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#dpv-DataSubjectGoodsOffer"><code>impacto:dpv-DataSubjectGoodsOffer</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#dpv-DataSubjectServicesOffer"><code>impacto:dpv-DataSubjectServicesOffer</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#dpv-DataSubjectBehaviourMonitoring"><code>impacto:dpv-DataSubjectBehaviourMonitoring</code></a></td><td><a href="https://w3id.org/dpv#hasJurisdiction"><code>dpv:hasJurisdiction</code></a>, <a href="https://w3id.org/dpv#hasPurpose"><code>dpv:hasPurpose</code></a></td></tr>
-<tr><td><a href="#cq5">CQ5</a></td><td>How is the procedure of conducting a DPIA represented?</td><td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR Art. 35(7), 35(9)</a></td><td><a href="https://w3id.org/dpv/legal/eu/gdpr#DPIAProcedure"><code>eu-gdpr:DPIAProcedure</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIARequiredProcess"><code>impacto:eu-gdpr-DPIARequiredProcess</code></a>, <a href="https://w3id.org/dpv/legal/eu/gdpr#NecessityAssessment"><code>eu-gdpr:NecessityAssessment</code></a>, <a href="https://w3id.org/dpv/legal/eu/gdpr#ProportionalityAssessment"><code>eu-gdpr:ProportionalityAssessment</code></a>, <a href="https://w3id.org/dpv#Risk"><code>dpv:Risk</code></a>, <a href="https://w3id.org/dpv#TechnicalMeasure"><code>dpv:TechnicalMeasure</code></a>, <a href="https://w3id.org/dpv#OrganisationalMeasure"><code>dpv:OrganisationalMeasure</code></a>, <a href="https://w3id.org/dpv/legal/eu/gdpr#DPIAOutcome"><code>eu-gdpr:DPIAOutcome</code></a></td><td><a href="https://w3id.org/dpv#hasAssessment"><code>dpv:hasAssessment</code></a>, <a href="https://w3id.org/dpv#hasContext"><code>dpv:hasContext</code></a>, <a href="https://w3id.org/dpv#hasRisk"><code>dpv:hasRisk</code></a>, <a href="https://w3id.org/dpv#hasTechnicalMeasure"><code>dpv:hasTechnicalMeasure</code></a>, <a href="https://w3id.org/dpv#hasOrganisationalMeasure"><code>dpv:hasOrganisationalMeasure</code></a>, <a href="https://w3id.org/dpv#isBefore"><code>dpv:isBefore</code></a></td></tr>
-<tr><td><a href="#cq6">CQ6</a></td><td>How are changes in the risk of processing operations categorised, and how is the review of the DPIA recorded?</td><td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR Art. 35(11)</a></td><td><a href="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-RiskChangeCategory"><code>impacto:eu-gdpr-RiskChangeCategory</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-PredeterminedRiskChange"><code>impacto:eu-gdpr-PredeterminedRiskChange</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-NonpredeterminedRiskChange"><code>impacto:eu-gdpr-NonpredeterminedRiskChange</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAReviewStatus"><code>impacto:eu-gdpr-DPIAReviewStatus</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAReviewPending"><code>impacto:eu-gdpr-DPIAReviewPending</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAReviewComplete"><code>impacto:eu-gdpr-DPIAReviewComplete</code></a></td><td><a href="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-hasRiskChangeCategory"><code>impacto:eu-gdpr-hasRiskChangeCategory</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-hasChangeDescription"><code>impacto:eu-gdpr-hasChangeDescription</code></a>, <a href="https://w3id.org/dpv#hasStatus"><code>dpv:hasStatus</code></a></td></tr>
-<tr><td><a href="#cq7">CQ7</a></td><td>Which authority must be consulted after the DPIA?</td><td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR Art. 36(1)</a></td><td><a href="https://w3id.org/dpv/legal/eu/gdpr#DPIAOutcome"><code>eu-gdpr:DPIAOutcome</code></a>, <a href="https://w3id.org/dpv/legal/eu/gdpr#DPIAOutcomeDPAConsultation"><code>eu-gdpr:DPIAOutcomeDPAConsultation</code></a>, <a href="https://w3id.org/dpv#DataProtectionAuthority"><code>dpv:DataProtectionAuthority</code></a>, <a href="https://w3id.org/dpv/legal/eu/gdpr#LeadSupervisoryAuthority"><code>eu-gdpr:LeadSupervisoryAuthority</code></a></td><td><a href="https://w3id.org/dpv#hasStatus"><code>dpv:hasStatus</code></a>, <a href="https://w3id.org/dpv#hasAuthority"><code>dpv:hasAuthority</code></a></td></tr>
-<tr class="group"><td colspan="5">CQG2: Fundamental Rights Impact Assessment (AI Act)</td></tr>
-<tr><td><a href="#cq8">CQ8</a></td><td>How is a process that requires a FRIA represented?</td><td><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act Art. 27(1)</a></td><td><a href="https://w3id.org/dpv/legal/eu/aiact#HighRiskAISystem"><code>eu-aiact:HighRiskAISystem</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityAssessment"><code>impacto:eu-aiact-FRIANecessityAssessment</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIARequired"><code>impacto:eu-aiact-FRIARequired</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityDetermination"><code>impacto:eu-aiact-FRIANecessityDetermination</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-NotExempt"><code>impacto:eu-aiact-NotExempt</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-PublicLawGovernedDeployer"><code>impacto:eu-aiact-PublicLawGovernedDeployer</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-PublicServiceProvidingPrivateEntityDeployer"><code>impacto:eu-aiact-PublicServiceProvidingPrivateEntityDeployer</code></a></td><td><a href="https://w3id.org/dpv#hasProcess"><code>dpv:hasProcess</code></a>, <a href="https://w3id.org/dpv#hasAssessment"><code>dpv:hasAssessment</code></a>, <a href="https://w3id.org/dpv#hasStatus"><code>dpv:hasStatus</code></a>, <a href="https://w3id.org/dpv#hasContext"><code>dpv:hasContext</code></a>, <a href="https://w3id.org/dpv#isImplementedUsingTechnology"><code>dpv:isImplementedUsingTechnology</code></a>, <a href="https://w3id.org/dpv/tech#hasDeployer"><code>tech:hasDeployer</code></a></td></tr>
-<tr><td><a href="#cq9">CQ9</a></td><td>How is a process that does not require a FRIA represented?</td><td><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act Art. 27(1)</a></td><td><a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityAssessment"><code>impacto:eu-aiact-FRIANecessityAssessment</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotRequired"><code>impacto:eu-aiact-FRIANotRequired</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAExempt"><code>impacto:eu-aiact-FRIAExempt</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAExemptions"><code>impacto:eu-aiact-FRIAExemptions</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-Exempt"><code>impacto:eu-aiact-Exempt</code></a></td><td><a href="https://w3id.org/dpv#hasProcess"><code>dpv:hasProcess</code></a>, <a href="https://w3id.org/dpv#hasAssessment"><code>dpv:hasAssessment</code></a>, <a href="https://w3id.org/dpv#hasStatus"><code>dpv:hasStatus</code></a></td></tr>
-<tr><td><a href="#cq10">CQ10</a></td><td>Which is the applicable jurisdiction for the FRIA requirement?</td><td><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act Art. 2</a></td><td><a href="https://w3id.org/dpv#Jurisdiction"><code>dpv:Jurisdiction</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityAssessment"><code>impacto:eu-aiact-FRIANecessityAssessment</code></a></td><td><a href="https://w3id.org/dpv#hasJurisdiction"><code>dpv:hasJurisdiction</code></a></td></tr>
-<tr><td><a href="#cq11">CQ11</a></td><td>How is the procedure of conducting a FRIA, and its outcome, represented?</td><td><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act Art. 27(1)(a)–(f)</a></td><td><a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAProcedure"><code>impacto:eu-aiact-FRIAProcedure</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ProcessDescription"><code>impacto:eu-aiact-ProcessDescription</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-PeriodOfUse"><code>impacto:eu-aiact-PeriodOfUse</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FrequencyOfUse"><code>impacto:eu-aiact-FrequencyOfUse</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#ai-AISubject"><code>impacto:ai-AISubject</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#ai-NaturalPersonCategorySubjects"><code>impacto:ai-NaturalPersonCategorySubjects</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#dpv-AffectedEntity"><code>impacto:dpv-AffectedEntity</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-rights-FundamentalRightsEngagement"><code>impacto:eu-rights-FundamentalRightsEngagement</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-rights-AffectedRight"><code>impacto:eu-rights-AffectedRight</code></a>, <a href="https://w3id.org/dpv#HumanInvolvementForOversight"><code>dpv:HumanInvolvementForOversight</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-InternalGovernanceMeasures"><code>impacto:eu-aiact-InternalGovernanceMeasures</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ComplaintMechanism"><code>impacto:eu-aiact-ComplaintMechanism</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ConsultationWithAffectedEntities"><code>impacto:eu-aiact-ConsultationWithAffectedEntities</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ConsultationWithProvider"><code>impacto:eu-aiact-ConsultationWithProvider</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAOutcome"><code>impacto:eu-aiact-FRIAOutcome</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAOutcomeStatus"><code>impacto:eu-aiact-FRIAOutcomeStatus</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAPermitsDeployment"><code>impacto:eu-aiact-FRIAPermitsDeployment</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAProhibitsDeployment"><code>impacto:eu-aiact-FRIAProhibitsDeployment</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIARiskStatus"><code>impacto:eu-aiact-FRIARiskStatus</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAIndicatesHighRisk"><code>impacto:eu-aiact-FRIAIndicatesHighRisk</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAIndicatesLowRisk"><code>impacto:eu-aiact-FRIAIndicatesLowRisk</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAIndicatesNoRisk"><code>impacto:eu-aiact-FRIAIndicatesNoRisk</code></a></td><td><a href="https://w3id.org/dpv#hasAssessment"><code>dpv:hasAssessment</code></a>, <a href="https://w3id.org/dpv#hasContext"><code>dpv:hasContext</code></a>, <a href="https://w3id.org/dpv#hasImpact"><code>dpv:hasImpact</code></a>, <a href="https://w3id.org/dpv#hasTechnicalMeasure"><code>dpv:hasTechnicalMeasure</code></a>, <a href="https://w3id.org/dpv#hasOrganisationalMeasure"><code>dpv:hasOrganisationalMeasure</code></a>, <a href="https://w3id.org/dpv#hasStatus"><code>dpv:hasStatus</code></a></td></tr>
-<tr><td><a href="#cq12">CQ12</a></td><td>How are changes that require the FRIA to be updated categorised, and how is the update recorded?</td><td><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act Art. 27(2)</a></td><td><a href="https://w3id.org/dpv/legal/eu/aiact#ChangeCategory"><code>eu-aiact:ChangeCategory</code></a>, <a href="https://w3id.org/dpv/legal/eu/aiact#PredeterminedChange"><code>eu-aiact:PredeterminedChange</code></a>, <a href="https://w3id.org/dpv/legal/eu/aiact#NonpredeterminedChange"><code>eu-aiact:NonpredeterminedChange</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAUpdateStatus"><code>impacto:eu-aiact-FRIAUpdateStatus</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAUpdatePending"><code>impacto:eu-aiact-FRIAUpdatePending</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAUpdateComplete"><code>impacto:eu-aiact-FRIAUpdateComplete</code></a></td><td><a href="https://w3id.org/dpv/legal/eu/aiact#hasChangeCategory"><code>eu-aiact:hasChangeCategory</code></a>, <a href="https://w3id.org/dpv/legal/eu/aiact#hasChangeDescription"><code>eu-aiact:hasChangeDescription</code></a>, <a href="https://w3id.org/dpv#hasStatus"><code>dpv:hasStatus</code></a></td></tr>
-<tr><td><a href="#cq13">CQ13</a></td><td>Which authority must be notified or consulted after the FRIA, and what is the notification status?</td><td><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act Art. 27(3), 46(1)</a></td><td><a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotification"><code>impacto:eu-aiact-FRIANotification</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAObligationtoNotify"><code>impacto:eu-aiact-FRIAObligationtoNotify</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotificationStatus"><code>impacto:eu-aiact-FRIANotificationStatus</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotificationSent"><code>impacto:eu-aiact-FRIANotificationSent</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotificationPending"><code>impacto:eu-aiact-FRIANotificationPending</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAMarketSurveillanceAuthorityNotified"><code>impacto:eu-aiact-FRIAMarketSurveillanceAuthorityNotified</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-A46-Notification-Exemptions"><code>impacto:eu-aiact-A46-Notification-Exemptions</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIARequiresConsultation"><code>impacto:eu-aiact-FRIARequiresConsultation</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ConsultationWithMarketSurveillanceAuthority"><code>impacto:eu-aiact-ConsultationWithMarketSurveillanceAuthority</code></a>, <a href="https://w3id.org/dpv/legal/eu/aiact#MarketSurveillanceAuthority"><code>eu-aiact:MarketSurveillanceAuthority</code></a></td><td><a href="https://w3id.org/dpv#hasStatus"><code>dpv:hasStatus</code></a>, <a href="https://w3id.org/dpv#hasAuthority"><code>dpv:hasAuthority</code></a></td></tr>
-<tr><td><a href="#cq14">CQ14</a></td><td>What documentation and tools were used for the FRIA?</td><td><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act Art. 27(2), 27(4), 27(5)</a></td><td><a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIATemplate"><code>impacto:eu-aiact-FRIATemplate</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-RightsQuestionnaire"><code>impacto:eu-aiact-RightsQuestionnaire</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-AutomatedTool"><code>impacto:eu-aiact-AutomatedTool</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ImpactAssessmentReuse"><code>impacto:eu-aiact-ImpactAssessmentReuse</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ExistingDPIAInput"><code>impacto:eu-aiact-ExistingDPIAInput</code></a>, <a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ReuseOfExistingFRIA"><code>impacto:eu-aiact-ReuseOfExistingFRIA</code></a>, <a href="https://w3id.org/dpv/legal/eu/aiact#InstructionForUse"><code>eu-aiact:InstructionForUse</code></a></td><td><a href="https://tyttikatariina.github.io/IMPACTO/#tech-usesDocumentation"><code>impacto:tech-usesDocumentation</code></a></td></tr>
+        <tr class="group"><td colspan="5">CQG1 Data Protection Impact Assessment (GDPR Art. 35)</td></tr>
+        <tr><td><a href="#cq1">CQ1</a></td><td>When is a DPIA required?</td><td><a href="evaluation/sparql/cq01.rq">cq01.rq</a></td><td>995</td><td class="pass">yes</td></tr>
+        <tr><td><a href="#cq2">CQ2</a></td><td>When is a DPIA not required?</td><td><a href="evaluation/sparql/cq02.rq">cq02.rq</a></td><td>140</td><td class="pass">yes</td></tr>
+        <tr><td><a href="#cq3">CQ3</a></td><td>How is the procedure of conducting a DPIA represented?</td><td><a href="evaluation/sparql/cq03.rq">cq03.rq</a></td><td>14</td><td class="pass">yes</td></tr>
+        <tr><td><a href="#cq4">CQ4</a></td><td>What risks were identified in a DPIA?</td><td><a href="evaluation/sparql/cq04.rq">cq04.rq</a></td><td>3</td><td class="pass">yes</td></tr>
+        <tr><td><a href="#cq5">CQ5</a></td><td>What risk mitigation measures were implemented in a DPIA?</td><td><a href="evaluation/sparql/cq05.rq">cq05.rq</a></td><td>5</td><td class="pass">yes</td></tr>
+        <tr><td><a href="#cq6">CQ6</a></td><td>What are the outcomes of a DPIA?</td><td><a href="evaluation/sparql/cq06.rq">cq06.rq</a></td><td>1</td><td class="pass">yes</td></tr>
+        <tr><td><a href="#cq7">CQ7</a></td><td>In which jurisdictions does this process require a DPIA?</td><td><a href="evaluation/sparql/cq07.rq">cq07.rq</a></td><td>73</td><td class="pass">yes</td></tr>
+        <tr class="group"><td colspan="5">CQG2 Fundamental Rights Impact Assessment (AI Act Art. 27)</td></tr>
+        <tr><td><a href="#cq8">CQ8</a></td><td>How is a process that requires a FRIA represented?</td><td><a href="evaluation/sparql/cq08.rq">cq08.rq</a></td><td>3</td><td class="pass">yes</td></tr>
+        <tr><td><a href="#cq9">CQ9</a></td><td>How is a process that does not require a FRIA represented?</td><td><a href="evaluation/sparql/cq09.rq">cq09.rq</a></td><td>1</td><td class="pass">yes</td></tr>
+        <tr><td><a href="#cq10">CQ10</a></td><td>How is the procedure of conducting a FRIA represented?</td><td><a href="evaluation/sparql/cq10.rq">cq10.rq</a></td><td>26</td><td class="pass">yes</td></tr>
+        <tr><td><a href="#cq11">CQ11</a></td><td>What risks were identified in a FRIA?</td><td><a href="evaluation/sparql/cq11.rq">cq11.rq</a></td><td>4</td><td class="pass">yes</td></tr>
+        <tr><td><a href="#cq12">CQ12</a></td><td>What risk mitigation measures were implemented in a FRIA?</td><td><a href="evaluation/sparql/cq12.rq">cq12.rq</a></td><td>13</td><td class="pass">yes</td></tr>
+        <tr><td><a href="#cq13">CQ13</a></td><td>What are the outcomes of a FRIA?</td><td><a href="evaluation/sparql/cq13.rq">cq13.rq</a></td><td>1</td><td class="pass">yes</td></tr>
+        <tr><td><a href="#cq14">CQ14</a></td><td>Who has been notified of the outcomes of a FRIA?</td><td><a href="evaluation/sparql/cq14.rq">cq14.rq</a></td><td>1</td><td class="pass">yes</td></tr>
       </tbody>
     </table>
-
-    <section id="overlap">
-      <h3>Overlap between DPIA and FRIA questions</h3>
-      <p>Six DPIA questions have a FRIA counterpart. IMPACTO answers each pair with the same pattern: an impact assessment linked to
-        the process with <code>dpv:hasProcess</code> and to its assessments with <code>dpv:hasAssessment</code>, each assessment carrying
-        a status with <code>dpv:hasStatus</code>. This lets one combined impact assessment hold both a DPIA and a FRIA for the same process
-        (<a href="#ex2">EX2</a> below).</p>
-      <table>
-        <thead><tr><th style="width:8%">DPIA</th><th style="width:8%">FRIA</th><th style="width:20%">Shared topic</th><th>Shared pattern and difference</th></tr></thead>
-        <tbody>
-          <tr><td><a href="#cq1">CQ1</a></td><td><a href="#cq8">CQ8</a></td><td>Process that requires the assessment</td><td>In both, a necessity assessment records the outcome with <code>dpv:hasStatus</code> and its basis with <code>dpv:hasJustification</code>. A DPIA requirement is also recorded on the process (<code>impacto:eu-gdpr-DPIARequiredProcess</code>), because the DPA lists name processing activities. A FRIA requirement follows from the AI system (<code>dpv:isImplementedUsingTechnology</code> a <code>eu-aiact:HighRiskAISystem</code>) and the deployer, so IMPACTO has no FRIA process class: the determinations (<code>eu-aiact:HighRiskAISystem</code>, <code>impacto:eu-aiact-NotExempt</code>) are given as <code>dpv:hasContext</code> of the FRIA necessity assessment.</td></tr>
-          <tr><td><a href="#cq3">CQ3</a></td><td><a href="#cq9">CQ9</a></td><td>Process that does not require the assessment</td><td>Both use a "not required" necessity status. GDPR exemptions come from DPA lists (Art. 35(5)) or from Art. 35(10) (<code>impacto:dpv-DPIAExemptionA35</code>); AI Act exemptions come from Art. 27(1) itself (Annex III point 2, <code>impacto:eu-aiact-FRIAExempt</code>). A FRIA is also not required when the deployer or system falls outside Art. 27(1) (<code>impacto:eu-aiact-FRIANotRequired</code>).</td></tr>
-          <tr><td><a href="#cq4">CQ4</a></td><td><a href="#cq10">CQ10</a></td><td>Jurisdiction</td><td>Both use <code>dpv:hasJurisdiction</code>. A DPIA requirement differs by Member State list, and the Art. 3(2) purposes record why the GDPR applies to a controller outside the Union; the FRIA requirement is the same across the EU.</td></tr>
-          <tr><td><a href="#cq5">CQ5</a></td><td><a href="#cq11">CQ11</a></td><td>Procedure and its content</td><td>Both procedures share the same pattern: <code>dpv:hasAssessment</code> chains necessity → procedure → outcome with <code>dpv:isBefore</code>, and their content is given with <code>dpv:hasContext</code>, <code>dpv:hasRisk</code>/<code>dpv:hasImpact</code> and measures. The DPIA's systematic description is the processing itself, linked with <code>dpv:hasContext</code>; the FRIA uses <code>impacto:eu-aiact-ProcessDescription</code> for Art. 27(1)(a). Human oversight (<code>dpv:HumanInvolvementForOversight</code>) is reused in both. Art. 27(4) lets the FRIA complement the DPIA (<code>impacto:eu-aiact-ExistingDPIAInput</code>).</td></tr>
-          <tr><td><a href="#cq6">CQ6</a></td><td><a href="#cq12">CQ12</a></td><td>Changes and updates</td><td>Same two categories (predetermined and non-predetermined change). IMPACTO mirrors <code>eu-aiact:ChangeCategory</code> for the GDPR with <code>impacto:eu-gdpr-RiskChangeCategory</code>. The DPIA review is pending or complete (<code>impacto:eu-gdpr-DPIAReviewStatus</code>); the FRIA update is pending or complete (<code>impacto:eu-aiact-FRIAUpdateStatus</code>).</td></tr>
-          <tr><td><a href="#cq7">CQ7</a></td><td><a href="#cq13">CQ13</a></td><td>Authority involved after the assessment</td><td>Both name the authority with <code>dpv:hasAuthority</code> and record a consultation outcome status (<code>eu-gdpr:DPIAOutcomeDPAConsultation</code>, <code>impacto:eu-aiact-FRIARequiresConsultation</code>). The DPIA leads to prior consultation of the DPA only where high risk remains; the FRIA result is notified to the market surveillance authority unless the Art. 46(1) exemption applies.</td></tr>
-        </tbody>
-      </table>
-      <p>CQ2 (roles) and CQ14 (documentation and tools) have no direct counterpart, but they meet in practice: the controller of the DPIA is
-        often also the deployer who carries out the FRIA, and the DPIA can be documentation used for the FRIA (AI Act Art. 27(4)).</p>
-    </section>
+    <p>DPIA and FRIA exemptions, and the FRIA Annex III conditions as condition individuals, are future work and are not covered by these questions.</p>
   </section>
 
-  <section id="usecases">
-    <h2>Use Cases</h2>
-    <p>Three examples show how IMPACTO records whether an impact assessment is required. They are written in
-      <a href="example.ttl">example.ttl</a>; the organisations are fictional. Each example is one impact assessment
-      (<code>dpv:ImpactAssessment</code>) that links to the process with <code>dpv:hasProcess</code> and to the DPIA and FRIA necessity
-      assessments with <code>dpv:hasAssessment</code>. A necessity assessment records the outcome (<code>dpv:hasStatus</code>), the condition
-      that justifies it (<code>dpv:hasJustification</code>), who is responsible and the jurisdiction.</p>
-    <p>The processes are described with concepts from <a href="https://tyttikatariina.github.io/HAPT/">HAPT</a> and DPV, and the justifications
-      point to the DPIA Required conditions (for example <code>eu-gdpr:C1</code>, <code>ie:C11</code>) and the HAPT Annex III conditions
-      (<code>annex3:C1a</code>, <code>annex3:C2</code>). HAPT is documented separately; the examples only refer to its terms.</p>
+  <section id="examples">
+    <h2>Worked examples</h2>
+    <p>The records are in <a href="example.ttl">example.ttl</a>. All organisations are fictional.</p>
     <table>
-      <thead><tr><th style="width:6%">Example</th><th>Process</th><th style="width:14%">AI Act</th><th style="width:18%">DPIA</th><th style="width:18%">FRIA</th></tr></thead>
+      <thead><tr><th>Example</th><th>Processing</th><th>Result</th><th>Used by</th></tr></thead>
       <tbody>
-        <tr><td><a href="#ex1">EX1</a></td><td>A public hospital in Ireland processes patients' electronic health records at large scale.</td><td>No AI system</td><td>Required (<code>eu-gdpr:C1</code>, GDPR Art. 35(3)(b))</td><td>Not applicable</td></tr>
-        <tr><td><a href="#ex2">EX2</a></td><td>A public transport authority in Ireland identifies people in recorded CCTV footage with a remote biometric identification system.</td><td>Annex III 1(a)</td><td>Required (<code>ie:C11</code>, <code>eu-gdpr:C5</code>)</td><td>Required (<code>annex3:C1a</code>)</td></tr>
-        <tr><td><a href="#ex3">EX3</a></td><td>A water utility in Austria uses an AI safety component to control pressure in the water network. No personal data is processed.</td><td>Annex III 2</td><td>Not applicable</td><td>Not required: exempt (<code>annex3:C2</code>)</td></tr>
+        <tr><td>EX1</td><td>Large-scale processing of patient health records (Ireland)</td><td>DPIA required (eu-gdpr:C1)</td><td>CQ1, CQ7</td></tr>
+        <tr><td>EX2</td><td>Remote biometric identification system, Annex III point 1(a)</td><td>DPIA required; FRIA required</td><td>CQ7, CQ8</td></tr>
+        <tr><td>EX3</td><td>AI safety component in water supply, Annex III point 2</td><td>FRIA not required (exempt under Art. 27(1)); no personal data</td><td>CQ9</td></tr>
+        <tr><td>EX4</td><td>Credit scoring AI system, Annex III point 5(b)</td><td>DPIA and FRIA required and carried out: procedure, risks, measures, outcomes, notification</td><td>CQ3-CQ8, CQ10-CQ14</td></tr>
+        <tr><td>EX5</td><td>Task allocation and evaluation of university staff, Annex III point 4(b)</td><td>DPIA required; FRIA required and carried out</td><td>CQ7, CQ8, CQ10-CQ12</td></tr>
+        <tr><td>EX6</td><td>Czech online shop, customer processing</td><td>DPIA not required (cz:CN34)</td><td>CQ2</td></tr>
       </tbody>
     </table>
-
-    <section id="ex1">
-      <h3>EX1: processing of special category data requires a DPIA</h3>
-      <p>Large-scale processing of special category data requires a DPIA under GDPR Art. 35(3)(b), so the requirement applies across the EU
-        (<a href="#cq4">CQ4</a>). The hospital, as controller, is responsible for the DPIA and has a data protection officer (<a href="#cq2">CQ2</a>).</p>
-      <pre class="nohighlight">ex:EX1-Processing a impacto:eu-gdpr-DPIARequiredProcess ;
-    rdfs:label "Processing patients' electronic health records to provide care"@en ;
-    dpv:hasPurpose hapt:sector-health-PatientCare ;
-    dpv:hasPersonalData dpv:SpecialCategoryPersonalData, hapt:pd-ElectronicHealthRecord ;
-    dpv:hasProcessingScale dpv:LargeScaleProcessing ;
-    dpv:hasDataSubject dpv:Patient ;
-    dpv:hasDataController ex:Hospital ;
-    dpv:hasJurisdiction loc:IE .
-
-ex:EX1-DPIANecessity a eu-gdpr:DPIANecessityAssessment ;
-    rdfs:label "Is a DPIA required for EX1?"@en ;
-    dpv:hasStatus eu-gdpr:DPIARequired ;
-    dpv:hasJustification eu-gdpr:C1 ;
-    dpv:hasResponsibleEntity ex:Hospital ;
-    dpv:hasJurisdiction loc:IE ;
-    rdfs:comment "Large-scale processing of special category data (GDPR Art. 35(3)(b))."@en .</pre>
-    </section>
-
-    <section id="ex2">
-      <h3>EX2: a biometric AI system requires a FRIA and a DPIA</h3>
-      <p>A remote biometric identification system is high-risk under AI Act Annex III point 1(a). Because the deployer is a body governed by public
-        law, Art. 27(1) requires a FRIA (<a href="#cq8">CQ8</a>). The FRIA necessity assessment gives the AI Act classification
-        (<code>eu-aiact:HighRiskAISystem</code>) and the determination that no exemption applies (<code>impacto:eu-aiact-NotExempt</code>) as context.
-        Because the system processes biometric data and systematically monitors a publicly accessible area on a large scale, the Irish DPIA Required
-        list (<code>ie:C11</code>) and GDPR Art. 35(3)(c) (<code>eu-gdpr:C5</code>) require a DPIA as well (<a href="#cq1">CQ1</a>). One impact
-        assessment holds both necessity assessments.</p>
-      <pre class="nohighlight">ex:EX2-Processing a impacto:eu-gdpr-DPIARequiredProcess ;
-    rdfs:label "Identifying people in recorded CCTV footage of public transport stations with an AI system"@en ;
-    dpv:hasPurpose hapt:dpv-Identification ;
-    dpv:hasPersonalData eu-gdpr:BiometricData ;
-    dpv:hasContext dpv:SystematicMonitoring ;
-    dpv:hasProcessingScale dpv:LargeScaleProcessing ;
-    dpv:hasLocation dpv:PubliclyAccessibleSpace, hapt:dpv-PublicTransport ;
-    dpv:hasDataSubject dpv:NaturalPerson ;
-    dpv:hasDataController ex:TransportAuthority ;
-    dpv:isImplementedUsingTechnology ex:BiometricAI, hapt:tech-CCTV ;
-    dpv:hasJurisdiction loc:IE .
-
-ex:EX2-DPIANecessity a eu-gdpr:DPIANecessityAssessment ;
-    rdfs:label "Is a DPIA required for EX2?"@en ;
-    dpv:hasStatus eu-gdpr:DPIARequired ;
-    dpv:hasJustification ie:C11, eu-gdpr:C5 ;
-    dpv:hasResponsibleEntity ex:TransportAuthority ;
-    dpv:hasJurisdiction loc:IE ;
-    rdfs:comment "Biometric data (Irish DPIA Required list) and large-scale systematic monitoring of a publicly accessible area (GDPR Art. 35(3)(c))."@en .
-
-ex:EX2-FRIANecessity a impacto:eu-aiact-FRIANecessityAssessment ;
-    rdfs:label "Is a FRIA required for EX2?"@en ;
-    dpv:hasStatus impacto:eu-aiact-FRIARequired ;
-    dpv:hasContext eu-aiact:HighRiskAISystem, impacto:eu-aiact-NotExempt ;
-    dpv:hasJustification annex3:C1a ;
-    dpv:hasResponsibleEntity ex:TransportAuthority ;
-    dpv:hasJurisdiction loc:EU, loc:IE ;
-    rdfs:comment "High-risk AI system in Annex III point 1(a), deployed by a body governed by public law (AI Act Art. 27(1))."@en .</pre>
-    </section>
-
-    <section id="ex3">
-      <h3>EX3: a critical infrastructure AI system is exempt from the FRIA</h3>
-      <p>An AI safety component in water supply is high-risk under Annex III point 2. Art. 27(1) excludes high-risk AI systems intended to be
-        used in the area listed in Annex III point 2, so the FRIA is not required and the status is FRIA Exempt (<a href="#cq9">CQ9</a>).
-        The requirement is still decided under EU law (<a href="#cq10">CQ10</a>). The system processes no personal data, so no DPIA applies
-        and the process is a plain <code>dpv:Process</code>.</p>
-      <pre class="nohighlight">ex:EX3-Processing a dpv:Process ;
-    rdfs:label "Controlling water network pressure with an AI safety component"@en ;
-    dpv:hasPurpose hapt:eu-aiact-WaterSupplyManagement ;
-    dpv:isImplementedUsingTechnology ex:WaterSafetyAI ;
-    dpv:hasJurisdiction loc:AT ;
-    rdfs:comment "Uses sensor readings only. No personal data is processed, so the GDPR and the DPIA do not apply."@en .
-
-ex:EX3-FRIANecessity a impacto:eu-aiact-FRIANecessityAssessment ;
-    rdfs:label "Is a FRIA required for EX3?"@en ;
-    dpv:hasStatus impacto:eu-aiact-FRIAExempt ;
-    dpv:hasContext eu-aiact:HighRiskAISystem, impacto:eu-aiact-Exempt ;
-    dpv:hasJustification annex3:C2 ;
-    dpv:hasResponsibleEntity ex:WaterUtility ;
-    dpv:hasJurisdiction loc:EU, loc:AT ;
-    rdfs:comment "Art. 27(1) excludes high-risk AI systems intended to be used in the area listed in Annex III point 2."@en .</pre>
-    </section>
   </section>
 
-  <section id="evaluation">
-    <h2>Evaluation</h2>
-    <p>IMPACTO is validated against its competency questions in two ways.</p>
-    <ol>
-      <li><b>SPARQL.</b> Each competency question is a SPARQL query. Most questions ask how something is represented, so the query lists the
-        concepts and relations that answer it and checks that each one is defined in IMPACTO or in the DPV modules it reuses, with its place in
-        the hierarchy. A missing term is reported as NOT FOUND, so the question fails. The query also shows which examples use each term.
-        CQ4 and CQ10 ask about a particular process, so they can only be answered from instance data: they run over the examples.</li>
-      <li><b>SHACL.</b> Shapes check that every IMPACTO term is documented and placed under a DPV parent (NFR1, NFR3), and that a record of
-        a DPIA or FRIA requirement holds everything the questions need: the status, the justification, the jurisdiction and the responsible
-        role. The examples must conform, and a file of broken records must be rejected.</li>
-    </ol>
-    <p>The examples are therefore needed only for the questions about a specific process, and to show that the ontology can be used to write
-      records that pass the shapes.</p>
+  <section id="sparql">
+    <h2>SPARQL queries and results</h2>
+    <p>Every query runs over <code>impacto.rdf</code>, <code>impacto-proposed-concepts.ttl</code>, <code>example.ttl</code>,
+      <code>DPIARequiredConditions.ttl</code>, <code>DPIANotRequiredConditions.ttl</code> and the DPV 2.3 modules, with Apache Jena ARQ.
+      The same results are obtained with <code>impacto.rdf</code> alone. A question is answered when its query returns rows.</p>
+    <section id="cq1">
+      <h3>CQ1: When is a DPIA required?</h3>
+      <p>The DPIA-required conditions (DPIARequiredConditions.ttl), with their definition, legal source and jurisdiction. Pattern of Listing 8; the jurisdiction is OPTIONAL so that the GDPR and EDPB conditions, which have none, are also returned. One row per condition; jurisdictions and sources are joined with spaces.</p>
+      <details><summary>Query <a href="evaluation/sparql/cq01.rq">cq01.rq</a></summary><pre># CQ1: When is a DPIA required?
+# Group: CQG1 DPIA
+# The DPIA-required conditions (DPIARequiredConditions.ttl), with their definition, legal source and
+# jurisdiction. Pattern of Listing 8; the jurisdiction is OPTIONAL so that the GDPR and EDPB
+# conditions, which have none, are also returned. One row per condition; jurisdictions and
+# sources are joined with spaces.
+# Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
+#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
 
-    <section id="summary">
-      <h3>Summary</h3>
-      <table>
-        <thead><tr><th>Check</th><th>Data</th><th>Result</th></tr></thead>
-        <tbody>
-          <tr><td>SPARQL competency questions</td><td><code>impacto.rdf</code> + <code>example.ttl</code> + DPV 2.3 (+ <code>DPIARequiredConditions.ttl</code> for CQ4)</td><td><span class="pass">14 of 14 answered</span></td></tr>
-          <tr><td>SHACL: ontology documentation</td><td><code>impacto.rdf</code></td><td><span class="pass">Conforms</span></td></tr>
-          <tr><td>SHACL: worked examples</td><td><code>impacto.rdf</code> + <code>example.ttl</code></td><td><span class="pass">Conforms</span></td></tr>
-          <tr><td>SHACL: negative test</td><td><code>impacto.rdf</code> + <code>tests/example-invalid.ttl</code></td><td><span class="pass">13 violations and 1 warning reported, as expected</span></td></tr>
-        </tbody>
-      </table>
+PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX skos:      &lt;http://www.w3.org/2004/02/skos/core#&gt;
+PREFIX dct:       &lt;http://purl.org/dc/terms/&gt;
+PREFIX dpv:       &lt;https://w3id.org/dpv#&gt;
+PREFIX risk:      &lt;https://w3id.org/dpv/risk#&gt;
+PREFIX loc:       &lt;https://w3id.org/dpv/loc#&gt;
+PREFIX eu-gdpr:   &lt;https://w3id.org/dpv/legal/eu/gdpr#&gt;
+PREFIX eu-aiact:  &lt;https://w3id.org/dpv/legal/eu/aiact#&gt;
+PREFIX impacto:   &lt;https://tyttikatariina.github.io/IMPACTO/#&gt;
+
+SELECT DISTINCT ?condition ?definition ?source ?jurisdiction WHERE {
+  { SELECT ?condition (SAMPLE(?d) AS ?definition) (GROUP_CONCAT(DISTINCT STR(?s); separator=&quot; &quot;) AS ?source)
+           (GROUP_CONCAT(DISTINCT STR(?j); separator=&quot; &quot;) AS ?jurisdiction) WHERE {
+    ?condition a impacto:eu-gdpr-DPIARequiredProcess .
+    FILTER NOT EXISTS { ?anyAssessment dpv:hasProcess ?condition }
+    OPTIONAL { ?condition skos:definition ?d }
+    OPTIONAL { ?condition dct:source ?s }
+    OPTIONAL { ?condition dpv:hasJurisdiction ?j }
+  } GROUP BY ?condition }
+}
+ORDER BY ?condition
+</pre></details>
+      <table class="res"><thead><tr><th>condition</th><th>definition</th><th>source</th><th>jurisdiction</th></tr></thead><tbody><tr><td>https://example.org/dpia-conditions#C100</td><td>A process which requires a DPIA according to the Data Protection Authorities of EX and which involves processing of personal data in whistleblower systems</td><td>https://example.org/dpia-conditions#DPIARequiredList</td><td>loc:EX</td></tr><tr><td>https://example.org/dpia-conditions#C101a</td><td>A process which requires a DPIA according to the Data Protection Authorities of EX and which involves large Scale Processing that might pose a risk of property loss (particularly in banking and credit card services)</td><td>https://example.org/dpia-conditions#DPIARequiredList</td><td>loc:EX</td></tr><tr><td>https://example.org/dpia-conditions#C101b</td><td>A process which requires a DPIA according to the Data Protection Authorities of EX and which involves large Scale Processing that might pose a risk of property loss (particularly in banking and credit card services)</td><td>https://example.org/dpia-conditions#DPIARequiredList</td><td>loc:EX</td></tr><tr><td>https://example.org/dpia-conditions#C102</td><td>A process which requires a DPIA according to the Data Protection Authorities of EX and which involves large Scale Processing that might pose a risk of violation of secrecy of correspondence (particularly in communication</td><td>https://example.org/dpia-conditions#DPIARequiredList</td><td>loc:EX</td></tr><tr><td>https://example.org/dpia-conditions#C103a</td><td>A process which requires a DPIA according to the Data Protection Authorities of EX and which involves large Scale Processing that might pose a risk of identity theft or fraud (particularly in digital trust services and i</td><td>https://example.org/dpia-conditions#DPIARequiredList</td><td>loc:EX</td></tr><tr><td>https://example.org/dpia-conditions#C103b</td><td>A process which requires a DPIA according to the Data Protection Authorities of EX and which involves large Scale Processing that might pose a risk of identity theft or fraud (particularly in digital trust services and i</td><td>https://example.org/dpia-conditions#DPIARequiredList</td><td>loc:EX</td></tr><tr><td>https://example.org/dpia-conditions#C103c</td><td>A process which requires a DPIA according to the Data Protection Authorities of EX and which involves large Scale Processing that might pose a risk of identity theft or fraud (particularly in digital trust services and i</td><td>https://example.org/dpia-conditions#DPIARequiredList</td><td>loc:EX</td></tr><tr><td>https://example.org/dpia-conditions#C103d</td><td>A process which requires a DPIA according to the Data Protection Authorities of EX and which involves large Scale Processing that might pose a risk of identity theft or fraud (particularly in digital trust services and i</td><td>https://example.org/dpia-conditions#DPIARequiredList</td><td>loc:EX</td></tr></tbody></table><p>First 8 of 995 rows; all rows in <a href="evaluation/results/sparql/cq01.md">evaluation/results/sparql/cq01.md</a>.</p>
     </section>
+    <section id="cq2">
+      <h3>CQ2: When is a DPIA not required?</h3>
+      <p>The DPIA-not-required conditions (DPIANotRequiredConditions.ttl), with their definition, source, jurisdiction and the cases they exclude (dpv:isNotApplicableFor). One row per condition. The provisional exemption entries eu-gdpr:CN2, eu-gdpr:CN3, es:CN59 and es:CN60 are left out, because DPIA exemptions are future work (paper, Section 8).</p>
+      <details><summary>Query <a href="evaluation/sparql/cq02.rq">cq02.rq</a></summary><pre># CQ2: When is a DPIA not required?
+# Group: CQG1 DPIA
+# The DPIA-not-required conditions (DPIANotRequiredConditions.ttl), with their definition, source,
+# jurisdiction and the cases they exclude (dpv:isNotApplicableFor). One row per condition.
+# The provisional exemption entries eu-gdpr:CN2, eu-gdpr:CN3, es:CN59 and es:CN60 are left out,
+# because DPIA exemptions are future work (paper, Section 8).
+# Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
+#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
 
-    <section id="sparql">
-      <h3>SPARQL queries</h3>
-      <p>Each query file in <a href="https://github.com/tyttikatariina/IMPACTO/tree/main/sparql"><code>sparql/</code></a> starts with the question,
-        the law, the data it runs on and the expected answer. The queries need the DPV 2.3 modules <code>dpv</code>, <code>eu-gdpr</code>,
-        <code>eu-aiact</code> and <code>tech</code> to find the reused terms. CQ4 also needs the DPIA Required conditions: a jurisdiction is
-        returned when the process meets every criterion of at least one condition on that jurisdiction's list, and conditions taken directly
-        from the GDPR apply in the whole EU.</p>
+PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX skos:      &lt;http://www.w3.org/2004/02/skos/core#&gt;
+PREFIX dct:       &lt;http://purl.org/dc/terms/&gt;
+PREFIX dpv:       &lt;https://w3id.org/dpv#&gt;
+PREFIX risk:      &lt;https://w3id.org/dpv/risk#&gt;
+PREFIX loc:       &lt;https://w3id.org/dpv/loc#&gt;
+PREFIX eu-gdpr:   &lt;https://w3id.org/dpv/legal/eu/gdpr#&gt;
+PREFIX eu-aiact:  &lt;https://w3id.org/dpv/legal/eu/aiact#&gt;
+PREFIX impacto:   &lt;https://tyttikatariina.github.io/IMPACTO/#&gt;
 
-      <section id="cq1">
-        <h4>CQ1: How is a process that requires a DPIA represented?</h4>
-        <p><b>Law:</b> <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR Art. 35(1), 35(3), 35(4)</a>. <b>Query:</b> <a href="sparql/cq01.rq">sparql/cq01.rq</a>. <b>Data:</b> impacto.rdf + example.ttl + DPV 2.3 (dpv, eu-gdpr, eu-aiact, tech).<br>
-          <b>Expected:</b> Every term is found. EX1 and EX2 are DPIA required processes, each with a necessity assessment with status DPIA Required and its justification.<br>
-          <b>Result:</b> <span class="pass">Answered</span>: all 8 terms found in IMPACTO or DPV.</p>
-        <details><summary>SPARQL query</summary><pre class="nohighlight">SELECT ?term (COALESCE(SAMPLE(?l), "NOT FOUND") AS ?label)
-       (GROUP_CONCAT(DISTINCT STR(?parent); separator=" ") AS ?parents)
-       (GROUP_CONCAT(DISTINCT STR(?example); separator=" ") AS ?usedInExamples) WHERE {
-  VALUES (?order ?term) {
-    (1 impacto:eu-gdpr-DPIAProcess)
-    (2 impacto:eu-gdpr-DPIARequiredProcess)
-    (3 eu-gdpr:DPIANecessityAssessment)
-    (4 eu-gdpr:DPIARequired)
-    (5 dpv:hasProcess)
-    (6 dpv:hasAssessment)
-    (7 dpv:hasStatus)
-    (8 dpv:hasJustification)
-  }
-  OPTIONAL { ?term skos:prefLabel ?l . FILTER(LANGMATCHES(LANG(?l), "en")) }
-  OPTIONAL { ?term skos:broader|rdfs:subPropertyOf ?parent }
-  OPTIONAL {
-    { ?example ?anyProperty ?term } UNION { ?example ?term ?anyValue }
-    FILTER(STRSTARTS(STR(?example), "https://tyttikatariina.github.io/IMPACTO/examples#"))
-  }
+SELECT DISTINCT ?condition ?definition ?source ?jurisdiction ?exclusions WHERE {
+  { SELECT ?condition (SAMPLE(?d) AS ?definition) (GROUP_CONCAT(DISTINCT STR(?s); separator=&quot; &quot;) AS ?source)
+           (GROUP_CONCAT(DISTINCT STR(?j); separator=&quot; &quot;) AS ?jurisdiction)
+           (GROUP_CONCAT(DISTINCT STR(?x); separator=&quot; &quot;) AS ?exclusions) WHERE {
+    ?condition a impacto:eu-gdpr-DPIANotRequiredProcess .
+    FILTER NOT EXISTS { ?anyAssessment dpv:hasProcess ?condition }
+    # DPIA exemptions are future work (paper, Section 8): the provisional entries CN2, CN3, CN59, CN60 are left out
+    FILTER(?condition NOT IN (&lt;https://w3id.org/dpv/legal/eu/gdpr#CN2&gt;, &lt;https://w3id.org/dpv/legal/eu/gdpr#CN3&gt;,
+                              &lt;https://w3id.org/dpv/legal/es#CN59&gt;, &lt;https://w3id.org/dpv/legal/es#CN60&gt;))
+    OPTIONAL { ?condition skos:definition ?d }
+    OPTIONAL { ?condition dct:source ?s }
+    OPTIONAL { ?condition dpv:hasJurisdiction ?j }
+    OPTIONAL { ?condition dpv:isNotApplicableFor ?x }
+  } GROUP BY ?condition }
 }
-GROUP BY ?order ?term
-ORDER BY ?order</pre></details>
-        <details open><summary>Results</summary><table class="res"><thead><tr><th>term</th><th>label</th><th>parents</th><th>usedInExamples</th></tr></thead><tbody>
-<tr><td>impacto:eu-gdpr-DPIAProcess</td><td>DPIA Process</td><td>dpv:Process</td><td></td></tr>
-<tr><td>impacto:eu-gdpr-DPIARequiredProcess</td><td>DPIA Required Process</td><td>impacto:eu-gdpr-DPIAProcess</td><td>ex:EX1-Processing ex:EX2-Processing</td></tr>
-<tr><td>eu-gdpr:DPIANecessityAssessment</td><td>DPIA Necessity Assessment</td><td>dpv:DPIA</td><td>ex:EX1-DPIANecessity ex:EX2-DPIANecessity</td></tr>
-<tr><td>eu-gdpr:DPIARequired</td><td>DPIA Required</td><td>eu-gdpr:DPIANecessityStatus</td><td>ex:EX1-DPIANecessity ex:EX2-DPIANecessity</td></tr>
-<tr><td>dpv:hasProcess</td><td>has process</td><td></td><td>ex:EX1 ex:EX2 ex:EX3</td></tr>
-<tr><td>dpv:hasAssessment</td><td>has assessment</td><td>dpv:hasOrganisationalMeasure</td><td>ex:EX1 ex:EX2 ex:EX3</td></tr>
-<tr><td>dpv:hasStatus</td><td>has status</td><td></td><td>ex:EX1-DPIANecessity ex:EX2-DPIANecessity ex:EX2-FRIANecessity ex:EX3-FRIANecessity</td></tr>
-<tr><td>dpv:hasJustification</td><td>has justification</td><td></td><td>ex:EX1-DPIANecessity ex:EX2-DPIANecessity ex:EX2-FRIANecessity ex:EX3-FRIANecessity</td></tr>
-</tbody></table></details>
-      </section>
-      <section id="cq2">
-        <h4>CQ2: What are the roles associated with a DPIA?</h4>
-        <p><b>Law:</b> <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR Art. 35(1), 35(2)</a>. <b>Query:</b> <a href="sparql/cq02.rq">sparql/cq02.rq</a>. <b>Data:</b> impacto.rdf + example.ttl + DPV 2.3 (dpv, eu-gdpr, eu-aiact, tech).<br>
-          <b>Expected:</b> Every term is found. EX1 and EX2 name the controller, who is responsible for the DPIA, and its data protection officer.<br>
-          <b>Result:</b> <span class="pass">Answered</span>: all 7 terms found in IMPACTO or DPV.</p>
-        <details><summary>SPARQL query</summary><pre class="nohighlight">SELECT ?term (COALESCE(SAMPLE(?l), "NOT FOUND") AS ?label)
-       (GROUP_CONCAT(DISTINCT STR(?parent); separator=" ") AS ?parents)
-       (GROUP_CONCAT(DISTINCT STR(?example); separator=" ") AS ?usedInExamples) WHERE {
-  VALUES (?order ?term) {
-    (1 dpv:DataController)
-    (2 dpv:DataProtectionOfficer)
-    (3 dpv:ConsultationWithDPO)
-    (4 dpv:hasResponsibleEntity)
-    (5 dpv:hasDataController)
-    (6 dpv:hasDataProtectionOfficer)
-    (7 dpv:hasOrganisationalMeasure)
-  }
-  OPTIONAL { ?term skos:prefLabel ?l . FILTER(LANGMATCHES(LANG(?l), "en")) }
-  OPTIONAL { ?term skos:broader|rdfs:subPropertyOf ?parent }
-  OPTIONAL {
-    { ?example ?anyProperty ?term } UNION { ?example ?term ?anyValue }
-    FILTER(STRSTARTS(STR(?example), "https://tyttikatariina.github.io/IMPACTO/examples#"))
-  }
+ORDER BY ?condition
+</pre></details>
+      <table class="res"><thead><tr><th>condition</th><th>definition</th><th>source</th><th>jurisdiction</th><th>exclusions</th></tr></thead><tbody><tr><td>at:CN10</td><td>Maintenance of member lists, evidence of membership and funding fees, contact with members or sponsors of bodies under public and private law, in particular associations and partnerships, as well as support for members a</td><td>at:DPIANotRequiredList</td><td>loc:AT</td><td></td></tr><tr><td>at:CN11a</td><td>A process which does not require a DPIA according to the Data Protection Authorities of Austria and which involves: Processing of own or purchased customer and interested party data for the business initiation regarding </td><td>at:DPIANotRequiredList</td><td>loc:AT</td><td></td></tr><tr><td>at:CN11b</td><td>A process which does not require a DPIA according to the Data Protection Authorities of Austria and which involves: Processing of own or purchased customer and interested party data for the business initiation regarding </td><td>at:DPIANotRequiredList</td><td>loc:AT</td><td></td></tr><tr><td>at:CN11c</td><td>A process which does not require a DPIA according to the Data Protection Authorities of Austria and which involves: Processing of own or purchased customer and interested party data for the business initiation regarding </td><td>at:DPIANotRequiredList</td><td>loc:AT</td><td></td></tr><tr><td>at:CN11d</td><td>A process which does not require a DPIA according to the Data Protection Authorities of Austria and which involves: Processing of own or purchased customer and interested party data for the business initiation regarding </td><td>at:DPIANotRequiredList</td><td>loc:AT</td><td></td></tr><tr><td>at:CN11e</td><td>A process which does not require a DPIA according to the Data Protection Authorities of Austria and which involves: Processing of own or purchased customer and interested party data for the business initiation regarding </td><td>at:DPIANotRequiredList</td><td>loc:AT</td><td></td></tr><tr><td>at:CN12</td><td>A process which does not require a DPIA according to the Data Protection Authorities of Austria and which involves: Inventory management (management of inventory records), support for the exchange of goods and the compan</td><td>at:DPIANotRequiredList</td><td>loc:AT</td><td></td></tr><tr><td>at:CN13</td><td>A process which does not require a DPIA according to the Data Protection Authorities of Austria and which involves: Processing of personal data within the framework of registers, evidence or books established by Union, f</td><td>at:DPIANotRequiredList</td><td>loc:AT</td><td></td></tr></tbody></table><p>First 8 of 140 rows; all rows in <a href="evaluation/results/sparql/cq02.md">evaluation/results/sparql/cq02.md</a>.</p>
+    </section>
+    <section id="cq3">
+      <h3>CQ3: How is the procedure of conducting a DPIA represented?</h3>
+      <p>Each eu-gdpr:DPIAProcedure in the examples, the step before it, and what it records (scope, team, documentation, expiry, the process described, responsible entity, jurisdiction, assessments, the step after it). Risks and measures are left to CQ4 and CQ5.</p>
+      <details><summary>Query <a href="evaluation/sparql/cq03.rq">cq03.rq</a></summary><pre># CQ3: How is the procedure of conducting a DPIA represented?
+# Group: CQG1 DPIA
+# Each eu-gdpr:DPIAProcedure in the examples, the step before it, and what it records (scope, team,
+# documentation, expiry, the process described, responsible entity, jurisdiction, assessments,
+# the step after it). Risks and measures are left to CQ4 and CQ5.
+# Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
+#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+
+PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX skos:      &lt;http://www.w3.org/2004/02/skos/core#&gt;
+PREFIX dct:       &lt;http://purl.org/dc/terms/&gt;
+PREFIX dpv:       &lt;https://w3id.org/dpv#&gt;
+PREFIX risk:      &lt;https://w3id.org/dpv/risk#&gt;
+PREFIX loc:       &lt;https://w3id.org/dpv/loc#&gt;
+PREFIX eu-gdpr:   &lt;https://w3id.org/dpv/legal/eu/gdpr#&gt;
+PREFIX eu-aiact:  &lt;https://w3id.org/dpv/legal/eu/aiact#&gt;
+PREFIX impacto:   &lt;https://tyttikatariina.github.io/IMPACTO/#&gt;
+
+SELECT DISTINCT ?procedure ?property ?value ?valueType WHERE {
+  ?procedure a eu-gdpr:DPIAProcedure .
+  { ?value dpv:isBefore ?procedure . BIND(dpv:isAfter AS ?property) }
+  UNION
+  { ?procedure ?property ?value .
+    FILTER(?property NOT IN (rdf:type, rdfs:label, rdfs:comment, dpv:hasRisk,
+                             dpv:hasTechnicalMeasure, dpv:hasOrganisationalMeasure, dpv:hasLegalMeasure)) }
+  OPTIONAL { ?value a ?valueType . FILTER(isIRI(?valueType)) }
 }
-GROUP BY ?order ?term
-ORDER BY ?order</pre></details>
-        <details open><summary>Results</summary><table class="res"><thead><tr><th>term</th><th>label</th><th>parents</th><th>usedInExamples</th></tr></thead><tbody>
-<tr><td>dpv:DataController</td><td>Data Controller</td><td>dpv:LegalEntity</td><td>ex:Hospital ex:TransportAuthority</td></tr>
-<tr><td>dpv:DataProtectionOfficer</td><td>Data Protection Officer</td><td>dpv:Representative</td><td>ex:HospitalDPO ex:TransportAuthorityDPO</td></tr>
-<tr><td>dpv:ConsultationWithDPO</td><td>Consultation with DPO</td><td>dpv:Consultation</td><td></td></tr>
-<tr><td>dpv:hasResponsibleEntity</td><td>has responsible entity</td><td>dpv:hasEntity</td><td>ex:EX1-DPIANecessity ex:EX2-DPIANecessity ex:EX2-FRIANecessity ex:EX3-FRIANecessity</td></tr>
-<tr><td>dpv:hasDataController</td><td>has data controller</td><td>dpv:hasEntity</td><td>ex:EX1-Processing ex:EX2-Processing</td></tr>
-<tr><td>dpv:hasDataProtectionOfficer</td><td>has data protection officer</td><td>dpv:hasRepresentative</td><td>ex:Hospital ex:TransportAuthority</td></tr>
-<tr><td>dpv:hasOrganisationalMeasure</td><td>has organisational measure</td><td>dpv:hasTechnicalOrganisationalMeasure</td><td></td></tr>
-</tbody></table></details>
-      </section>
-      <section id="cq3">
-        <h4>CQ3: How is a process that does not require a DPIA represented?</h4>
-        <p><b>Law:</b> <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR Art. 35(5), 35(10)</a>. <b>Query:</b> <a href="sparql/cq03.rq">sparql/cq03.rq</a>. <b>Data:</b> impacto.rdf + example.ttl + DPV 2.3 (dpv, eu-gdpr, eu-aiact, tech).<br>
-          <b>Expected:</b> Every term is found. Answered from the ontology; none of the three examples is a DPIA not required process.<br>
-          <b>Result:</b> <span class="pass">Answered</span>: all 9 terms found in IMPACTO or DPV.</p>
-        <details><summary>SPARQL query</summary><pre class="nohighlight">SELECT ?term (COALESCE(SAMPLE(?l), "NOT FOUND") AS ?label)
-       (GROUP_CONCAT(DISTINCT STR(?parent); separator=" ") AS ?parents)
-       (GROUP_CONCAT(DISTINCT STR(?example); separator=" ") AS ?usedInExamples) WHERE {
-  VALUES (?order ?term) {
-    (1 impacto:eu-gdpr-DPIANotRequiredProcess)
-    (2 impacto:dpv-DPIAExemption)
-    (3 impacto:dpv-DPIAExemptionA35)
-    (4 eu-gdpr:DPIANecessityAssessment)
-    (5 eu-gdpr:DPIANotRequired)
-    (6 dpv:hasProcess)
-    (7 dpv:hasAssessment)
-    (8 dpv:hasStatus)
-    (9 dpv:hasJustification)
-  }
-  OPTIONAL { ?term skos:prefLabel ?l . FILTER(LANGMATCHES(LANG(?l), "en")) }
-  OPTIONAL { ?term skos:broader|rdfs:subPropertyOf ?parent }
-  OPTIONAL {
-    { ?example ?anyProperty ?term } UNION { ?example ?term ?anyValue }
-    FILTER(STRSTARTS(STR(?example), "https://tyttikatariina.github.io/IMPACTO/examples#"))
-  }
+ORDER BY ?procedure ?property ?value
+</pre></details>
+      <table class="res"><thead><tr><th>procedure</th><th>property</th><th>value</th><th>valueType</th></tr></thead><tbody><tr><td>ex:EX4-DPIAProcedure</td><td>impacto:tech-usesDocumentation</td><td>ex:EX4-DataFlow</td><td>impacto:dpv-DataFlowDiagram</td></tr><tr><td>ex:EX4-DPIAProcedure</td><td>impacto:tech-usesDocumentation</td><td>ex:EX4-EDPBGuidance</td><td>impacto:dpv-EDPBGuidance</td></tr><tr><td>ex:EX4-DPIAProcedure</td><td>impacto:tech-usesDocumentation</td><td>ex:EX4-VersionLog</td><td>impacto:dpv-VersionLog</td></tr><tr><td>ex:EX4-DPIAProcedure</td><td>dpv:hasAssessment</td><td>ex:EX4-ResidualRisk</td><td>impacto:dpv-ResidualRiskAssessment</td></tr><tr><td>ex:EX4-DPIAProcedure</td><td>dpv:hasAssessment</td><td>ex:EX4-RiskPrioritisation</td><td>impacto:risk-RiskPrioritisation</td></tr><tr><td>ex:EX4-DPIAProcedure</td><td>dpv:hasContext</td><td>ex:EX4-Processing</td><td>impacto:eu-gdpr-DPIARequiredProcess</td></tr><tr><td>ex:EX4-DPIAProcedure</td><td>dpv:hasDuration</td><td>ex:EX4-Expiry</td><td>impacto:eu-gdpr-DPIAExpirationCondition</td></tr><tr><td>ex:EX4-DPIAProcedure</td><td>dpv:hasEntity</td><td>ex:EX4-DPIATeam</td><td>impacto:dpv-DPIATeam</td></tr></tbody></table><p>First 8 of 14 rows; all rows in <a href="evaluation/results/sparql/cq03.md">evaluation/results/sparql/cq03.md</a>.</p>
+    </section>
+    <section id="cq4">
+      <h3>CQ4: What risks were identified in a DPIA?</h3>
+      <p>The risks of each DPIA procedure, with their type, level, risk sources and consequences.</p>
+      <details><summary>Query <a href="evaluation/sparql/cq04.rq">cq04.rq</a></summary><pre># CQ4: What risks were identified in a DPIA?
+# Group: CQG1 DPIA
+# The risks of each DPIA procedure, with their type, level, risk sources and consequences.
+# Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
+#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+
+PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX skos:      &lt;http://www.w3.org/2004/02/skos/core#&gt;
+PREFIX dct:       &lt;http://purl.org/dc/terms/&gt;
+PREFIX dpv:       &lt;https://w3id.org/dpv#&gt;
+PREFIX risk:      &lt;https://w3id.org/dpv/risk#&gt;
+PREFIX loc:       &lt;https://w3id.org/dpv/loc#&gt;
+PREFIX eu-gdpr:   &lt;https://w3id.org/dpv/legal/eu/gdpr#&gt;
+PREFIX eu-aiact:  &lt;https://w3id.org/dpv/legal/eu/aiact#&gt;
+PREFIX impacto:   &lt;https://tyttikatariina.github.io/IMPACTO/#&gt;
+
+SELECT DISTINCT ?procedure ?risk ?riskType ?level ?sources ?consequences WHERE {
+  ?procedure a eu-gdpr:DPIAProcedure ; dpv:hasRisk ?risk .
+  OPTIONAL { ?risk a ?riskType }
+  OPTIONAL { ?risk dpv:hasRiskLevel ?level }
+  OPTIONAL { SELECT ?risk (GROUP_CONCAT(DISTINCT STR(?s); separator=&quot; &quot;) AS ?sources) WHERE { ?risk risk:hasRiskSource ?s } GROUP BY ?risk }
+  OPTIONAL { SELECT ?risk (GROUP_CONCAT(DISTINCT STR(?c); separator=&quot; &quot;) AS ?consequences) WHERE { ?risk dpv:hasConsequence ?c } GROUP BY ?risk }
 }
-GROUP BY ?order ?term
-ORDER BY ?order</pre></details>
-        <details open><summary>Results</summary><table class="res"><thead><tr><th>term</th><th>label</th><th>parents</th><th>usedInExamples</th></tr></thead><tbody>
-<tr><td>impacto:eu-gdpr-DPIANotRequiredProcess</td><td>DPIA Not Required Process</td><td>impacto:eu-gdpr-DPIAProcess</td><td></td></tr>
-<tr><td>impacto:dpv-DPIAExemption</td><td>DPIA Exemption</td><td>dpv:DPIA</td><td></td></tr>
-<tr><td>impacto:dpv-DPIAExemptionA35</td><td>DPIA Exemption A35</td><td>impacto:dpv-DPIAExemption</td><td></td></tr>
-<tr><td>eu-gdpr:DPIANecessityAssessment</td><td>DPIA Necessity Assessment</td><td>dpv:DPIA</td><td>ex:EX1-DPIANecessity ex:EX2-DPIANecessity</td></tr>
-<tr><td>eu-gdpr:DPIANotRequired</td><td>DPIA Not Required</td><td>eu-gdpr:DPIANecessityStatus</td><td></td></tr>
-<tr><td>dpv:hasProcess</td><td>has process</td><td></td><td>ex:EX1 ex:EX2 ex:EX3</td></tr>
-<tr><td>dpv:hasAssessment</td><td>has assessment</td><td>dpv:hasOrganisationalMeasure</td><td>ex:EX1 ex:EX2 ex:EX3</td></tr>
-<tr><td>dpv:hasStatus</td><td>has status</td><td></td><td>ex:EX1-DPIANecessity ex:EX2-DPIANecessity ex:EX2-FRIANecessity ex:EX3-FRIANecessity</td></tr>
-<tr><td>dpv:hasJustification</td><td>has justification</td><td></td><td>ex:EX1-DPIANecessity ex:EX2-DPIANecessity ex:EX2-FRIANecessity ex:EX3-FRIANecessity</td></tr>
-</tbody></table></details>
-      </section>
-      <section id="cq4">
-        <h4>CQ4: In which jurisdictions does this process always require a DPIA?</h4>
-        <p><b>Law:</b> <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR Art. 3, 35(4), 35(5)</a>. <b>Query:</b> <a href="sparql/cq04.rq">sparql/cq04.rq</a>. <b>Data:</b> impacto.rdf + example.ttl + DPV 2.3 (dpv, eu-gdpr, eu-aiact, tech) + DPIARequiredConditions.ttl.<br>
-          <b>Expected:</b> EX1 needs a DPIA in the whole EU (eu-gdpr:C1, large-scale special category data). EX2 needs one in the whole EU (eu-gdpr:C3, large-scale processing) and is also listed by every state whose DPIA Required list includes biometric data (C11).
-          Where the controller is outside the Union, the process's purpose (<code>impacto:dpv-DataSubjectGoodsOffer</code>, <code>impacto:dpv-DataSubjectServicesOffer</code> or <code>impacto:dpv-DataSubjectBehaviourMonitoring</code>, GDPR Art. 3(2)) records why the GDPR, and so these lists, apply; none of the examples needs them.<br>
-          <b>Result:</b> <span class="pass">Answered</span>: 29 rows from the examples.</p>
-        <details><summary>SPARQL query</summary><pre class="nohighlight">SELECT ?process ?jurisdiction (GROUP_CONCAT(DISTINCT ?conditionId; separator=", ") AS ?conditions) WHERE {
+ORDER BY ?procedure ?risk
+</pre></details>
+      <table class="res"><thead><tr><th>procedure</th><th>risk</th><th>riskType</th><th>level</th><th>sources</th><th>consequences</th></tr></thead><tbody><tr><td>ex:EX4-DPIAProcedure</td><td>ex:EX4-Risk-Availability</td><td>impacto:risk-DataAvailabilityThreat</td><td>risk:LowRisk</td><td>ex:EX4-Outage ex:EX4-FallbackMode</td><td></td></tr><tr><td>ex:EX4-DPIAProcedure</td><td>ex:EX4-Risk-Confidentiality</td><td>impacto:risk-DataConfidentialityThreat</td><td>risk:HighRisk</td><td>ex:EX4-UnlawfulAccess</td><td>ex:EX4-DataProtectionHarm</td></tr><tr><td>ex:EX4-DPIAProcedure</td><td>ex:EX4-Risk-Integrity</td><td>impacto:risk-DataIntegrityThreat</td><td>risk:ModerateRisk</td><td>ex:EX4-DesignDeviation ex:EX4-Malfunction</td><td>ex:EX4-DataProtectionHarm</td></tr></tbody></table>
+    </section>
+    <section id="cq5">
+      <h3>CQ5: What risk mitigation measures were implemented in a DPIA?</h3>
+      <p>The measures of each DPIA procedure, with their kind, type, implementation status and the risks they mitigate.</p>
+      <details><summary>Query <a href="evaluation/sparql/cq05.rq">cq05.rq</a></summary><pre># CQ5: What risk mitigation measures were implemented in a DPIA?
+# Group: CQG1 DPIA
+# The measures of each DPIA procedure, with their kind, type, implementation status and the risks
+# they mitigate.
+# Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
+#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+
+PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX skos:      &lt;http://www.w3.org/2004/02/skos/core#&gt;
+PREFIX dct:       &lt;http://purl.org/dc/terms/&gt;
+PREFIX dpv:       &lt;https://w3id.org/dpv#&gt;
+PREFIX risk:      &lt;https://w3id.org/dpv/risk#&gt;
+PREFIX loc:       &lt;https://w3id.org/dpv/loc#&gt;
+PREFIX eu-gdpr:   &lt;https://w3id.org/dpv/legal/eu/gdpr#&gt;
+PREFIX eu-aiact:  &lt;https://w3id.org/dpv/legal/eu/aiact#&gt;
+PREFIX impacto:   &lt;https://tyttikatariina.github.io/IMPACTO/#&gt;
+
+SELECT DISTINCT ?procedure ?measure ?kind ?measureType ?status ?mitigates WHERE {
+  ?procedure a eu-gdpr:DPIAProcedure ; ?kind ?measure .
+  FILTER(?kind IN (dpv:hasTechnicalMeasure, dpv:hasOrganisationalMeasure, dpv:hasLegalMeasure))
+  OPTIONAL { ?measure a ?measureType }
+  OPTIONAL { ?measure dpv:hasStatus ?st . OPTIONAL { ?st rdfs:label ?stLabel } BIND(COALESCE(STR(?stLabel), STR(?st)) AS ?status) }
+  OPTIONAL { SELECT ?measure (GROUP_CONCAT(DISTINCT STR(?r); separator=&quot; &quot;) AS ?mitigates) WHERE { ?r dpv:isMitigatedByMeasure ?measure } GROUP BY ?measure }
+}
+ORDER BY ?procedure ?measure
+</pre></details>
+      <table class="res"><thead><tr><th>procedure</th><th>measure</th><th>kind</th><th>measureType</th><th>status</th><th>mitigates</th></tr></thead><tbody><tr><td>ex:EX4-DPIAProcedure</td><td>ex:EX4-AccuracyReview</td><td>dpv:hasOrganisationalMeasure</td><td>dpv:OrganisationalMeasure</td><td>Partially implemented</td><td>ex:EX4-Risk-Integrity</td></tr><tr><td>ex:EX4-DPIAProcedure</td><td>ex:EX4-CodeOfConduct</td><td>dpv:hasOrganisationalMeasure</td><td>impacto:eu-gdpr-ApprovedCodeOfConductCompliance</td><td>Implemented</td><td></td></tr><tr><td>ex:EX4-DPIAProcedure</td><td>ex:EX4-Encryption</td><td>dpv:hasTechnicalMeasure</td><td>impacto:dpv-CybersecurityMeasure</td><td>Implemented</td><td>ex:EX4-Risk-Confidentiality</td></tr><tr><td>ex:EX4-DPIAProcedure</td><td>ex:EX4-PrivacyNotice</td><td>dpv:hasOrganisationalMeasure</td><td>impacto:dpv-InformationProvisionMeasure</td><td>Implemented</td><td></td></tr><tr><td>ex:EX4-DPIAProcedure</td><td>ex:EX4-ProcessorContract</td><td>dpv:hasLegalMeasure</td><td>impacto:dpv-ContractualMeasure</td><td>Planned</td><td>ex:EX4-Risk-Confidentiality ex:EX4-Risk-Availability</td></tr></tbody></table>
+    </section>
+    <section id="cq6">
+      <h3>CQ6: What are the outcomes of a DPIA?</h3>
+      <p>The eu-gdpr:DPIAOutcome of each impact assessment, its outcome status, the procedure it follows and the residual risk level recorded by that procedure.</p>
+      <details><summary>Query <a href="evaluation/sparql/cq06.rq">cq06.rq</a></summary><pre># CQ6: What are the outcomes of a DPIA?
+# Group: CQG1 DPIA
+# The eu-gdpr:DPIAOutcome of each impact assessment, its outcome status, the procedure it follows
+# and the residual risk level recorded by that procedure.
+# Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
+#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+
+PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX skos:      &lt;http://www.w3.org/2004/02/skos/core#&gt;
+PREFIX dct:       &lt;http://purl.org/dc/terms/&gt;
+PREFIX dpv:       &lt;https://w3id.org/dpv#&gt;
+PREFIX risk:      &lt;https://w3id.org/dpv/risk#&gt;
+PREFIX loc:       &lt;https://w3id.org/dpv/loc#&gt;
+PREFIX eu-gdpr:   &lt;https://w3id.org/dpv/legal/eu/gdpr#&gt;
+PREFIX eu-aiact:  &lt;https://w3id.org/dpv/legal/eu/aiact#&gt;
+PREFIX impacto:   &lt;https://tyttikatariina.github.io/IMPACTO/#&gt;
+
+SELECT DISTINCT ?impactAssessment ?outcome ?status ?procedure ?residualRiskLevel WHERE {
+  ?impactAssessment dpv:hasAssessment ?outcome .
+  ?outcome a eu-gdpr:DPIAOutcome ; dpv:hasStatus ?status .
+  OPTIONAL { ?procedure dpv:isBefore ?outcome .
+             OPTIONAL { ?procedure dpv:hasAssessment ?rr . ?rr a impacto:dpv-ResidualRiskAssessment ; dpv:hasRiskLevel ?residualRiskLevel } }
+}
+ORDER BY ?impactAssessment
+</pre></details>
+      <table class="res"><thead><tr><th>impactAssessment</th><th>outcome</th><th>status</th><th>procedure</th><th>residualRiskLevel</th></tr></thead><tbody><tr><td>ex:EX4</td><td>ex:EX4-DPIAOutcome</td><td>eu-gdpr:DPIAOutcomeRisksMitigated</td><td>ex:EX4-DPIAProcedure</td><td>risk:LowRisk</td></tr></tbody></table>
+    </section>
+    <section id="cq7">
+      <h3>CQ7: In which jurisdictions does this process require a DPIA?</h3>
+      <p>For each example process typed impacto:eu-gdpr-DPIARequiredProcess, the jurisdictions whose DPIA-required conditions it meets. A condition is met when the process has every value the condition has (labels, definitions, sources and jurisdiction aside). A condition with no jurisdiction is a GDPR or EDPB condition and is reported as loc:EU.</p>
+      <details><summary>Query <a href="evaluation/sparql/cq07.rq">cq07.rq</a></summary><pre># CQ7: In which jurisdictions does this process require a DPIA?
+# Group: CQG1 DPIA
+# For each example process typed impacto:eu-gdpr-DPIARequiredProcess, the jurisdictions whose
+# DPIA-required conditions it meets. A condition is met when the process has every value the
+# condition has (labels, definitions, sources and jurisdiction aside). A condition with no
+# jurisdiction is a GDPR or EDPB condition and is reported as loc:EU.
+# Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
+#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+
+PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX skos:      &lt;http://www.w3.org/2004/02/skos/core#&gt;
+PREFIX dct:       &lt;http://purl.org/dc/terms/&gt;
+PREFIX dpv:       &lt;https://w3id.org/dpv#&gt;
+PREFIX risk:      &lt;https://w3id.org/dpv/risk#&gt;
+PREFIX loc:       &lt;https://w3id.org/dpv/loc#&gt;
+PREFIX eu-gdpr:   &lt;https://w3id.org/dpv/legal/eu/gdpr#&gt;
+PREFIX eu-aiact:  &lt;https://w3id.org/dpv/legal/eu/aiact#&gt;
+PREFIX impacto:   &lt;https://tyttikatariina.github.io/IMPACTO/#&gt;
+
+SELECT DISTINCT ?process ?jurisdiction ?conditions WHERE {
+  { SELECT ?process ?jurisdiction (GROUP_CONCAT(DISTINCT ?conditionId; separator=&quot;, &quot;) AS ?conditions) WHERE {
   ?assessment dpv:hasProcess ?process .
   ?process a impacto:eu-gdpr-DPIARequiredProcess .
   ?condition a impacto:eu-gdpr-DPIARequiredProcess .
-  FILTER(STRSTARTS(STR(?condition), "https://w3id.org/dpv/legal/"))
+  FILTER(STRSTARTS(STR(?condition), &quot;https://w3id.org/dpv/legal/&quot;))
   FILTER NOT EXISTS { ?anyAssessment dpv:hasProcess ?condition }
   OPTIONAL { ?condition dpv:hasJurisdiction ?conditionJurisdiction }
   BIND(COALESCE(?conditionJurisdiction, loc:EU) AS ?jurisdiction)
@@ -409,511 +380,274 @@ ORDER BY ?order</pre></details>
     FILTER NOT EXISTS { ?process ?p2 ?o2 }
     FILTER NOT EXISTS { ?process dpv:hasDataSubject ?o2 . FILTER(?p2 = dpv:hasHumanSubject) }
   }
-  BIND(REPLACE(REPLACE(REPLACE(STR(?condition), "^.*/legal/(.*)#(.*)$", "$1:$2"), "^eu/gdpr:", "eu-gdpr:"), "^eu/", "") AS ?conditionId)
+  BIND(REPLACE(REPLACE(REPLACE(STR(?condition), &quot;^.*/legal/(.*)#(.*)$&quot;, &quot;$1:$2&quot;), &quot;^eu/gdpr:&quot;, &quot;eu-gdpr:&quot;), &quot;^eu/&quot;, &quot;&quot;) AS ?conditionId)
+  } GROUP BY ?process ?jurisdiction }
 }
-GROUP BY ?process ?jurisdiction
-ORDER BY ?process ?jurisdiction</pre></details>
-        <details open><summary>Results</summary><table class="res"><thead><tr><th style="width:16%">process</th><th style="width:8%">states</th><th>jurisdictions (conditions met in full)</th></tr></thead><tbody><tr><td style="overflow-wrap:normal">ex:EX1-Processing</td><td>1</td><td>loc:EU (eu-gdpr:C1, eu-gdpr:C3)</td></tr><tr><td style="overflow-wrap:normal">ex:EX2-Processing</td><td>28</td><td>loc:AT (at-gdpr:C11); loc:BE (be:C11); loc:BG (bg:C11); loc:CY (cy:C111); loc:CZ (cz:C11); loc:DE (de:C11); loc:DK (dk:C11); loc:EE (ee:C11); loc:ES (es:C11); loc:EU (eu-gdpr:C3); loc:FI (fi:C11); loc:FR (fr:C11); loc:GR (gr:C11); loc:HR (hr:C11); loc:HU (hu:C11); loc:IE (ie:C11); loc:IS (is:C11); loc:LI (li:C11); loc:LT (lt:C11); loc:LU (lu:C11); loc:LV (lv:C11); loc:MT (mt:C11); loc:NL (nl:C11); loc:NO (no:C11); loc:PL (pl:C11); loc:PT (pt:C11); loc:SI (si:C11); loc:SK (sk:C11)</td></tr></tbody></table></details>
-      </section>
-      <section id="cq5">
-        <h4>CQ5: How is the procedure of conducting a DPIA represented?</h4>
-        <p><b>Law:</b> <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR Art. 35(7), 35(9)</a>. <b>Query:</b> <a href="sparql/cq05.rq">sparql/cq05.rq</a>. <b>Data:</b> impacto.rdf + example.ttl + DPV 2.3 (dpv, eu-gdpr, eu-aiact, tech).<br>
-          <b>Expected:</b> Every term is found. The systematic description required by Art. 35(7)(a) is not a separate concept: the processing activities (here <code>impacto:eu-gdpr-DPIARequiredProcess</code>) are linked to the DPIA procedure with <code>dpv:hasContext</code>. Answered from the ontology; the examples stop at the requirement.<br>
-          <b>Result:</b> <span class="pass">Answered</span>: all 14 terms found in IMPACTO or DPV.</p>
-        <details><summary>SPARQL query</summary><pre class="nohighlight">SELECT ?term (COALESCE(SAMPLE(?l), "NOT FOUND") AS ?label)
-       (GROUP_CONCAT(DISTINCT STR(?parent); separator=" ") AS ?parents)
-       (GROUP_CONCAT(DISTINCT STR(?example); separator=" ") AS ?usedInExamples) WHERE {
-  VALUES (?order ?term) {
-    (1 eu-gdpr:DPIAProcedure)
-    (2 impacto:eu-gdpr-DPIARequiredProcess)
-    (3 eu-gdpr:NecessityAssessment)
-    (4 eu-gdpr:ProportionalityAssessment)
-    (5 dpv:Risk)
-    (6 dpv:TechnicalMeasure)
-    (7 dpv:OrganisationalMeasure)
-    (8 eu-gdpr:DPIAOutcome)
-    (9 dpv:hasAssessment)
-    (10 dpv:hasContext)
-    (11 dpv:hasRisk)
-    (12 dpv:hasTechnicalMeasure)
-    (13 dpv:hasOrganisationalMeasure)
-    (14 dpv:isBefore)
-  }
-  OPTIONAL { ?term skos:prefLabel ?l . FILTER(LANGMATCHES(LANG(?l), "en")) }
-  OPTIONAL { ?term skos:broader|rdfs:subPropertyOf ?parent }
-  OPTIONAL {
-    { ?example ?anyProperty ?term } UNION { ?example ?term ?anyValue }
-    FILTER(STRSTARTS(STR(?example), "https://tyttikatariina.github.io/IMPACTO/examples#"))
-  }
-}
-GROUP BY ?order ?term
-ORDER BY ?order</pre></details>
-        <details open><summary>Results</summary><table class="res"><thead><tr><th>term</th><th>label</th><th>parents</th><th>usedInExamples</th></tr></thead><tbody>
-<tr><td>eu-gdpr:DPIAProcedure</td><td>DPIA Procedure</td><td>dpv:DPIA</td><td></td></tr>
-<tr><td>impacto:eu-gdpr-DPIARequiredProcess</td><td>DPIA Required Process</td><td>impacto:eu-gdpr-DPIAProcess</td><td>ex:EX1-Processing ex:EX2-Processing</td></tr>
-<tr><td>eu-gdpr:NecessityAssessment</td><td>Necessity Assessment</td><td>dpv:Assessment eu-gdpr:ProportionalityAssessment</td><td></td></tr>
-<tr><td>eu-gdpr:ProportionalityAssessment</td><td>Proportionality Assessment</td><td>dpv:ImpactAssessment</td><td></td></tr>
-<tr><td>dpv:Risk</td><td>Risk</td><td>dpv:RiskConcept</td><td></td></tr>
-<tr><td>dpv:TechnicalMeasure</td><td>Technical Measure</td><td>dpv:TechnicalOrganisationalMeasure</td><td></td></tr>
-<tr><td>dpv:OrganisationalMeasure</td><td>Organisational Measure</td><td>dpv:TechnicalOrganisationalMeasure</td><td></td></tr>
-<tr><td>eu-gdpr:DPIAOutcome</td><td>DPIA Outcome</td><td>dpv:DPIA</td><td></td></tr>
-<tr><td>dpv:hasAssessment</td><td>has assessment</td><td>dpv:hasOrganisationalMeasure</td><td>ex:EX1 ex:EX2 ex:EX3</td></tr>
-<tr><td>dpv:hasContext</td><td>has context</td><td></td><td>ex:EX2-Processing ex:EX2-FRIANecessity ex:EX3-FRIANecessity</td></tr>
-<tr><td>dpv:hasRisk</td><td>has risk</td><td></td><td></td></tr>
-<tr><td>dpv:hasTechnicalMeasure</td><td>has technical measure</td><td>dpv:hasTechnicalOrganisationalMeasure</td><td></td></tr>
-<tr><td>dpv:hasOrganisationalMeasure</td><td>has organisational measure</td><td>dpv:hasTechnicalOrganisationalMeasure</td><td></td></tr>
-<tr><td>dpv:isBefore</td><td>is before</td><td></td><td></td></tr>
-</tbody></table></details>
-      </section>
-      <section id="cq6">
-        <h4>CQ6: How are changes in the risk of processing operations categorised, and how is the review of the DPIA recorded?</h4>
-        <p><b>Law:</b> <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR Art. 35(11)</a>. <b>Query:</b> <a href="sparql/cq06.rq">sparql/cq06.rq</a>. <b>Data:</b> impacto.rdf + example.ttl + DPV 2.3 (dpv, eu-gdpr, eu-aiact, tech).<br>
-          <b>Expected:</b> Every term is found, with the two change categories under impacto:eu-gdpr-RiskChangeCategory and the two review statuses under impacto:eu-gdpr-DPIAReviewStatus. Answered from the ontology.<br>
-          <b>Result:</b> <span class="pass">Answered</span>: all 9 terms found in IMPACTO or DPV.</p>
-        <details><summary>SPARQL query</summary><pre class="nohighlight">SELECT ?term (COALESCE(SAMPLE(?l), "NOT FOUND") AS ?label)
-       (GROUP_CONCAT(DISTINCT STR(?parent); separator=" ") AS ?parents)
-       (GROUP_CONCAT(DISTINCT STR(?example); separator=" ") AS ?usedInExamples) WHERE {
-  VALUES (?order ?term) {
-    (1 impacto:eu-gdpr-RiskChangeCategory)
-    (2 impacto:eu-gdpr-PredeterminedRiskChange)
-    (3 impacto:eu-gdpr-NonpredeterminedRiskChange)
-    (4 impacto:eu-gdpr-DPIAReviewStatus)
-    (5 impacto:eu-gdpr-DPIAReviewPending)
-    (6 impacto:eu-gdpr-DPIAReviewComplete)
-    (7 impacto:eu-gdpr-hasRiskChangeCategory)
-    (8 impacto:eu-gdpr-hasChangeDescription)
-    (9 dpv:hasStatus)
-  }
-  OPTIONAL { ?term skos:prefLabel ?l . FILTER(LANGMATCHES(LANG(?l), "en")) }
-  OPTIONAL { ?term skos:broader|rdfs:subPropertyOf ?parent }
-  OPTIONAL {
-    { ?example ?anyProperty ?term } UNION { ?example ?term ?anyValue }
-    FILTER(STRSTARTS(STR(?example), "https://tyttikatariina.github.io/IMPACTO/examples#"))
-  }
-}
-GROUP BY ?order ?term
-ORDER BY ?order</pre></details>
-        <details open><summary>Results</summary><table class="res"><thead><tr><th>term</th><th>label</th><th>parents</th><th>usedInExamples</th></tr></thead><tbody>
-<tr><td>impacto:eu-gdpr-RiskChangeCategory</td><td>Risk Change Category</td><td>dpv:Context</td><td></td></tr>
-<tr><td>impacto:eu-gdpr-PredeterminedRiskChange</td><td>Predetermined Risk Change</td><td>impacto:eu-gdpr-RiskChangeCategory</td><td></td></tr>
-<tr><td>impacto:eu-gdpr-NonpredeterminedRiskChange</td><td>Non-predetermined Risk Change</td><td>impacto:eu-gdpr-RiskChangeCategory</td><td></td></tr>
-<tr><td>impacto:eu-gdpr-DPIAReviewStatus</td><td>DPIA Review Status</td><td>dpv:AuditStatus</td><td></td></tr>
-<tr><td>impacto:eu-gdpr-DPIAReviewPending</td><td>DPIA Review Pending</td><td>impacto:eu-gdpr-DPIAReviewStatus</td><td></td></tr>
-<tr><td>impacto:eu-gdpr-DPIAReviewComplete</td><td>DPIA Review Complete</td><td>impacto:eu-gdpr-DPIAReviewStatus</td><td></td></tr>
-<tr><td>impacto:eu-gdpr-hasRiskChangeCategory</td><td>has risk change category</td><td>dpv:hasContext</td><td></td></tr>
-<tr><td>impacto:eu-gdpr-hasChangeDescription</td><td>has change description</td><td>dpv:hasContext</td><td></td></tr>
-<tr><td>dpv:hasStatus</td><td>has status</td><td></td><td>ex:EX1-DPIANecessity ex:EX2-DPIANecessity ex:EX2-FRIANecessity ex:EX3-FRIANecessity</td></tr>
-</tbody></table></details>
-      </section>
-      <section id="cq7">
-        <h4>CQ7: Which authority must be consulted after the DPIA?</h4>
-        <p><b>Law:</b> <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR Art. 36(1)</a>. <b>Query:</b> <a href="sparql/cq07.rq">sparql/cq07.rq</a>. <b>Data:</b> impacto.rdf + example.ttl + DPV 2.3 (dpv, eu-gdpr, eu-aiact, tech).<br>
-          <b>Expected:</b> Every term is found. Answered from the ontology.<br>
-          <b>Result:</b> <span class="pass">Answered</span>: all 6 terms found in IMPACTO or DPV.</p>
-        <details><summary>SPARQL query</summary><pre class="nohighlight">SELECT ?term (COALESCE(SAMPLE(?l), "NOT FOUND") AS ?label)
-       (GROUP_CONCAT(DISTINCT STR(?parent); separator=" ") AS ?parents)
-       (GROUP_CONCAT(DISTINCT STR(?example); separator=" ") AS ?usedInExamples) WHERE {
-  VALUES (?order ?term) {
-    (1 eu-gdpr:DPIAOutcome)
-    (2 eu-gdpr:DPIAOutcomeDPAConsultation)
-    (3 dpv:DataProtectionAuthority)
-    (4 eu-gdpr:LeadSupervisoryAuthority)
-    (5 dpv:hasStatus)
-    (6 dpv:hasAuthority)
-  }
-  OPTIONAL { ?term skos:prefLabel ?l . FILTER(LANGMATCHES(LANG(?l), "en")) }
-  OPTIONAL { ?term skos:broader|rdfs:subPropertyOf ?parent }
-  OPTIONAL {
-    { ?example ?anyProperty ?term } UNION { ?example ?term ?anyValue }
-    FILTER(STRSTARTS(STR(?example), "https://tyttikatariina.github.io/IMPACTO/examples#"))
-  }
-}
-GROUP BY ?order ?term
-ORDER BY ?order</pre></details>
-        <details open><summary>Results</summary><table class="res"><thead><tr><th>term</th><th>label</th><th>parents</th><th>usedInExamples</th></tr></thead><tbody>
-<tr><td>eu-gdpr:DPIAOutcome</td><td>DPIA Outcome</td><td>dpv:DPIA</td><td></td></tr>
-<tr><td>eu-gdpr:DPIAOutcomeDPAConsultation</td><td>DPIA Outcome DPA Consultation</td><td>eu-gdpr:DPIAOutcomeStatus</td><td></td></tr>
-<tr><td>dpv:DataProtectionAuthority</td><td>Data Protection Authority</td><td>dpv:Authority</td><td></td></tr>
-<tr><td>eu-gdpr:LeadSupervisoryAuthority</td><td>Lead Supervisory Authority</td><td>eu-gdpr:DataProtectionAuthority</td><td></td></tr>
-<tr><td>dpv:hasStatus</td><td>has status</td><td></td><td>ex:EX1-DPIANecessity ex:EX2-DPIANecessity ex:EX2-FRIANecessity ex:EX3-FRIANecessity</td></tr>
-<tr><td>dpv:hasAuthority</td><td>has authority</td><td></td><td></td></tr>
-</tbody></table></details>
-      </section>
-      <section id="cq8">
-        <h4>CQ8: How is a process that requires a FRIA represented?</h4>
-        <p><b>Law:</b> <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act Art. 27(1)</a>. <b>Query:</b> <a href="sparql/cq08.rq">sparql/cq08.rq</a>. <b>Data:</b> impacto.rdf + example.ttl + DPV 2.3 (dpv, eu-gdpr, eu-aiact, tech).<br>
-          <b>Expected:</b> Every term is found. EX2 requires a FRIA: its process is implemented using an Annex III 1(a) high-risk AI system deployed by a body governed by public law, and its FRIA necessity assessment has status FRIA Required with the determinations eu-aiact:HighRiskAISystem and impacto:eu-aiact-NotExempt as context.<br>
-          <b>Result:</b> <span class="pass">Answered</span>: all 13 terms found in IMPACTO or DPV.</p>
-        <details><summary>SPARQL query</summary><pre class="nohighlight">SELECT ?term (COALESCE(SAMPLE(?l), "NOT FOUND") AS ?label)
-       (GROUP_CONCAT(DISTINCT STR(?parent); separator=" ") AS ?parents)
-       (GROUP_CONCAT(DISTINCT STR(?example); separator=" ") AS ?usedInExamples) WHERE {
-  VALUES (?order ?term) {
-    (1 eu-aiact:HighRiskAISystem)
-    (2 impacto:eu-aiact-FRIANecessityAssessment)
-    (3 impacto:eu-aiact-FRIARequired)
-    (4 impacto:eu-aiact-FRIANecessityDetermination)
-    (5 impacto:eu-aiact-NotExempt)
-    (6 impacto:eu-aiact-PublicLawGovernedDeployer)
-    (7 impacto:eu-aiact-PublicServiceProvidingPrivateEntityDeployer)
-    (8 dpv:hasProcess)
-    (9 dpv:hasAssessment)
-    (10 dpv:hasStatus)
-    (11 dpv:hasContext)
-    (12 dpv:isImplementedUsingTechnology)
-    (13 tech:hasDeployer)
-  }
-  OPTIONAL { ?term skos:prefLabel ?l . FILTER(LANGMATCHES(LANG(?l), "en")) }
-  OPTIONAL { ?term skos:broader|rdfs:subPropertyOf ?parent }
-  OPTIONAL {
-    { ?example ?anyProperty ?term } UNION { ?example ?term ?anyValue }
-    FILTER(STRSTARTS(STR(?example), "https://tyttikatariina.github.io/IMPACTO/examples#"))
-  }
-}
-GROUP BY ?order ?term
-ORDER BY ?order</pre></details>
-        <details open><summary>Results</summary><table class="res"><thead><tr><th>term</th><th>label</th><th>parents</th><th>usedInExamples</th></tr></thead><tbody>
-<tr><td>eu-aiact:HighRiskAISystem</td><td>High Risk AI System</td><td>eu-aiact:AISystem</td><td>ex:BiometricAI ex:WaterSafetyAI ex:EX2-FRIANecessity ex:EX3-FRIANecessity</td></tr>
-<tr><td>impacto:eu-aiact-FRIANecessityAssessment</td><td>FRIA Necessity Assessment</td><td>eu-aiact:FRIA</td><td>ex:EX2-FRIANecessity ex:EX3-FRIANecessity</td></tr>
-<tr><td>impacto:eu-aiact-FRIARequired</td><td>FRIA Required</td><td>impacto:eu-aiact-FRIANecessityStatus</td><td>ex:EX2-FRIANecessity</td></tr>
-<tr><td>impacto:eu-aiact-FRIANecessityDetermination</td><td>FRIA Necessity Determination</td><td>impacto:eu-aiact-FRIANecessityStatus</td><td></td></tr>
-<tr><td>impacto:eu-aiact-NotExempt</td><td>AI System Not Exempt</td><td>impacto:eu-aiact-FRIAExemptions</td><td>ex:EX2-FRIANecessity</td></tr>
-<tr><td>impacto:eu-aiact-PublicLawGovernedDeployer</td><td>Public Law Governed Deployer</td><td>eu-aiact:AIDeployer</td><td>ex:TransportAuthority</td></tr>
-<tr><td>impacto:eu-aiact-PublicServiceProvidingPrivateEntityDeployer</td><td>Public Service Providing Private Entity Deployer</td><td>eu-aiact:AIDeployer</td><td></td></tr>
-<tr><td>dpv:hasProcess</td><td>has process</td><td></td><td>ex:EX1 ex:EX2 ex:EX3</td></tr>
-<tr><td>dpv:hasAssessment</td><td>has assessment</td><td>dpv:hasOrganisationalMeasure</td><td>ex:EX1 ex:EX2 ex:EX3</td></tr>
-<tr><td>dpv:hasStatus</td><td>has status</td><td></td><td>ex:EX1-DPIANecessity ex:EX2-DPIANecessity ex:EX2-FRIANecessity ex:EX3-FRIANecessity</td></tr>
-<tr><td>dpv:hasContext</td><td>has context</td><td></td><td>ex:EX2-Processing ex:EX2-FRIANecessity ex:EX3-FRIANecessity</td></tr>
-<tr><td>dpv:isImplementedUsingTechnology</td><td>is implemented using technology</td><td></td><td>ex:EX2-Processing ex:EX3-Processing</td></tr>
-<tr><td>tech:hasDeployer</td><td>has deployer</td><td>tech:hasActor</td><td>ex:BiometricAI ex:WaterSafetyAI</td></tr>
-</tbody></table></details>
-      </section>
-      <section id="cq9">
-        <h4>CQ9: How is a process that does not require a FRIA represented?</h4>
-        <p><b>Law:</b> <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act Art. 27(1)</a>. <b>Query:</b> <a href="sparql/cq09.rq">sparql/cq09.rq</a>. <b>Data:</b> impacto.rdf + example.ttl + DPV 2.3 (dpv, eu-gdpr, eu-aiact, tech).<br>
-          <b>Expected:</b> Every term is found. EX3's FRIA necessity assessment has status FRIA Exempt with impacto:eu-aiact-Exempt as context (Annex III point 2). FRIA Not Required is used instead when the deployer or system falls outside Art. 27(1).<br>
-          <b>Result:</b> <span class="pass">Answered</span>: all 8 terms found in IMPACTO or DPV.</p>
-        <details><summary>SPARQL query</summary><pre class="nohighlight">SELECT ?term (COALESCE(SAMPLE(?l), "NOT FOUND") AS ?label)
-       (GROUP_CONCAT(DISTINCT STR(?parent); separator=" ") AS ?parents)
-       (GROUP_CONCAT(DISTINCT STR(?example); separator=" ") AS ?usedInExamples) WHERE {
-  VALUES (?order ?term) {
-    (1 impacto:eu-aiact-FRIANecessityAssessment)
-    (2 impacto:eu-aiact-FRIANotRequired)
-    (3 impacto:eu-aiact-FRIAExempt)
-    (4 impacto:eu-aiact-FRIAExemptions)
-    (5 impacto:eu-aiact-Exempt)
-    (6 dpv:hasProcess)
-    (7 dpv:hasAssessment)
-    (8 dpv:hasStatus)
-  }
-  OPTIONAL { ?term skos:prefLabel ?l . FILTER(LANGMATCHES(LANG(?l), "en")) }
-  OPTIONAL { ?term skos:broader|rdfs:subPropertyOf ?parent }
-  OPTIONAL {
-    { ?example ?anyProperty ?term } UNION { ?example ?term ?anyValue }
-    FILTER(STRSTARTS(STR(?example), "https://tyttikatariina.github.io/IMPACTO/examples#"))
-  }
-}
-GROUP BY ?order ?term
-ORDER BY ?order</pre></details>
-        <details open><summary>Results</summary><table class="res"><thead><tr><th>term</th><th>label</th><th>parents</th><th>usedInExamples</th></tr></thead><tbody>
-<tr><td>impacto:eu-aiact-FRIANecessityAssessment</td><td>FRIA Necessity Assessment</td><td>eu-aiact:FRIA</td><td>ex:EX2-FRIANecessity ex:EX3-FRIANecessity</td></tr>
-<tr><td>impacto:eu-aiact-FRIANotRequired</td><td>FRIA Not Required</td><td>impacto:eu-aiact-FRIANecessityStatus</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIAExempt</td><td>FRIA Exempt</td><td>impacto:eu-aiact-FRIANecessityStatus</td><td>ex:EX3-FRIANecessity</td></tr>
-<tr><td>impacto:eu-aiact-FRIAExemptions</td><td>FRIA Exemptions</td><td>impacto:eu-aiact-FRIANecessityDetermination</td><td></td></tr>
-<tr><td>impacto:eu-aiact-Exempt</td><td>AI System Exempt</td><td>impacto:eu-aiact-FRIAExemptions</td><td>ex:EX3-FRIANecessity</td></tr>
-<tr><td>dpv:hasProcess</td><td>has process</td><td></td><td>ex:EX1 ex:EX2 ex:EX3</td></tr>
-<tr><td>dpv:hasAssessment</td><td>has assessment</td><td>dpv:hasOrganisationalMeasure</td><td>ex:EX1 ex:EX2 ex:EX3</td></tr>
-<tr><td>dpv:hasStatus</td><td>has status</td><td></td><td>ex:EX1-DPIANecessity ex:EX2-DPIANecessity ex:EX2-FRIANecessity ex:EX3-FRIANecessity</td></tr>
-</tbody></table></details>
-      </section>
-      <section id="cq10">
-        <h4>CQ10: Which is the applicable jurisdiction for the FRIA requirement?</h4>
-        <p><b>Law:</b> <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act Art. 2</a>. <b>Query:</b> <a href="sparql/cq10.rq">sparql/cq10.rq</a>. <b>Data:</b> impacto.rdf + example.ttl + DPV 2.3 (dpv, eu-gdpr, eu-aiact, tech).<br>
-          <b>Expected:</b> The FRIA requirement applies in the EU (loc:EU) for both EX2 (required) and EX3 (exempt), together with the Member State of the deployment.<br>
-          <b>Result:</b> <span class="pass">Answered</span>: 2 rows from the examples.</p>
-        <details><summary>SPARQL query</summary><pre class="nohighlight">SELECT ?process ?status (GROUP_CONCAT(DISTINCT STR(?jurisdiction); separator=" ") AS ?jurisdictions) ?justification WHERE {
-  ?assessment dpv:hasProcess ?process ; dpv:hasAssessment ?necessity .
+ORDER BY ?process ?jurisdiction
+</pre></details>
+      <table class="res"><thead><tr><th>process</th><th>jurisdiction</th><th>conditions</th></tr></thead><tbody><tr><td>ex:EX1-Processing</td><td>loc:EU</td><td>eu-gdpr:C3, eu-gdpr:C1</td></tr><tr><td>ex:EX2-Processing</td><td>loc:AT</td><td>at-gdpr:C11</td></tr><tr><td>ex:EX2-Processing</td><td>loc:BE</td><td>be:C11</td></tr><tr><td>ex:EX2-Processing</td><td>loc:BG</td><td>bg:C11</td></tr><tr><td>ex:EX2-Processing</td><td>loc:CY</td><td>cy:C111</td></tr><tr><td>ex:EX2-Processing</td><td>loc:CZ</td><td>cz:C11</td></tr><tr><td>ex:EX2-Processing</td><td>loc:DE</td><td>de:C11</td></tr><tr><td>ex:EX2-Processing</td><td>loc:DK</td><td>dk:C11</td></tr></tbody></table><p>First 8 of 73 rows; all rows in <a href="evaluation/results/sparql/cq07.md">evaluation/results/sparql/cq07.md</a>.</p>
+    </section>
+    <section id="cq8">
+      <h3>CQ8: How is a process that requires a FRIA represented?</h3>
+      <p>Pattern of Listing 9: the impact assessment, its process and the Annex III justification of a FRIA necessity assessment with the status impacto:eu-aiact-FRIARequired.</p>
+      <details><summary>Query <a href="evaluation/sparql/cq08.rq">cq08.rq</a></summary><pre># CQ8: How is a process that requires a FRIA represented?
+# Group: CQG2 FRIA
+# Pattern of Listing 9: the impact assessment, its process and the Annex III justification of a
+# FRIA necessity assessment with the status impacto:eu-aiact-FRIARequired.
+# Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
+#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+
+PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX skos:      &lt;http://www.w3.org/2004/02/skos/core#&gt;
+PREFIX dct:       &lt;http://purl.org/dc/terms/&gt;
+PREFIX dpv:       &lt;https://w3id.org/dpv#&gt;
+PREFIX risk:      &lt;https://w3id.org/dpv/risk#&gt;
+PREFIX loc:       &lt;https://w3id.org/dpv/loc#&gt;
+PREFIX eu-gdpr:   &lt;https://w3id.org/dpv/legal/eu/gdpr#&gt;
+PREFIX eu-aiact:  &lt;https://w3id.org/dpv/legal/eu/aiact#&gt;
+PREFIX impacto:   &lt;https://tyttikatariina.github.io/IMPACTO/#&gt;
+
+SELECT DISTINCT ?impactAssessment ?process ?justification WHERE {
+  ?impactAssessment a dpv:ImpactAssessment ;
+                    dpv:hasProcess ?process ;
+                    dpv:hasAssessment ?necessity .
   ?necessity a impacto:eu-aiact-FRIANecessityAssessment ;
-             dpv:hasStatus ?status ;
-             dpv:hasJurisdiction ?jurisdiction .
+             dpv:hasStatus impacto:eu-aiact-FRIARequired ;
+             dpv:hasJustification ?justification .
+}
+ORDER BY ?impactAssessment
+</pre></details>
+      <table class="res"><thead><tr><th>impactAssessment</th><th>process</th><th>justification</th></tr></thead><tbody><tr><td>ex:EX2</td><td>ex:EX2-Processing</td><td>annex3:C1a</td></tr><tr><td>ex:EX4</td><td>ex:EX4-Processing</td><td>annex3:C5b</td></tr><tr><td>ex:EX5</td><td>ex:EX5-Processing</td><td>annex3:C4b</td></tr></tbody></table>
+    </section>
+    <section id="cq9">
+      <h3>CQ9: How is a process that does not require a FRIA represented?</h3>
+      <p>The same pattern for a FRIA necessity assessment with the status impacto:eu-aiact-FRIANotRequired or impacto:eu-aiact-FRIAExempt (Section 5.1 of the paper). The justification is OPTIONAL.</p>
+      <details><summary>Query <a href="evaluation/sparql/cq09.rq">cq09.rq</a></summary><pre># CQ9: How is a process that does not require a FRIA represented?
+# Group: CQG2 FRIA
+# The same pattern for a FRIA necessity assessment with the status impacto:eu-aiact-FRIANotRequired
+# or impacto:eu-aiact-FRIAExempt (Section 5.1 of the paper). The justification is OPTIONAL.
+# Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
+#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+
+PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX skos:      &lt;http://www.w3.org/2004/02/skos/core#&gt;
+PREFIX dct:       &lt;http://purl.org/dc/terms/&gt;
+PREFIX dpv:       &lt;https://w3id.org/dpv#&gt;
+PREFIX risk:      &lt;https://w3id.org/dpv/risk#&gt;
+PREFIX loc:       &lt;https://w3id.org/dpv/loc#&gt;
+PREFIX eu-gdpr:   &lt;https://w3id.org/dpv/legal/eu/gdpr#&gt;
+PREFIX eu-aiact:  &lt;https://w3id.org/dpv/legal/eu/aiact#&gt;
+PREFIX impacto:   &lt;https://tyttikatariina.github.io/IMPACTO/#&gt;
+
+SELECT DISTINCT ?impactAssessment ?process ?status ?justification WHERE {
+  ?impactAssessment a dpv:ImpactAssessment ;
+                    dpv:hasProcess ?process ;
+                    dpv:hasAssessment ?necessity .
+  ?necessity a impacto:eu-aiact-FRIANecessityAssessment ;
+             dpv:hasStatus ?status .
+  FILTER(?status IN (impacto:eu-aiact-FRIANotRequired, impacto:eu-aiact-FRIAExempt))
   OPTIONAL { ?necessity dpv:hasJustification ?justification }
 }
-GROUP BY ?process ?status ?justification
-ORDER BY ?process</pre></details>
-        <details open><summary>Results</summary><table class="res"><thead><tr><th>process</th><th>status</th><th>jurisdictions</th><th>justification</th></tr></thead><tbody><tr><td>ex:EX2-Processing</td><td>impacto:eu-aiact-FRIARequired</td><td>loc:EU loc:IE</td><td>annex3:C1a</td></tr><tr><td>ex:EX3-Processing</td><td>impacto:eu-aiact-FRIAExempt</td><td>loc:EU loc:AT</td><td>annex3:C2</td></tr></tbody></table></details>
-      </section>
-      <section id="cq11">
-        <h4>CQ11: How is the procedure of conducting a FRIA, and its outcome, represented?</h4>
-        <p><b>Law:</b> <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act Art. 27(1)(a)–(f)</a>. <b>Query:</b> <a href="sparql/cq11.rq">sparql/cq11.rq</a>. <b>Data:</b> impacto.rdf + example.ttl + DPV 2.3 (dpv, eu-gdpr, eu-aiact, tech).<br>
-          <b>Expected:</b> Every term is found: at least one for each of Art. 27(1)(a) to (f) — (a) process description; (b) period and frequency of use; (c) AI subjects, categories of natural persons and affected entities; (d) fundamental rights engagement and affected rights, linked with <code>dpv:hasImpact</code>; (e) human oversight; (f) internal governance and complaint mechanism — together with the consultations carried out during the FRIA and the outcome and risk statuses. Answered from the ontology; the examples stop at the requirement.<br>
-          <b>Result:</b> <span class="pass">Answered</span>: all 28 terms found in IMPACTO or DPV.</p>
-        <details><summary>SPARQL query</summary><pre class="nohighlight">SELECT ?term (COALESCE(SAMPLE(?l), "NOT FOUND") AS ?label)
-       (GROUP_CONCAT(DISTINCT STR(?parent); separator=" ") AS ?parents)
-       (GROUP_CONCAT(DISTINCT STR(?example); separator=" ") AS ?usedInExamples) WHERE {
-  VALUES (?order ?term) {
-    (1 impacto:eu-aiact-FRIAProcedure)
-    (2 impacto:eu-aiact-ProcessDescription)
-    (3 impacto:eu-aiact-PeriodOfUse)
-    (4 impacto:eu-aiact-FrequencyOfUse)
-    (5 impacto:ai-AISubject)
-    (6 impacto:ai-NaturalPersonCategorySubjects)
-    (7 impacto:dpv-AffectedEntity)
-    (8 impacto:eu-rights-FundamentalRightsEngagement)
-    (9 impacto:eu-rights-AffectedRight)
-    (10 dpv:HumanInvolvementForOversight)
-    (11 impacto:eu-aiact-InternalGovernanceMeasures)
-    (12 impacto:eu-aiact-ComplaintMechanism)
-    (13 impacto:eu-aiact-ConsultationWithAffectedEntities)
-    (14 impacto:eu-aiact-ConsultationWithProvider)
-    (15 impacto:eu-aiact-FRIAOutcome)
-    (16 impacto:eu-aiact-FRIAOutcomeStatus)
-    (17 impacto:eu-aiact-FRIAPermitsDeployment)
-    (18 impacto:eu-aiact-FRIAProhibitsDeployment)
-    (19 impacto:eu-aiact-FRIARiskStatus)
-    (20 impacto:eu-aiact-FRIAIndicatesHighRisk)
-    (21 impacto:eu-aiact-FRIAIndicatesLowRisk)
-    (22 impacto:eu-aiact-FRIAIndicatesNoRisk)
-    (23 dpv:hasAssessment)
-    (24 dpv:hasContext)
-    (25 dpv:hasImpact)
-    (26 dpv:hasTechnicalMeasure)
-    (27 dpv:hasOrganisationalMeasure)
-    (28 dpv:hasStatus)
-  }
-  OPTIONAL { ?term skos:prefLabel ?l . FILTER(LANGMATCHES(LANG(?l), "en")) }
-  OPTIONAL { ?term skos:broader|rdfs:subPropertyOf ?parent }
-  OPTIONAL {
-    { ?example ?anyProperty ?term } UNION { ?example ?term ?anyValue }
-    FILTER(STRSTARTS(STR(?example), "https://tyttikatariina.github.io/IMPACTO/examples#"))
-  }
-}
-GROUP BY ?order ?term
-ORDER BY ?order</pre></details>
-        <details open><summary>Results</summary><table class="res"><thead><tr><th>term</th><th>label</th><th>parents</th><th>usedInExamples</th></tr></thead><tbody>
-<tr><td>impacto:eu-aiact-FRIAProcedure</td><td>FRIA Procedure</td><td>eu-aiact:FRIA</td><td></td></tr>
-<tr><td>impacto:eu-aiact-ProcessDescription</td><td>Process Description</td><td>dpv:Context</td><td></td></tr>
-<tr><td>impacto:eu-aiact-PeriodOfUse</td><td>Period Of Use</td><td>dpv:Technology</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FrequencyOfUse</td><td>Frequency Of Use</td><td>dpv:Technology</td><td></td></tr>
-<tr><td>impacto:ai-AISubject</td><td>AI Subject</td><td>ai:AI</td><td></td></tr>
-<tr><td>impacto:ai-NaturalPersonCategorySubjects</td><td>Natural Person Category Subjects</td><td>ai:AI</td><td></td></tr>
-<tr><td>impacto:dpv-AffectedEntity</td><td>Affected Entity</td><td>dpv:Entity</td><td></td></tr>
-<tr><td>impacto:eu-rights-FundamentalRightsEngagement</td><td>Fundamental Rights Engagement</td><td>eu-rights:EUFundamentalRightsImpact</td><td></td></tr>
-<tr><td>impacto:eu-rights-AffectedRight</td><td>Affected Right</td><td>eu-rights:EUFundamentalRightsImpact</td><td></td></tr>
-<tr><td>dpv:HumanInvolvementForOversight</td><td>Human Involvement for Oversight</td><td>dpv:HumanInvolvement</td><td></td></tr>
-<tr><td>impacto:eu-aiact-InternalGovernanceMeasures</td><td>Internal Governance Measures</td><td>dpv:AIGovernance</td><td></td></tr>
-<tr><td>impacto:eu-aiact-ComplaintMechanism</td><td>Complaint Mechanism</td><td>dpv:AIGovernance</td><td></td></tr>
-<tr><td>impacto:eu-aiact-ConsultationWithAffectedEntities</td><td>Consultation with Affected Entities</td><td>dpv:Consultation</td><td></td></tr>
-<tr><td>impacto:eu-aiact-ConsultationWithProvider</td><td>Consultation with Provider</td><td>dpv:Consultation</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIAOutcome</td><td>FRIA Outcome</td><td>eu-aiact:FRIA</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIAOutcomeStatus</td><td>FRIA Outcome Status</td><td>dpv:AuditStatus</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIAPermitsDeployment</td><td>FRIA Permits Deployment</td><td>impacto:eu-aiact-FRIAOutcomeStatus</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIAProhibitsDeployment</td><td>FRIA Prohibits Deployment</td><td>impacto:eu-aiact-FRIAOutcomeStatus</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIARiskStatus</td><td>FRIA Risk Status</td><td>dpv:AuditStatus</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIAIndicatesHighRisk</td><td>FRIA Indicates High Risk</td><td>impacto:eu-aiact-FRIARiskStatus</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIAIndicatesLowRisk</td><td>FRIA Indicates Low Risk</td><td>impacto:eu-aiact-FRIARiskStatus</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIAIndicatesNoRisk</td><td>FRIA Indicates No Risk</td><td>impacto:eu-aiact-FRIARiskStatus</td><td></td></tr>
-<tr><td>dpv:hasAssessment</td><td>has assessment</td><td>dpv:hasOrganisationalMeasure</td><td>ex:EX1 ex:EX2 ex:EX3</td></tr>
-<tr><td>dpv:hasContext</td><td>has context</td><td></td><td>ex:EX2-Processing ex:EX2-FRIANecessity ex:EX3-FRIANecessity</td></tr>
-<tr><td>dpv:hasImpact</td><td>has impact</td><td>dpv:hasConsequence</td><td></td></tr>
-<tr><td>dpv:hasTechnicalMeasure</td><td>has technical measure</td><td>dpv:hasTechnicalOrganisationalMeasure</td><td></td></tr>
-<tr><td>dpv:hasOrganisationalMeasure</td><td>has organisational measure</td><td>dpv:hasTechnicalOrganisationalMeasure</td><td></td></tr>
-<tr><td>dpv:hasStatus</td><td>has status</td><td></td><td>ex:EX1-DPIANecessity ex:EX2-DPIANecessity ex:EX2-FRIANecessity ex:EX3-FRIANecessity</td></tr>
-</tbody></table></details>
-      </section>
-      <section id="cq12">
-        <h4>CQ12: How are changes that require the FRIA to be updated categorised, and how is the update recorded?</h4>
-        <p><b>Law:</b> <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act Art. 27(2)</a>. <b>Query:</b> <a href="sparql/cq12.rq">sparql/cq12.rq</a>. <b>Data:</b> impacto.rdf + example.ttl + DPV 2.3 (dpv, eu-gdpr, eu-aiact, tech).<br>
-          <b>Expected:</b> Every term is found, with the two update statuses under impacto:eu-aiact-FRIAUpdateStatus. Answered from the ontology.<br>
-          <b>Result:</b> <span class="pass">Answered</span>: all 9 terms found in IMPACTO or DPV.</p>
-        <details><summary>SPARQL query</summary><pre class="nohighlight">SELECT ?term (COALESCE(SAMPLE(?l), "NOT FOUND") AS ?label)
-       (GROUP_CONCAT(DISTINCT STR(?parent); separator=" ") AS ?parents)
-       (GROUP_CONCAT(DISTINCT STR(?example); separator=" ") AS ?usedInExamples) WHERE {
-  VALUES (?order ?term) {
-    (1 eu-aiact:ChangeCategory)
-    (2 eu-aiact:PredeterminedChange)
-    (3 eu-aiact:NonpredeterminedChange)
-    (4 impacto:eu-aiact-FRIAUpdateStatus)
-    (5 impacto:eu-aiact-FRIAUpdatePending)
-    (6 impacto:eu-aiact-FRIAUpdateComplete)
-    (7 eu-aiact:hasChangeCategory)
-    (8 eu-aiact:hasChangeDescription)
-    (9 dpv:hasStatus)
-  }
-  OPTIONAL { ?term skos:prefLabel ?l . FILTER(LANGMATCHES(LANG(?l), "en")) }
-  OPTIONAL { ?term skos:broader|rdfs:subPropertyOf ?parent }
-  OPTIONAL {
-    { ?example ?anyProperty ?term } UNION { ?example ?term ?anyValue }
-    FILTER(STRSTARTS(STR(?example), "https://tyttikatariina.github.io/IMPACTO/examples#"))
-  }
-}
-GROUP BY ?order ?term
-ORDER BY ?order</pre></details>
-        <details open><summary>Results</summary><table class="res"><thead><tr><th>term</th><th>label</th><th>parents</th><th>usedInExamples</th></tr></thead><tbody>
-<tr><td>eu-aiact:ChangeCategory</td><td>Change Category</td><td>dpv:Context</td><td></td></tr>
-<tr><td>eu-aiact:PredeterminedChange</td><td>Predetermined Change</td><td>eu-aiact:ChangeCategory</td><td></td></tr>
-<tr><td>eu-aiact:NonpredeterminedChange</td><td>Non-Predetermined Change</td><td>eu-aiact:ChangeCategory</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIAUpdateStatus</td><td>FRIA Update Status</td><td>eu-aiact:FRIA</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIAUpdatePending</td><td>FRIA Update Pending</td><td>impacto:eu-aiact-FRIAUpdateStatus</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIAUpdateComplete</td><td>FRIA Update Complete</td><td>impacto:eu-aiact-FRIAUpdateStatus</td><td></td></tr>
-<tr><td>eu-aiact:hasChangeCategory</td><td>has change category</td><td>dpv:hasContext</td><td></td></tr>
-<tr><td>eu-aiact:hasChangeDescription</td><td>has change description</td><td>dpv:hasContext</td><td></td></tr>
-<tr><td>dpv:hasStatus</td><td>has status</td><td></td><td>ex:EX1-DPIANecessity ex:EX2-DPIANecessity ex:EX2-FRIANecessity ex:EX3-FRIANecessity</td></tr>
-</tbody></table></details>
-      </section>
-      <section id="cq13">
-        <h4>CQ13: Which authority must be notified or consulted after the FRIA, and what is the notification status?</h4>
-        <p><b>Law:</b> <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act Art. 27(3), 46(1)</a>. <b>Query:</b> <a href="sparql/cq13.rq">sparql/cq13.rq</a>. <b>Data:</b> impacto.rdf + example.ttl + DPV 2.3 (dpv, eu-gdpr, eu-aiact, tech).<br>
-          <b>Expected:</b> Every term is found: the obligation to notify, the notification statuses, the Art. 46(1) exemption, and the outcome status and consultation used when the FRIA requires the market surveillance authority to be consulted. Answered from the ontology.<br>
-          <b>Result:</b> <span class="pass">Answered</span>: all 12 terms found in IMPACTO or DPV.</p>
-        <details><summary>SPARQL query</summary><pre class="nohighlight">SELECT ?term (COALESCE(SAMPLE(?l), "NOT FOUND") AS ?label)
-       (GROUP_CONCAT(DISTINCT STR(?parent); separator=" ") AS ?parents)
-       (GROUP_CONCAT(DISTINCT STR(?example); separator=" ") AS ?usedInExamples) WHERE {
-  VALUES (?order ?term) {
-    (1 impacto:eu-aiact-FRIANotification)
-    (2 impacto:eu-aiact-FRIAObligationtoNotify)
-    (3 impacto:eu-aiact-FRIANotificationStatus)
-    (4 impacto:eu-aiact-FRIANotificationSent)
-    (5 impacto:eu-aiact-FRIANotificationPending)
-    (6 impacto:eu-aiact-FRIAMarketSurveillanceAuthorityNotified)
-    (7 impacto:eu-aiact-A46-Notification-Exemptions)
-    (8 impacto:eu-aiact-FRIARequiresConsultation)
-    (9 impacto:eu-aiact-ConsultationWithMarketSurveillanceAuthority)
-    (10 eu-aiact:MarketSurveillanceAuthority)
-    (11 dpv:hasStatus)
-    (12 dpv:hasAuthority)
-  }
-  OPTIONAL { ?term skos:prefLabel ?l . FILTER(LANGMATCHES(LANG(?l), "en")) }
-  OPTIONAL { ?term skos:broader|rdfs:subPropertyOf ?parent }
-  OPTIONAL {
-    { ?example ?anyProperty ?term } UNION { ?example ?term ?anyValue }
-    FILTER(STRSTARTS(STR(?example), "https://tyttikatariina.github.io/IMPACTO/examples#"))
-  }
-}
-GROUP BY ?order ?term
-ORDER BY ?order</pre></details>
-        <details open><summary>Results</summary><table class="res"><thead><tr><th>term</th><th>label</th><th>parents</th><th>usedInExamples</th></tr></thead><tbody>
-<tr><td>impacto:eu-aiact-FRIANotification</td><td>FRIA Notification</td><td>eu-aiact:FRIA</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIAObligationtoNotify</td><td>FRIA Obligation to Notify</td><td>impacto:eu-aiact-FRIANotification</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIANotificationStatus</td><td>FRIA Notification Status</td><td>impacto:eu-aiact-FRIANotification</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIANotificationSent</td><td>FRIA Notification Sent</td><td>impacto:eu-aiact-FRIANotificationStatus</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIANotificationPending</td><td>FRIA Notification Pending</td><td>impacto:eu-aiact-FRIANotificationStatus</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIAMarketSurveillanceAuthorityNotified</td><td>FRIA Market Surveillance Authority Notified</td><td>impacto:eu-aiact-FRIANotification</td><td></td></tr>
-<tr><td>impacto:eu-aiact-A46-Notification-Exemptions</td><td>Art 46 Notification Exemptions</td><td>impacto:eu-aiact-FRIANotification</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIARequiresConsultation</td><td>FRIA Requires Consultation</td><td>impacto:eu-aiact-FRIAOutcomeStatus</td><td></td></tr>
-<tr><td>impacto:eu-aiact-ConsultationWithMarketSurveillanceAuthority</td><td>Consultation with Market Surveillance Authority</td><td>dpv:Consultation</td><td></td></tr>
-<tr><td>eu-aiact:MarketSurveillanceAuthority</td><td>Market Surveillance Authority</td><td>eu-aiact:NationalCompetentAuthority</td><td></td></tr>
-<tr><td>dpv:hasStatus</td><td>has status</td><td></td><td>ex:EX1-DPIANecessity ex:EX2-DPIANecessity ex:EX2-FRIANecessity ex:EX3-FRIANecessity</td></tr>
-<tr><td>dpv:hasAuthority</td><td>has authority</td><td></td><td></td></tr>
-</tbody></table></details>
-      </section>
-      <section id="cq14">
-        <h4>CQ14: What documentation and tools were used for the FRIA?</h4>
-        <p><b>Law:</b> <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act Art. 27(2), 27(4), 27(5)</a>. <b>Query:</b> <a href="sparql/cq14.rq">sparql/cq14.rq</a>. <b>Data:</b> impacto.rdf + example.ttl + DPV 2.3 (dpv, eu-gdpr, eu-aiact, tech).<br>
-          <b>Expected:</b> Every term is found, with the two kinds of reused assessment under impacto:eu-aiact-ImpactAssessmentReuse. Answered from the ontology.<br>
-          <b>Result:</b> <span class="pass">Answered</span>: all 8 terms found in IMPACTO or DPV.</p>
-        <details><summary>SPARQL query</summary><pre class="nohighlight">SELECT ?term (COALESCE(SAMPLE(?l), "NOT FOUND") AS ?label)
-       (GROUP_CONCAT(DISTINCT STR(?parent); separator=" ") AS ?parents)
-       (GROUP_CONCAT(DISTINCT STR(?example); separator=" ") AS ?usedInExamples) WHERE {
-  VALUES (?order ?term) {
-    (1 impacto:tech-usesDocumentation)
-    (2 impacto:eu-aiact-FRIATemplate)
-    (3 impacto:eu-aiact-RightsQuestionnaire)
-    (4 impacto:eu-aiact-AutomatedTool)
-    (5 impacto:eu-aiact-ImpactAssessmentReuse)
-    (6 impacto:eu-aiact-ExistingDPIAInput)
-    (7 impacto:eu-aiact-ReuseOfExistingFRIA)
-    (8 eu-aiact:InstructionForUse)
-  }
-  OPTIONAL { ?term skos:prefLabel ?l . FILTER(LANGMATCHES(LANG(?l), "en")) }
-  OPTIONAL { ?term skos:broader|rdfs:subPropertyOf ?parent }
-  OPTIONAL {
-    { ?example ?anyProperty ?term } UNION { ?example ?term ?anyValue }
-    FILTER(STRSTARTS(STR(?example), "https://tyttikatariina.github.io/IMPACTO/examples#"))
-  }
-}
-GROUP BY ?order ?term
-ORDER BY ?order</pre></details>
-        <details open><summary>Results</summary><table class="res"><thead><tr><th>term</th><th>label</th><th>parents</th><th>usedInExamples</th></tr></thead><tbody>
-<tr><td>impacto:tech-usesDocumentation</td><td>uses documentation</td><td>dpv:hasContext</td><td></td></tr>
-<tr><td>impacto:eu-aiact-FRIATemplate</td><td>FRIA Template</td><td>eu-aiact:FRIA</td><td></td></tr>
-<tr><td>impacto:eu-aiact-RightsQuestionnaire</td><td>Rights Questionnaire</td><td>impacto:eu-aiact-FRIATemplate</td><td></td></tr>
-<tr><td>impacto:eu-aiact-AutomatedTool</td><td>Automated Tool</td><td>impacto:eu-aiact-FRIATemplate</td><td></td></tr>
-<tr><td>impacto:eu-aiact-ImpactAssessmentReuse</td><td>Impact Assessment Reuse</td><td>eu-aiact:FRIA</td><td></td></tr>
-<tr><td>impacto:eu-aiact-ExistingDPIAInput</td><td>Existing DPIA Input</td><td>impacto:eu-aiact-ImpactAssessmentReuse</td><td></td></tr>
-<tr><td>impacto:eu-aiact-ReuseOfExistingFRIA</td><td>Reuse of Existing FRIA</td><td>impacto:eu-aiact-ImpactAssessmentReuse</td><td></td></tr>
-<tr><td>eu-aiact:InstructionForUse</td><td>Instruction For Use</td><td>tech:Instructions</td><td></td></tr>
-</tbody></table></details>
-      </section>
+ORDER BY ?impactAssessment
+</pre></details>
+      <table class="res"><thead><tr><th>impactAssessment</th><th>process</th><th>status</th><th>justification</th></tr></thead><tbody><tr><td>ex:EX3</td><td>ex:EX3-Processing</td><td>impacto:eu-aiact-FRIAExempt</td><td>annex3:C2</td></tr></tbody></table>
     </section>
+    <section id="cq10">
+      <h3>CQ10: How is the procedure of conducting a FRIA represented?</h3>
+      <p>Each impacto:eu-aiact-FRIAProcedure in the examples, the step before it, and what it records (tasks, period and frequency of use, affected groups, documentation, jurisdiction, the step after it). Harms and measures are left to CQ11 and CQ12.</p>
+      <details><summary>Query <a href="evaluation/sparql/cq10.rq">cq10.rq</a></summary><pre># CQ10: How is the procedure of conducting a FRIA represented?
+# Group: CQG2 FRIA
+# Each impacto:eu-aiact-FRIAProcedure in the examples, the step before it, and what it records
+# (tasks, period and frequency of use, affected groups, documentation, jurisdiction, the step
+# after it). Harms and measures are left to CQ11 and CQ12.
+# Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
+#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
 
-    <section id="shacl">
-      <h3>SHACL shapes</h3>
-      <p>The shapes in <a href="impacto-shapes.ttl">impacto-shapes.ttl</a> check the ontology (Part A) and records of DPIA and FRIA
-        requirements (Part B). Each message names the competency question and the article that was not met.</p>
-      <table>
-        <thead><tr><th style="width:30%">Shape</th><th>Checks</th><th style="width:28%">Source</th></tr></thead>
-        <tbody>
-<tr><td><code>shapes:IMPACTOTermShape</code></td><td>IMPACTO term documentation</td><td>IMPACTO ontology</td></tr>
-<tr><td><code>shapes:IMPACTOTermProposalShape</code></td><td>IMPACTO term proposal note</td><td>IMPACTO ontology</td></tr>
-<tr><td><code>shapes:DPIARequiredProcessShape</code></td><td>CQ1 DPIA required process</td><td>GDPR Art. 35(1), 35(3), 35(4)</td></tr>
-<tr><td><code>shapes:DPIANotRequiredProcessShape</code></td><td>CQ3 DPIA not required process</td><td>GDPR Art. 35(5), 35(10)</td></tr>
-<tr><td><code>shapes:DPIANecessityAssessmentShape</code></td><td>CQ1-CQ3 DPIA necessity assessment</td><td>GDPR Art. 35(1), 35(2), 35(4), 35(5), 35(10)</td></tr>
-<tr><td><code>shapes:DPIAAdviceOfDPOShape</code></td><td>CQ2 Advice of the data protection officer</td><td>GDPR Art. 35(2)</td></tr>
-<tr><td><code>shapes:FRIARequiredProcessShape</code></td><td>CQ8 process implemented using a high-risk AI system whose FRIA necessity status is FRIA Required</td><td>AI Act Art. 27(1)</td></tr>
-<tr><td><code>shapes:FRIANotRequiredProcessShape</code></td><td>CQ9 process implemented using a high-risk AI system whose FRIA necessity status is FRIA Not Required or FRIA Exempt</td><td>AI Act Art. 27(1)</td></tr>
-<tr><td><code>shapes:FRIANecessityAssessmentShape</code></td><td>CQ8-CQ10 FRIA necessity assessment</td><td>AI Act Art. 2, Art. 27(1)</td></tr>
-        </tbody>
-      </table>
-      <p>The negative test file <a href="tests/example-invalid.ttl">tests/example-invalid.ttl</a> breaks each requirement on purpose.
-        The shapes report the following, which shows that each shape detects the missing or wrong information:</p>
-      <details><summary>Validation report for tests/example-invalid.ttl</summary>
-        <table class="res"><thead><tr><th>Focus node</th><th>Severity</th><th>Message</th></tr></thead><tbody>
-<tr><td>ex:P1</td><td>Violation</td><td>CQ1: the impact assessment of this process must contain a DPIA necessity assessment with status eu-gdpr:DPIARequired.</td></tr>
-<tr><td>ex:P1</td><td>Violation</td><td>CQ2: a process that requires a DPIA must have a data controller.</td></tr>
-<tr><td>ex:P1</td><td>Violation</td><td>CQ4: a process that requires a DPIA must state its jurisdiction.</td></tr>
-<tr><td>ex:P2</td><td>Violation</td><td>CQ3: the impact assessment of this process must contain a DPIA necessity assessment with status eu-gdpr:DPIANotRequired.</td></tr>
-<tr><td>ex:P2-Necessity</td><td>Violation</td><td>CQ1/CQ3: the DPIA necessity assessment must give its justification (the GDPR provision, list condition or exemption).</td></tr>
-<tr><td>ex:P2-Necessity</td><td>Violation</td><td>CQ1/CQ3: the DPIA necessity assessment must have status eu-gdpr:DPIARequired or eu-gdpr:DPIANotRequired.</td></tr>
-<tr><td>ex:P2-Necessity</td><td>Violation</td><td>CQ2: the controller is responsible for the DPIA (Art. 35(1)).</td></tr>
-<tr><td>ex:P3-Necessity</td><td>Warning</td><td>CQ2: the controller has no data protection officer; where one is designated, the controller must seek their advice (Art. 35(2)).</td></tr>
-<tr><td>ex:P4</td><td>Violation</td><td>CQ8/CQ9: Art. 27(1) excludes high-risk AI systems in the area of Annex III point 2 (critical infrastructure); the FRIA necessity status of this process should be impacto:eu-aiact-FRIAExempt.</td></tr>
-<tr><td>ex:P4</td><td>Violation</td><td>CQ8: the deployer must be a body governed by public law or a private entity providing public services, or the system must be referred to in Annex III point 5(b) or 5(c).</td></tr>
-<tr><td>ex:P4-FRIANecessity</td><td>Violation</td><td>CQ10: the FRIA requirement applies in the EU; the necessity assessment must state loc:EU.</td></tr>
-<tr><td>ex:P4-FRIANecessity</td><td>Violation</td><td>CQ8/CQ9: the FRIA necessity assessment must give its justification (e.g. the Annex III point).</td></tr>
-<tr><td>ex:P4-FRIANecessity</td><td>Violation</td><td>CQ8: the deployer is responsible for the FRIA (Art. 27(1)).</td></tr>
-<tr><td>ex:P5</td><td>Violation</td><td>CQ8/CQ9: this process is implemented using a high-risk AI system, so its impact assessment must contain a FRIA necessity assessment with status impacto:eu-aiact-FRIARequired, impacto:eu-aiact-FRIANotRequired or impacto:eu-aiact-FRIAExempt.</td></tr>
-        </tbody></table>
-      </details>
+PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX skos:      &lt;http://www.w3.org/2004/02/skos/core#&gt;
+PREFIX dct:       &lt;http://purl.org/dc/terms/&gt;
+PREFIX dpv:       &lt;https://w3id.org/dpv#&gt;
+PREFIX risk:      &lt;https://w3id.org/dpv/risk#&gt;
+PREFIX loc:       &lt;https://w3id.org/dpv/loc#&gt;
+PREFIX eu-gdpr:   &lt;https://w3id.org/dpv/legal/eu/gdpr#&gt;
+PREFIX eu-aiact:  &lt;https://w3id.org/dpv/legal/eu/aiact#&gt;
+PREFIX impacto:   &lt;https://tyttikatariina.github.io/IMPACTO/#&gt;
+
+SELECT DISTINCT ?procedure ?property ?value ?valueType WHERE {
+  ?procedure a impacto:eu-aiact-FRIAProcedure .
+  { ?value dpv:isBefore ?procedure . BIND(dpv:isAfter AS ?property) }
+  UNION
+  { ?procedure ?property ?value .
+    FILTER(?property NOT IN (rdf:type, rdfs:label, rdfs:comment, dpv:hasImpact, dpv:hasOrganisationalMeasure)) }
+  OPTIONAL { ?value a ?valueType . FILTER(isIRI(?valueType)) }
+}
+ORDER BY ?procedure ?property ?value
+</pre></details>
+      <table class="res"><thead><tr><th>procedure</th><th>property</th><th>value</th><th>valueType</th></tr></thead><tbody><tr><td>ex:EX4-FRIAProcedure</td><td>impacto:tech-usesDocumentation</td><td>ex:EX4-DPIAProcedure</td><td>eu-gdpr:DPIAProcedure</td></tr><tr><td>ex:EX4-FRIAProcedure</td><td>dpv:hasContext</td><td>ex:EX4-TaskScoring</td><td>impacto:eu-aiact-Task</td></tr><tr><td>ex:EX4-FRIAProcedure</td><td>dpv:hasDuration</td><td>ex:EX4-PeriodOfUse</td><td>dpv:EndlessDuration</td></tr><tr><td>ex:EX4-FRIAProcedure</td><td>dpv:hasFrequency</td><td>ex:EX4-FrequencyOfUse</td><td>dpv:ContinuousFrequency</td></tr><tr><td>ex:EX4-FRIAProcedure</td><td>dpv:hasHumanSubject</td><td>ex:EX4-LowIncome</td><td>impacto:dpv-PersonsInVulnerableEconomicSituation</td></tr><tr><td>ex:EX4-FRIAProcedure</td><td>dpv:hasHumanSubject</td><td>ex:EX4-MinorityEthnic</td><td>impacto:dpv-PersonsOfMinorityEthnicBackground</td></tr><tr><td>ex:EX4-FRIAProcedure</td><td>dpv:hasHumanSubject</td><td>ex:EX4-PersonsWithDisabilities</td><td>impacto:dpv-PersonsWithDisabilities</td></tr><tr><td>ex:EX4-FRIAProcedure</td><td>dpv:hasHumanSubject</td><td>ex:EX4-SociallyExcluded</td><td>impacto:dpv-PersonsInVulnerableSocialSituation</td></tr></tbody></table><p>First 8 of 26 rows; all rows in <a href="evaluation/results/sparql/cq10.md">evaluation/results/sparql/cq10.md</a>.</p>
     </section>
+    <section id="cq11">
+      <h3>CQ11: What risks were identified in a FRIA?</h3>
+      <p>The harms recorded by each FRIA procedure, the fundamental right each affects, its risk level and the groups affected, with the FRIA risk status of the outcome that follows the procedure.</p>
+      <details><summary>Query <a href="evaluation/sparql/cq11.rq">cq11.rq</a></summary><pre># CQ11: What risks were identified in a FRIA?
+# Group: CQG2 FRIA
+# The harms recorded by each FRIA procedure, the fundamental right each affects, its risk level and
+# the groups affected, with the FRIA risk status of the outcome that follows the procedure.
+# Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
+#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
 
-    <section id="run">
-      <h3>Running the evaluation</h3>
-      <p>With <a href="https://jena.apache.org/">Apache Jena</a> for SPARQL and <a href="https://github.com/RDFLib/pySHACL">pySHACL</a> for SHACL:</p>
-      <pre class="nohighlight">
-# answer a competency question (dpv.ttl, eu-gdpr.ttl, eu-aiact.ttl and tech.ttl are the DPV 2.3 modules from https://w3id.org/dpv)
-arq --data impacto.rdf --data example.ttl --data dpv.ttl --data eu-gdpr.ttl --data eu-aiact.ttl --data tech.ttl --query sparql/cq01.rq
-arq --data impacto.rdf --data example.ttl --data dpv.ttl --data eu-gdpr.ttl --data eu-aiact.ttl --data tech.ttl --data DPIARequiredConditions.ttl --query sparql/cq04.rq
+PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX skos:      &lt;http://www.w3.org/2004/02/skos/core#&gt;
+PREFIX dct:       &lt;http://purl.org/dc/terms/&gt;
+PREFIX dpv:       &lt;https://w3id.org/dpv#&gt;
+PREFIX risk:      &lt;https://w3id.org/dpv/risk#&gt;
+PREFIX loc:       &lt;https://w3id.org/dpv/loc#&gt;
+PREFIX eu-gdpr:   &lt;https://w3id.org/dpv/legal/eu/gdpr#&gt;
+PREFIX eu-aiact:  &lt;https://w3id.org/dpv/legal/eu/aiact#&gt;
+PREFIX impacto:   &lt;https://tyttikatariina.github.io/IMPACTO/#&gt;
 
-# validate the ontology, the examples, and the negative test
-pyshacl -s impacto-shapes.ttl -a impacto.rdf
-pyshacl -s impacto-shapes.ttl -a impacto.rdf example.ttl
-pyshacl -s impacto-shapes.ttl -a impacto.rdf tests/example-invalid.ttl</pre>
+SELECT DISTINCT ?procedure ?harm ?harmType ?right ?level ?groups ?friaRiskStatus WHERE {
+  ?procedure a impacto:eu-aiact-FRIAProcedure ; dpv:hasImpact ?harm .
+  OPTIONAL { ?harm a ?harmType }
+  OPTIONAL { ?harm dpv:hasImpactOn ?right }
+  OPTIONAL { ?harm dpv:hasRiskLevel ?level }
+  OPTIONAL { SELECT ?harm (GROUP_CONCAT(DISTINCT STR(?g); separator=&quot; &quot;) AS ?groups) WHERE { ?harm dpv:hasHumanSubject ?g } GROUP BY ?harm }
+  OPTIONAL { ?procedure dpv:isBefore ?outcome . ?outcome a impacto:eu-aiact-FRIAOutcome ;
+             dpv:hasStatus ?friaRiskStatus . ?friaRiskStatus skos:broader impacto:eu-aiact-FRIARiskStatus }
+}
+ORDER BY ?procedure ?harm
+</pre></details>
+      <table class="res"><thead><tr><th>procedure</th><th>harm</th><th>harmType</th><th>right</th><th>level</th><th>groups</th><th>friaRiskStatus</th></tr></thead><tbody><tr><td>ex:EX4-FRIAProcedure</td><td>ex:EX4-DataProtectionHarm</td><td>impacto:risk-DataProtectionHarm</td><td></td><td></td><td></td><td>impacto:eu-aiact-FRIAIndicatesHighRisk</td></tr><tr><td>ex:EX4-FRIAProcedure</td><td>ex:EX4-DiscriminationHarm</td><td>impacto:risk-FundamentalRightsHarm</td><td>eu-rights:A21-NonDiscrimination</td><td>risk:HighRisk</td><td>ex:EX4-MinorityEthnic ex:EX4-ThirdCountryNationals ex:EX4-Women</td><td>impacto:eu-aiact-FRIAIndicatesHighRisk</td></tr><tr><td>ex:EX5-FRIAProcedure</td><td>ex:EX5-AcademicFreedomHarm</td><td>impacto:risk-FundamentalRightsHarm</td><td>impacto:eu-rights-AcademicFreedom</td><td></td><td>ex:EX5-ThirdCountryNationals ex:EX5-Women ex:EX5-LGBTIQ</td><td></td></tr><tr><td>ex:EX5-FRIAProcedure</td><td>ex:EX5-WorkersRightsHarm</td><td>impacto:risk-FundamentalRightsHarm</td><td>impacto:eu-rights-WorkersRights</td><td></td><td>ex:EX5-PersonsWithDisabilities ex:EX5-Women</td><td></td></tr></tbody></table>
+    </section>
+    <section id="cq12">
+      <h3>CQ12: What risk mitigation measures were implemented in a FRIA?</h3>
+      <p>The measures of each FRIA procedure (human oversight, internal governance, complaint and redress), with their type and their parts.</p>
+      <details><summary>Query <a href="evaluation/sparql/cq12.rq">cq12.rq</a></summary><pre># CQ12: What risk mitigation measures were implemented in a FRIA?
+# Group: CQG2 FRIA
+# The measures of each FRIA procedure (human oversight, internal governance, complaint and redress),
+# with their type and their parts.
+# Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
+#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+
+PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX skos:      &lt;http://www.w3.org/2004/02/skos/core#&gt;
+PREFIX dct:       &lt;http://purl.org/dc/terms/&gt;
+PREFIX dpv:       &lt;https://w3id.org/dpv#&gt;
+PREFIX risk:      &lt;https://w3id.org/dpv/risk#&gt;
+PREFIX loc:       &lt;https://w3id.org/dpv/loc#&gt;
+PREFIX eu-gdpr:   &lt;https://w3id.org/dpv/legal/eu/gdpr#&gt;
+PREFIX eu-aiact:  &lt;https://w3id.org/dpv/legal/eu/aiact#&gt;
+PREFIX impacto:   &lt;https://tyttikatariina.github.io/IMPACTO/#&gt;
+
+SELECT DISTINCT ?procedure ?measure ?measureType ?parts WHERE {
+  ?procedure a impacto:eu-aiact-FRIAProcedure ; dpv:hasOrganisationalMeasure ?measure .
+  OPTIONAL { ?measure a ?measureType }
+  OPTIONAL { SELECT ?measure (GROUP_CONCAT(DISTINCT STR(?p); separator=&quot; &quot;) AS ?parts) WHERE { ?measure dct:hasPart ?p } GROUP BY ?measure }
+}
+ORDER BY ?procedure ?measure
+</pre></details>
+      <table class="res"><thead><tr><th>procedure</th><th>measure</th><th>measureType</th><th>parts</th></tr></thead><tbody><tr><td>ex:EX4-FRIAProcedure</td><td>ex:EX4-Evaluation</td><td>impacto:eu-aiact-EvaluationMechanism</td><td></td></tr><tr><td>ex:EX4-FRIAProcedure</td><td>ex:EX4-Monitoring</td><td>impacto:eu-aiact-MonitoringMechanism</td><td></td></tr><tr><td>ex:EX4-FRIAProcedure</td><td>ex:EX4-OversightAuthority</td><td>impacto:eu-aiact-HumanOversightAuthority</td><td></td></tr><tr><td>ex:EX4-FRIAProcedure</td><td>ex:EX4-OversightCompetence</td><td>impacto:eu-aiact-HumanOversightCompetence</td><td></td></tr><tr><td>ex:EX4-FRIAProcedure</td><td>ex:EX4-OversightSupport</td><td>impacto:eu-aiact-HumanOversightSupport</td><td></td></tr><tr><td>ex:EX4-FRIAProcedure</td><td>ex:EX4-OversightTraining</td><td>impacto:eu-aiact-HumanOversightTraining</td><td></td></tr><tr><td>ex:EX4-FRIAProcedure</td><td>ex:EX4-Redress</td><td>impacto:eu-aiact-RedressMechanism</td><td>ex:EX4-ComplaintProcessing ex:EX4-ComplaintReceiving ex:EX4-ComplaintRedressInfo</td></tr><tr><td>ex:EX4-FRIAProcedure</td><td>ex:EX4-Reporting</td><td>impacto:eu-aiact-ReportingMechanism</td><td></td></tr></tbody></table><p>First 8 of 13 rows; all rows in <a href="evaluation/results/sparql/cq12.md">evaluation/results/sparql/cq12.md</a>.</p>
+    </section>
+    <section id="cq13">
+      <h3>CQ13: What are the outcomes of a FRIA?</h3>
+      <p>The impacto:eu-aiact-FRIAOutcome of each impact assessment: its outcome status (permits or prohibits deployment, or requires consultation) and its FRIA risk status.</p>
+      <details><summary>Query <a href="evaluation/sparql/cq13.rq">cq13.rq</a></summary><pre># CQ13: What are the outcomes of a FRIA?
+# Group: CQG2 FRIA
+# The impacto:eu-aiact-FRIAOutcome of each impact assessment: its outcome status (permits or prohibits
+# deployment, or requires consultation) and its FRIA risk status.
+# Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
+#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+
+PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX skos:      &lt;http://www.w3.org/2004/02/skos/core#&gt;
+PREFIX dct:       &lt;http://purl.org/dc/terms/&gt;
+PREFIX dpv:       &lt;https://w3id.org/dpv#&gt;
+PREFIX risk:      &lt;https://w3id.org/dpv/risk#&gt;
+PREFIX loc:       &lt;https://w3id.org/dpv/loc#&gt;
+PREFIX eu-gdpr:   &lt;https://w3id.org/dpv/legal/eu/gdpr#&gt;
+PREFIX eu-aiact:  &lt;https://w3id.org/dpv/legal/eu/aiact#&gt;
+PREFIX impacto:   &lt;https://tyttikatariina.github.io/IMPACTO/#&gt;
+
+SELECT DISTINCT ?impactAssessment ?outcome ?outcomeStatus ?riskStatus ?procedure WHERE {
+  ?impactAssessment dpv:hasAssessment ?outcome .
+  ?outcome a impacto:eu-aiact-FRIAOutcome .
+  OPTIONAL { ?outcome dpv:hasStatus ?outcomeStatus . ?outcomeStatus skos:broader impacto:eu-aiact-FRIAOutcomeStatus }
+  OPTIONAL { ?outcome dpv:hasStatus ?riskStatus . ?riskStatus skos:broader impacto:eu-aiact-FRIARiskStatus }
+  OPTIONAL { ?procedure dpv:isBefore ?outcome }
+}
+ORDER BY ?impactAssessment
+</pre></details>
+      <table class="res"><thead><tr><th>impactAssessment</th><th>outcome</th><th>outcomeStatus</th><th>riskStatus</th><th>procedure</th></tr></thead><tbody><tr><td>ex:EX4</td><td>ex:EX4-FRIAOutcome</td><td>impacto:eu-aiact-FRIAPermitsDeployment</td><td>impacto:eu-aiact-FRIAIndicatesHighRisk</td><td>ex:EX4-FRIAProcedure</td></tr></tbody></table>
+    </section>
+    <section id="cq14">
+      <h3>CQ14: Who has been notified of the outcomes of a FRIA?</h3>
+      <p>The impacto:eu-aiact-FRIANotification of each impact assessment, who received it, the recipient&#x27;s type, the notification status (sent or pending), and the outcome it reports.</p>
+      <details><summary>Query <a href="evaluation/sparql/cq14.rq">cq14.rq</a></summary><pre># CQ14: Who has been notified of the outcomes of a FRIA?
+# Group: CQG2 FRIA
+# The impacto:eu-aiact-FRIANotification of each impact assessment, who received it, the recipient&#x27;s
+# type, the notification status (sent or pending), and the outcome it reports.
+# Data: impacto.rdf + impacto-proposed-concepts.ttl + example.ttl + DPIARequiredConditions.ttl
+#       + DPIANotRequiredConditions.ttl + DPV 2.3 (dpv, risk, tech, ai, eu-gdpr, eu-aiact, eu-rights)
+
+PREFIX rdf:       &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX rdfs:      &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX skos:      &lt;http://www.w3.org/2004/02/skos/core#&gt;
+PREFIX dct:       &lt;http://purl.org/dc/terms/&gt;
+PREFIX dpv:       &lt;https://w3id.org/dpv#&gt;
+PREFIX risk:      &lt;https://w3id.org/dpv/risk#&gt;
+PREFIX loc:       &lt;https://w3id.org/dpv/loc#&gt;
+PREFIX eu-gdpr:   &lt;https://w3id.org/dpv/legal/eu/gdpr#&gt;
+PREFIX eu-aiact:  &lt;https://w3id.org/dpv/legal/eu/aiact#&gt;
+PREFIX impacto:   &lt;https://tyttikatariina.github.io/IMPACTO/#&gt;
+
+SELECT DISTINCT ?impactAssessment ?notification ?recipient ?recipientType ?status ?outcome WHERE {
+  ?impactAssessment dpv:hasAssessment ?notification .
+  ?notification a impacto:eu-aiact-FRIANotification .
+  OPTIONAL { ?notification dpv:hasRecipient ?recipient . OPTIONAL { ?recipient a ?recipientType } }
+  OPTIONAL { ?notification dpv:hasStatus ?status }
+  OPTIONAL { ?outcome dpv:isBefore ?notification }
+}
+ORDER BY ?impactAssessment
+</pre></details>
+      <table class="res"><thead><tr><th>impactAssessment</th><th>notification</th><th>recipient</th><th>recipientType</th><th>status</th><th>outcome</th></tr></thead><tbody><tr><td>ex:EX4</td><td>ex:EX4-FRIANotification</td><td>ex:IE-MarketSurveillanceAuthority</td><td>eu-aiact:MarketSurveillanceAuthority</td><td>impacto:eu-aiact-FRIANotificationSent</td><td>ex:EX4-FRIAOutcome</td></tr></tbody></table>
+    </section>
+    <section id="combined">
+      <h3>One abstract, one DPIA and one FRIA query</h3>
+      <ul>
+        <li><a href="evaluation/sparql/abstract.rq">abstract.rq</a>: the pattern common to both assessments. An impact assessment has a process and its steps
+          (necessity, procedure, outcome and, for a FRIA, notification), each with its statuses, justification, responsible entity and jurisdiction.</li>
+        <li><a href="evaluation/sparql/dpia.rq">dpia.rq</a>: CQ1-CQ7 in one query, one row per answer with the CQ it answers.</li>
+        <li><a href="evaluation/sparql/fria.rq">fria.rq</a>: CQ8-CQ14 in one query, the same way.</li>
+      </ul>
+      <p><b>abstract.rq</b>: 15 rows.</p>
+      <p><b>dpia.rq</b>: 1231 rows (CQ1: 995, CQ2: 140, CQ3: 14, CQ4: 3, CQ5: 5, CQ6: 1, CQ7: 73).</p>
+      <p><b>fria.rq</b>: 49 rows (CQ8: 3, CQ9: 1, CQ10: 26, CQ11: 4, CQ12: 13, CQ13: 1, CQ14: 1).</p>
+<table class="res"><thead><tr><th>impactAssessment</th><th>process</th><th>regime</th><th>step</th><th>stepType</th><th>statuses</th><th>justifications</th><th>responsibleEntity</th><th>jurisdictions</th></tr></thead><tbody><tr><td>ex:EX1</td><td>ex:EX1-Processing</td><td>DPIA</td><td>ex:EX1-DPIANecessity</td><td>eu-gdpr:DPIANecessityAssessment</td><td>eu-gdpr:DPIARequired</td><td>eu-gdpr:C1</td><td>ex:Hospital</td><td>loc:IE</td></tr><tr><td>ex:EX2</td><td>ex:EX2-Processing</td><td>DPIA</td><td>ex:EX2-DPIANecessity</td><td>eu-gdpr:DPIANecessityAssessment</td><td>eu-gdpr:DPIARequired</td><td>ie:C11 eu-gdpr:C5</td><td>ex:TransportAuthority</td><td>loc:IE</td></tr><tr><td>ex:EX2</td><td>ex:EX2-Processing</td><td>FRIA</td><td>ex:EX2-FRIANecessity</td><td>impacto:eu-aiact-FRIANecessityAssessment</td><td>impacto:eu-aiact-NotExempt impacto:eu-aiact-FRIARequired</td><td>annex3:C1a</td><td>ex:TransportAuthority</td><td>loc:EU loc:IE</td></tr><tr><td>ex:EX3</td><td>ex:EX3-Processing</td><td>FRIA</td><td>ex:EX3-FRIANecessity</td><td>impacto:eu-aiact-FRIANecessityAssessment</td><td>impacto:eu-aiact-FRIAExempt impacto:eu-aiact-Exempt</td><td>annex3:C2</td><td>ex:WaterUtility</td><td>loc:EU loc:AT</td></tr><tr><td>ex:EX4</td><td>ex:EX4-Processing</td><td>DPIA</td><td>ex:EX4-DPIANecessity</td><td>eu-gdpr:DPIANecessityAssessment</td><td>eu-gdpr:DPIARequired</td><td>eu-gdpr:C4a eu-gdpr:C9 eu-gdpr:C6</td><td>ex:Bank</td><td>loc:IE</td></tr><tr><td>ex:EX4</td><td>ex:EX4-Processing</td><td>DPIA</td><td>ex:EX4-DPIAProcedure</td><td>eu-gdpr:DPIAProcedure</td><td></td><td></td><td>ex:Bank</td><td>loc:IE</td></tr><tr><td>ex:EX4</td><td>ex:EX4-Processing</td><td>DPIA</td><td>ex:EX4-DPIAOutcome</td><td>eu-gdpr:DPIAOutcome</td><td>eu-gdpr:DPIAOutcomeRisksMitigated</td><td></td><td></td><td></td></tr><tr><td>ex:EX4</td><td>ex:EX4-Processing</td><td>FRIA</td><td>ex:EX4-FRIANecessity</td><td>impacto:eu-aiact-FRIANecessityAssessment</td><td>impacto:eu-aiact-NotExempt impacto:eu-aiact-FRIARequired</td><td>annex3:C5b</td><td>ex:Bank</td><td>loc:EU loc:IE</td></tr><tr><td>ex:EX4</td><td>ex:EX4-Processing</td><td>FRIA</td><td>ex:EX4-FRIAProcedure</td><td>impacto:eu-aiact-FRIAProcedure</td><td></td><td></td><td></td><td>loc:EU loc:IE</td></tr><tr><td>ex:EX4</td><td>ex:EX4-Processing</td><td>FRIA</td><td>ex:EX4-FRIAOutcome</td><td>impacto:eu-aiact-FRIAOutcome</td><td>impacto:eu-aiact-FRIAIndicatesHighRisk impacto:eu-aiact-FRIAPermitsDeployment</td><td></td><td></td><td></td></tr><tr><td>ex:EX4</td><td>ex:EX4-Processing</td><td>FRIA</td><td>ex:EX4-FRIANotification</td><td>impacto:eu-aiact-FRIANotification</td><td>impacto:eu-aiact-FRIANotificationSent</td><td></td><td></td><td></td></tr><tr><td>ex:EX5</td><td>ex:EX5-Processing</td><td>DPIA</td><td>ex:EX5-DPIANecessity</td><td>eu-gdpr:DPIANecessityAssessment</td><td>eu-gdpr:DPIARequired</td><td>eu-gdpr:C4a eu-gdpr:C9</td><td>ex:University</td><td>loc:FI</td></tr><tr><td>ex:EX5</td><td>ex:EX5-Processing</td><td>FRIA</td><td>ex:EX5-FRIANecessity</td><td>impacto:eu-aiact-FRIANecessityAssessment</td><td>impacto:eu-aiact-NotExempt impacto:eu-aiact-FRIARequired</td><td>annex3:C4b</td><td>ex:University</td><td>loc:FI loc:EU</td></tr><tr><td>ex:EX5</td><td>ex:EX5-Processing</td><td>FRIA</td><td>ex:EX5-FRIAProcedure</td><td>impacto:eu-aiact-FRIAProcedure</td><td></td><td></td><td></td><td>loc:FI loc:EU</td></tr><tr><td>ex:EX6</td><td>ex:EX6-Processing</td><td>DPIA</td><td>ex:EX6-DPIANecessity</td><td>eu-gdpr:DPIANecessityAssessment</td><td>eu-gdpr:DPIANotRequired</td><td>cz:CN34</td><td>ex:Shop</td><td>loc:CZ</td></tr></tbody></table>
     </section>
   </section>
 
-  <section id="files">
-    <h2>Files</h2>
-    <table>
-      <thead><tr><th style="width:30%">File</th><th>Content</th></tr></thead>
-      <tbody>
-        <tr><td><a href="impacto.rdf">impacto.rdf</a></td><td>IMPACTO in RDF/XML.</td></tr>
-        <tr><td><a href="impacto.jsonld">impacto.jsonld</a></td><td>IMPACTO in JSON-LD (the same triples as the RDF/XML).</td></tr>
-        <tr><td><a href="example.ttl">example.ttl</a></td><td>The three examples (EX1–EX3).</td></tr>
-        <tr><td><a href="https://github.com/tyttikatariina/IMPACTO/tree/main/sparql">sparql/cq01.rq … cq14.rq</a></td><td>One SPARQL query per competency question.</td></tr>
-        <tr><td><a href="impacto-shapes.ttl">impacto-shapes.ttl</a></td><td>SHACL shapes for the ontology and for impact assessment records.</td></tr>
-        <tr><td><a href="tests/example-invalid.ttl">tests/example-invalid.ttl</a></td><td>Negative test data for the shapes.</td></tr>
-        <tr><td><a href="DPIARequiredConditions.ttl">DPIARequiredConditions.ttl</a></td><td>DPIA Required list conditions of the EU/EEA Member States, used by CQ4.</td></tr>
-      </tbody>
-    </table>
+  <section id="shacl">
+    <h2>SHACL condition shapes</h2>
+    <p>Each DPIA condition can be translated into a SHACL node shape that fails when a processing record meets the condition.
+      <a href="shacl/condition-shapes.ttl">shacl/condition-shapes.ttl</a> holds the shapes for eu-gdpr:C1, at:C25a and cz:CN34;
+      <a href="shacl/condition-records.ttl">shacl/condition-records.ttl</a> holds three processing records, and
+      <a href="tests/condition-records-negative.ttl">tests/condition-records-negative.ttl</a> four records that no shape may report.
+      Results with pySHACL:</p>
+    <table class="res"><thead><tr><th>Record</th><th>eu-gdpr:C1</th><th>at:C25a</th><th>cz:CN34</th><th>Decision rule</th></tr></thead><tbody>
+      <tr><td>ex:AT-CCTV-Processing</td><td>no match</td><td>Violation</td><td>no match</td><td>DPIA required</td></tr>
+      <tr><td>ex:CZ-Shop-Processing</td><td>no match</td><td>no match</td><td>Info</td><td>DPIA not required (candidate)</td></tr>
+      <tr><td>ex:EX2-Processing</td><td>Violation</td><td>no match</td><td>no match</td><td>DPIA required</td></tr>
+      <tr><td>ex:NEG-CZ-Shop-Scoring-Processing</td><td>no match</td><td>no match</td><td>no match</td><td>undetermined</td></tr>
+      <tr><td>ex:NEG-CZ-Shop-SpecialCategory-Processing</td><td>no match</td><td>no match</td><td>no match</td><td>undetermined</td></tr>
+      <tr><td>ex:NEG-DE-CCTV-Processing</td><td>no match</td><td>no match</td><td>no match</td><td>undetermined</td></tr>
+      <tr><td>ex:NEG-IE-LargeScale-Processing</td><td>no match</td><td>no match</td><td>no match</td><td>undetermined</td></tr>
+    </tbody></table>
+    <p class="pass">All 21 record and shape pairs give the expected result.</p>
   </section>
 
 </body>
