@@ -9,6 +9,7 @@ Impact Assessments (FRIA, AI Act Art. 27).
 - **Namespace:** https://w3id.org/impacto/
 - **Ontology documentation:** https://tyttikatariina.github.io/impacto/
 - **Source repository:** https://github.com/TyttiKatariina/impacto
+- High Risk Use Cases for IMPACTO take the form of HAPT and can be found at: https://tyttikatariina.github.io/impacto/hapt/
 
 **Maintainer:** Tytti Rintamäki, School of Computing, Dublin City University (tytti.rintamaki2@mail.dcu.ie)
 Prefix: `impacto`
