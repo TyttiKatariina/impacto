@@ -241,30 +241,45 @@
           </tbody>
         </table>
       </section>
-      <section id="dpv-DPIAExemption">
+      <section id="eu-gdpr-DPIAExemption">
         <h4>DPIA Exemption</h4>
         <table>
           <tbody>
-            <tr><td style="width:20%">IRI</td><td><code>https://tyttikatariina.github.io/IMPACTO/#dpv-DPIAExemption</code></td></tr>
-            <tr><td>Term</td><td>dpv-DPIAExemption</td></tr>
+            <tr><td style="width:20%">IRI</td><td><code>https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAExemption</code></td></tr>
+            <tr><td>Term</td><td>eu-gdpr-DPIAExemption</td></tr>
             <tr><td>Label</td><td>DPIA Exemption</td></tr>
             <tr><td>Definition</td><td>The one condition under which specific processing is exempt from the obligation to carry out a DPIA as per GDPR Art. 35(10). </td></tr>
             <tr><td>SubClassOf</td><td><a href="https://w3id.org/dpv/dpv#DPIA"><code>dpv:DPIA</code></a></td></tr>
-            <tr><td>Proposed for</td><td>DPV core (<code>dpv</code>)</td></tr>
+            <tr><td>Proposed for</td><td>DPV GDPR extension (<code>eu-gdpr</code>)</td></tr>
             <tr><td>Source</td><td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR Art. 35(10)</a></td></tr>
           </tbody>
         </table>
       </section>
-      <section id="dpv-DPIAExemptionA35">
-        <h4>DPIA Exemption A35</h4>
+      <section id="eu-gdpr-DPIAExempt">
+        <h4>DPIA Exempt</h4>
         <table>
           <tbody>
-            <tr><td style="width:20%">IRI</td><td><code>https://tyttikatariina.github.io/IMPACTO/#dpv-DPIAExemptionA35</code></td></tr>
-            <tr><td>Term</td><td>dpv-DPIAExemptionA35</td></tr>
-            <tr><td>Label</td><td>DPIA Exemption A35</td></tr>
-            <tr><td>Definition</td><td>The specific DPIA exemption in Article 35 of the GDPR which states that if processing under Article 6(1)(c) or (e) is governed by Union or MemberState law and a DPIA was already conducted as part of a general impact assessment, a further DPIA is not required unless the Member State considers one necessary before processing. </td></tr>
-            <tr><td>SubClassOf</td><td><a href="https://tyttikatariina.github.io/IMPACTO/#dpv-DPIAExemption"><code>impacto:dpv-DPIAExemption</code></a></td></tr>
-            <tr><td>Proposed for</td><td>DPV core (<code>dpv</code>)</td></tr>
+            <tr><td style="width:20%">IRI</td><td><code>https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAExempt</code></td></tr>
+            <tr><td>Term</td><td>eu-gdpr-DPIAExempt</td></tr>
+            <tr><td>Label</td><td>DPIA Exempt</td></tr>
+            <tr><td>Definition</td><td>A DPIA necessity status indicating that a DPIA is not required because an exemption applies under GDPR Article 35.</td></tr>
+            <tr><td>SubClassOf</td><td><a href="https://w3id.org/dpv/legal/eu/gdpr#DPIANecessityStatus"><code>eu-gdpr:DPIANecessityStatus</code></a></td></tr>
+            <tr><td>Proposed for</td><td>DPV GDPR extension (<code>eu-gdpr</code>)</td></tr>
+            <tr><td>Source</td><td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR Art. 35(1), 35(5)</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="eu-gdpr-DPIANotExempt">
+        <h4>DPIA Not Exempt</h4>
+        <table>
+          <tbody>
+            <tr><td style="width:20%">IRI</td><td><code>https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIANotExempt</code></td></tr>
+            <tr><td>Term</td><td>eu-gdpr-DPIANotExempt</td></tr>
+            <tr><td>Label</td><td>DPIA Not Exempt</td></tr>
+            <tr><td>Definition</td><td>A DPIA necessity status indicating that no exemption from the DPIA obligation applies under GDPR Article 35.</td></tr>
+            <tr><td>SubClassOf</td><td><a href="https://w3id.org/dpv/legal/eu/gdpr#DPIANecessityStatus"><code>eu-gdpr:DPIANecessityStatus</code></a></td></tr>
+            <tr><td>Proposed for</td><td>DPV GDPR extension (<code>eu-gdpr</code>)</td></tr>
+            <tr><td>Source</td><td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR Art. 35(1), 35(5)</a></td></tr>
           </tbody>
         </table>
       </section>
@@ -671,21 +686,7 @@
           </tbody>
         </table>
       </section>
-      <section id="eu-aiact-FRIAExempt">
-        <h4>FRIA Exempt</h4>
-        <table>
-          <tbody>
-            <tr><td style="width:20%">IRI</td><td><code>https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAExempt</code></td></tr>
-            <tr><td>Term</td><td>eu-aiact-FRIAExempt</td></tr>
-            <tr><td>Label</td><td>FRIA Exempt</td></tr>
-            <tr><td>Definition</td><td>A FRIA necessity status indicating that a FRIA is not required because an exemption applies, such as for high-risk AI systems intended to be used in the area listed in point 2 of Annex III. </td></tr>
-            <tr><td>SubClassOf</td><td><a href="#eu-aiact-FRIANecessityStatus"><code>impacto:eu-aiact-FRIANecessityStatus</code></a></td></tr>
-            <tr><td>Proposed for</td><td>DPV EU AI Act extension (<code>eu-aiact</code>)</td></tr>
-            <tr><td>Source</td><td><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act Art. 27(1)</a></td></tr>
-          </tbody>
-        </table>
-      </section>
-      <section id="eu-aiact-FRIANecessityDetermination">
+            <section id="eu-aiact-FRIANecessityDetermination">
         <h4>FRIA Necessity Determination</h4>
         <table>
           <tbody>
@@ -712,27 +713,27 @@
           </tbody>
         </table>
       </section>
-      <section id="eu-aiact-Exempt">
+      <section id="eu-aiact-FRIAExempt">
         <h4>AI System Exempt</h4>
         <table>
           <tbody>
-            <tr><td style="width:20%">IRI</td><td><code>https://tyttikatariina.github.io/IMPACTO/#eu-aiact-Exempt</code></td></tr>
-            <tr><td>Term</td><td>eu-aiact-Exempt</td></tr>
-            <tr><td>Label</td><td>AI System Exempt</td></tr>
-            <tr><td>Definition</td><td>A determination that the deployment of the AI system is exempt from the FRIA obligation. </td></tr>
+            <tr><td style="width:20%">IRI</td><td><code>https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAExempt</code></td></tr>
+            <tr><td>Term</td><td>eu-aiact-FRIAExempt</td></tr>
+            <tr><td>Label</td><td>FRIA Exempt</td></tr>
+            <tr><td>Definition</td><td>A FRIA determination that the deployment of the AI system is exempt from the FRIA obligation.</td></tr>
             <tr><td>SubClassOf</td><td><a href="#eu-aiact-FRIAExemptions"><code>impacto:eu-aiact-FRIAExemptions</code></a></td></tr>
             <tr><td>Proposed for</td><td>DPV EU AI Act extension (<code>eu-aiact</code>)</td></tr>
           </tbody>
         </table>
       </section>
-      <section id="eu-aiact-NotExempt">
+      <section id="eu-aiact-FRIANotExempt">
         <h4>AI System Not Exempt</h4>
         <table>
           <tbody>
-            <tr><td style="width:20%">IRI</td><td><code>https://tyttikatariina.github.io/IMPACTO/#eu-aiact-NotExempt</code></td></tr>
-            <tr><td>Term</td><td>eu-aiact-NotExempt</td></tr>
-            <tr><td>Label</td><td>AI System Not Exempt</td></tr>
-            <tr><td>Definition</td><td>A determination that no exemption from the FRIA obligation applies to the deployment of the AI system. </td></tr>
+            <tr><td style="width:20%">IRI</td><td><code>https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotExempt</code></td></tr>
+            <tr><td>Term</td><td>eu-aiact-FRIANotExempt</td></tr>
+            <tr><td>Label</td><td>FRIA Not Exempt</td></tr>
+            <tr><td>Definition</td><td>A FRIA determination that no exemption from the FRIA obligation applies to the deployment of the AI system.</td></tr>
             <tr><td>SubClassOf</td><td><a href="#eu-aiact-FRIAExemptions"><code>impacto:eu-aiact-FRIAExemptions</code></a></td></tr>
             <tr><td>Proposed for</td><td>DPV EU AI Act extension (<code>eu-aiact</code>)</td></tr>
           </tbody>
